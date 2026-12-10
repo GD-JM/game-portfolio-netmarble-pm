@@ -246,6 +246,14 @@ img.zoom{cursor:zoom-in}
 .srl-finds li{line-height:1.7;padding-left:14px;border-left:3px solid var(--line)}
 .srl-finds b{display:block;margin-bottom:2px}
 @media(max-width:760px){.srl-bars li{grid-template-columns:6.4em 1fr 3.4em;}.srl-bars small{display:none}}
+
+.srl-table-wrap{overflow-x:auto;margin:4px 0 6px;border:1px solid var(--line-soft);border-radius:12px}
+.srl-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
+.srl-table th,.srl-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.5}
+.srl-table thead th{font-size:12.5px;color:var(--ink-2);background:var(--card2)}
+.srl-table tbody th{font-weight:600;color:var(--ink-2);white-space:nowrap}
+.srl-table tbody tr:last-child th,.srl-table tbody tr:last-child td{border-bottom:0}
+.srl-table td{font-variant-numeric:tabular-nums}
 </style>
 <link rel="stylesheet" href="../assets/portfolio-typography.css?v=1">
 </head>
@@ -283,6 +291,19 @@ img.zoom{cursor:zoom-in}
 <h4>직접 플레이한 평가와 운영 제안</h4>
 <p></p>
 </div>
+</div>
+
+<div class="srl-case srl-compare" id="srl-compare">
+<h3><span class="kc">같은 기준으로</span> <span class="kc">넷마블 PC 출시작 세 편을 비교했습니다</span></h3>
+<p class="srl-meta"><span class="kc">2026.12.10 수집, 세 작품 리뷰 30,740건.</span> <span class="kc">수집, 통계, 시장 분석 초안은 AI가 만들었습니다.</span></p>
+<div class="srl-table-wrap"><table class="srl-table"><caption class="sr">넷마블 PC 출시작 세 편의 스팀 리뷰 비교</caption><thead><tr><th scope="col"><span class="sr">항목</span></th><th scope="col">일곱 개의 대죄: 오리진</th><th scope="col">나 혼자만 레벨업: 어라이즈 오버드라이브</th><th scope="col">왕좌의 게임: 킹스로드</th></tr></thead><tbody><tr><th scope="row">출시, 개발</th><td>2026.03, 넷마블 F&amp;C</td><td>2025.11, 넷마블네오</td><td>2026.05, 넷마블네오</td></tr><tr><th scope="row">판매 방식</th><td>부분 유료</td><td>유료 패키지</td><td>부분 유료</td></tr><tr><th scope="row">리뷰(수집률)</th><td>16,863건 (99.96%)</td><td>9,549건 (99.98%)</td><td>4,328건 (97.74%)</td></tr><tr><th scope="row">긍정률</th><td>61.1%</td><td>71.3%</td><td>63.5%</td></tr><tr><th scope="row">가장 큰 약점</th><td>조작감과 UI</td><td>버그, 가성비</td><td>버그, 과금, 서버</td></tr><tr><th scope="row">평가가 꺾이는 구간</th><td>1시간 미만, 100시간 이상</td><td>50시간 이상</td><td>5시간 전후</td></tr><tr><th scope="row">가장 낮은 권역</th><td>중화권 30.8%</td><td>중화권 46.3%</td><td>동슬라브권 36.6%</td></tr><tr><th scope="row">한국어 리뷰</th><td>56.9%</td><td>55.1%</td><td>79.8%</td></tr><tr><th scope="row">스팀 개발사 답변</th><td>719건 (4.3%)</td><td>0건</td><td>857건 (19.8%)</td></tr></tbody></table></div>
+<ul class="srl-finds">
+<li><b>잘 쓰인 리뷰일수록 비판적</b><span class="kc">도움이 5개 이상 달린 리뷰의 긍정률은 세 작품 모두 34~36%로,</span> <span class="kc">전체 평점보다 25~37%p 낮습니다.</span></li>
+<li><b>첫 1시간이 가장 낮음</b><span class="kc">1시간 미만에 쓴 리뷰의 긍정률은 25~36%입니다.</span> <span class="kc">실행 실패, 튜토리얼 조작, 프레임 저하가 공통으로 나옵니다.</span></li>
+<li><b>같은 권역, 다른 이유</b><span class="kc">중화권은 세 작품 모두 평균보다 낮지만,</span> <span class="kc">오리진은 원신 비교, 나 혼자만 레벨업은 상시 온라인 요구,</span> <span class="kc">킹스로드는 과금과 지연이 중심입니다.</span></li>
+<li><b>러시아 접속</b><span class="kc">넷마블 ID를 쓰는 오리진과 킹스로드에서</span> <span class="kc">로그인 뒤 흰 사각형만 뜬다는 같은 증상이 나왔습니다.</span> <span class="kc">킹스로드의 동슬라브권 긍정률은 36.6%입니다.</span></li>
+</ul>
+<details class="v-more"><summary>작품별로 두드러진 것과 판단을 미룬 것</summary><div class="in"><p><span class="kc">나 혼자만 레벨업은 가챠 없는 유료 패키지로 팔았지만,</span> <span class="kc">6월 17일 유료 DLC에 강한 캐릭터와 무기를 넣은 뒤 이틀간 78건, 부정 50%의 항의가 몰렸습니다.</span> <span class="kc">스팀 리뷰 9,549건에 개발사 답변은 없습니다.</span></p><p><span class="kc">킹스로드는 리뷰의 57%가 중화권이고,</span> <span class="kc">첫 5시간 75%에서 메인 스토리의 전투력 확인과 과금 압박이 나오는 5~10시간에 59%로 떨어집니다.</span></p><p><span class="kc">11월 23~30일에는 세 작품 모두 긍정 리뷰가 늘었습니다.</span> <span class="kc">공통 요인일 수 있지만 원인은 확정하지 않았고,</span> <span class="kc">매출과 잔존율은 리뷰로 알 수 없습니다.</span></p></div></details>
 </div>
 <details class="v-more"><summary>기능별 담당 범위와 해석 기준</summary><div class="in"><div class="v-seg" data-for="ai-boundary" aria-label="Steam Review Lab 역할 보기"><button type="button" data-v="a">제가 정한 것</button><button type="button" data-v="b">AI가 만든 것</button><button type="button" data-v="c">판단의 경계</button></div>
 <div class="supp-answer" id="ai-boundary" data-v="a">
