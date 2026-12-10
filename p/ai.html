@@ -229,6 +229,23 @@ img.zoom{cursor:zoom-in}
 
 
 .kc{display:inline-block}
+
+/* 2026-12-10 Steam Review Lab 넷마블 사례 */
+.srl-case{margin:44px 0 8px;padding-top:30px;border-top:1px solid var(--line)}
+.srl-case h3{margin:0 0 10px}
+.srl-meta{font-size:13.5px;color:var(--ink-3);line-height:1.7;margin:0 0 20px}
+.srl-charts h4{font-size:15px;margin:0 0 14px;line-height:1.5}
+.srl-bars{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.srl-bars li{display:grid;grid-template-columns:7.2em 1fr 3.6em 4.8em;align-items:center;gap:8px;font-size:13px}
+.srl-l{color:var(--ink-2)}
+.srl-t{height:10px;border-radius:5px;background:var(--line-soft);overflow:hidden}
+.srl-t i{display:block;height:100%;background:var(--pc);border-radius:5px}
+.srl-bars b{text-align:right;font-variant-numeric:tabular-nums}
+.srl-bars small{color:var(--ink-3);font-variant-numeric:tabular-nums}
+.srl-finds{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.srl-finds li{line-height:1.7;padding-left:14px;border-left:3px solid var(--line)}
+.srl-finds b{display:block;margin-bottom:2px}
+@media(max-width:760px){.srl-bars li{grid-template-columns:6.4em 1fr 3.4em;}.srl-bars small{display:none}}
 </style>
 <link rel="stylesheet" href="../assets/portfolio-typography.css?v=1">
 </head>
@@ -246,6 +263,26 @@ img.zoom{cursor:zoom-in}
 <div data-show="b" class="ai-input-flow"><div><span>Steam 이용자 리뷰</span><b>AI의 시장 분석</b></div><strong aria-hidden="true">+</strong><div><span>직접 플레이한 경험</span><b>별도로 쓰는 내 평가</b></div><strong aria-hidden="true">→</strong><div class="ai-own"><span>대조하고 선택</span><b>최종 피드백은 본인</b></div></div>
 <blockquote class="supp-quote">“너는 스팀 리뷰 분석을 하고 나는 주관 분석을 하고 그래서 그 두개를 합쳐서 피드백을 내가 내는거지.”<cite>2026.10.07, 본인 원문 발췌</cite></blockquote>
 <details class="v-more"><summary>그 기준이 현재 코드에도 남아 있는지</summary><div class="in"><p><span class="kc">AI에 전달하는 리뷰 묶음에는 개인 평가를 넣지 않습니다.</span> <span class="kc">저장 화면에도 ‘AI 종합판단에는 들어가지 않습니다’⁠라고 알립니다.</span> <span class="kc"><span class="kc">목적과 역할 구분은 제가 정했고,</span> <span class="kc">구현 점검과 코드 수정은 AI가 했습니다.</span></span></p><a href="../docs/srl-input-boundary.html">요구 원문과 현재 코드 발췌 읽기 →</a></div></details>
+</div>
+<div class="srl-case" id="srl-origin">
+<h3><span class="kc">넷마블 〈일곱 개의 대죄: 오리진〉</span><br><span class="kc">스팀 리뷰 16,863건에 써 봤습니다</span></h3>
+<p class="srl-meta"><span class="kc">2026.12.10 수집, 스팀 공식 집계 16,870건 대비 99.96%.</span> <span class="kc">수집, 통계, 시장 분석 초안은 AI가 만들었고,</span> <span class="kc">직접 플레이한 평가와 운영 제안은 따로 씁니다.</span></p>
+<div class="v-two srl-charts">
+<div class="v-panel"><h4><span class="kc">플레이 시간별 긍정률:</span> <span class="kc">두 번 꺾입니다</span></h4><ol class="srl-bars srl-play"><li><span class="srl-l">1시간 미만</span><span class="srl-t"><i style="width:25%"></i></span><b>25.3%</b><small>n=2,521</small></li><li><span class="srl-l">1~2시간</span><span class="srl-t"><i style="width:46%"></i></span><b>45.9%</b><small>n=1,505</small></li><li><span class="srl-l">2~5시간</span><span class="srl-t"><i style="width:64%"></i></span><b>64.0%</b><small>n=2,538</small></li><li><span class="srl-l">5~10시간</span><span class="srl-t"><i style="width:71%"></i></span><b>71.2%</b><small>n=2,134</small></li><li><span class="srl-l">10~20시간</span><span class="srl-t"><i style="width:71%"></i></span><b>70.7%</b><small>n=1,838</small></li><li><span class="srl-l">20~50시간</span><span class="srl-t"><i style="width:76%"></i></span><b>75.9%</b><small>n=2,311</small></li><li><span class="srl-l">50~100시간</span><span class="srl-t"><i style="width:78%"></i></span><b>77.9%</b><small>n=1,604</small></li><li><span class="srl-l">100시간 이상</span><span class="srl-t"><i style="width:63%"></i></span><b>63.4%</b><small>n=2,412</small></li></ol><p class="v-note"><span class="kc">첫 1시간에는 실행 실패, 튜토리얼 조작 먹통, 프레임 저하가,</span> <span class="kc">100시간 이후에는 하루 열쇠 한도와 재화 구조,</span> <span class="kc">순위 경쟁의 과금 유도가 주된 불만입니다.</span></p></div>
+<div class="v-panel"><h4><span class="kc">언어권별 긍정률:</span> <span class="kc">권역 차이가 큽니다</span></h4><ol class="srl-bars srl-lang"><li><span class="srl-l">스페인어권</span><span class="srl-t"><i style="width:76%"></i></span><b>76.4%</b><small>n=2,283</small></li><li><span class="srl-l">포르투갈어권</span><span class="srl-t"><i style="width:70%"></i></span><b>69.8%</b><small>n=2,610</small></li><li><span class="srl-l">영어권</span><span class="srl-t"><i style="width:59%"></i></span><b>59.3%</b><small>n=4,526</small></li><li><span class="srl-l">동슬라브권</span><span class="srl-t"><i style="width:52%"></i></span><b>51.9%</b><small>n=2,066</small></li><li><span class="srl-l">동남아</span><span class="srl-t"><i style="width:46%"></i></span><b>46.4%</b><small>n=336</small></li><li><span class="srl-l">일본어</span><span class="srl-t"><i style="width:46%"></i></span><b>45.7%</b><small>n=346</small></li><li><span class="srl-l">중화권</span><span class="srl-t"><i style="width:31%"></i></span><b>30.8%</b><small>n=987</small></li></ol><p class="v-note"><span class="kc">중화권 리뷰의 16.8%(166건)가 원신을 언급했고</span> <span class="kc">그중 79%가 부정입니다.</span> <span class="kc">언어는 국가가 아니라 대리 지표로만 읽습니다.</span></p></div>
+</div>
+<ul class="srl-finds">
+<li><b>조작감과 UI</b><span class="kc">부정률 68.0%(n=1,120)로,</span> <span class="kc">언급하지 않은 리뷰보다 1.85배 높습니다.</span> <span class="kc">한국어 리뷰에서도 가장 많이 말한 불만입니다.</span></li>
+<li><b>9월 3일 급증</b><span class="kc">하루 70건 중 47건이 프랑스어였습니다.</span> <span class="kc">플레이 296시간(중간값)의 이용자들이</span> <span class="kc">반주년 모드 제외와 소통을 거의 같은 문장으로 항의했습니다.</span></li>
+<li><b>개발사 답변의 치우침</b><span class="kc">간체 리뷰에는 22.9%, 프랑스어에는 10.1% 답했지만,</span> <span class="kc">평가가 가장 좋은 브라질 포르투갈어 2,506건에는 0건,</span> <span class="kc">스페인어 1,832건에는 1건이었습니다.</span></li>
+<li><b>최근 회복의 조건</b><span class="kc">최근 90일 긍정률 77%의 대부분은 11월 23~30일에 몰린 609건입니다.</span> <span class="kc">본문 중간값이 17자(전체 66자)라,</span> <span class="kc">원인을 확인하기 전에는 회복으로 읽지 않습니다.</span></li>
+</ul>
+<details class="v-more"><summary>표본과 판단을 미룬 것</summary><div class="in"><p><span class="kc">전체 긍정률은 61.1%이고 스팀 공식 61.1%와 같습니다.</span> <span class="kc">출시 달인 3월 리뷰가 63%라 전체 평점은 첫 달 인상에 크게 좌우됩니다.</span> <span class="kc">도움이 5개 이상인 리뷰는 긍정률 34.0%(n=867)로 훨씬 비판적입니다.</span></p><p><span class="kc">번역 품질은 언급률 0.9%라 일반화하지 않았고,</span> <span class="kc">매출과 잔존율은 리뷰로 알 수 없습니다.</span> <span class="kc">9월 모드 제외는 리뷰의 주장이라 공지 원문 확인이 남아 있습니다.</span></p></div></details>
+<!-- 본인 작성 자리: 직접 플레이한 평가와 운영 제안을 쓴 뒤 hidden 속성을 지운다. -->
+<div class="srl-mine" hidden>
+<h4>직접 플레이한 평가와 운영 제안</h4>
+<p></p>
+</div>
 </div>
 <details class="v-more"><summary>기능별 담당 범위와 해석 기준</summary><div class="in"><div class="v-seg" data-for="ai-boundary" aria-label="Steam Review Lab 역할 보기"><button type="button" data-v="a">제가 정한 것</button><button type="button" data-v="b">AI가 만든 것</button><button type="button" data-v="c">판단의 경계</button></div>
 <div class="supp-answer" id="ai-boundary" data-v="a">
