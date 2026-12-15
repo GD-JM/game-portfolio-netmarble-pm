@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>강나연과 여울 | 이재민 사업PM 포트폴리오</title>
+<title>강나연과 소라네 | 이재민 사업PM 포트폴리오</title>
 <meta name="description" content="대화 게임에서 만난 한 멤버를 따라 버추얼 그룹의 무대를 다시 찾아올까? 플레이 시연과 AI 비교 결과, 첫 데뷔 이벤트 운영안을 담았습니다.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23111111'/><circle cx='8' cy='8' r='4.5' fill='%23ffffff'/></svg>">
 <style>
@@ -256,76 +256,59 @@ img.zoom{cursor:zoom-in}
 .srl-table td{font-variant-numeric:tabular-nums}
 </style>
 <link rel="stylesheet" href="../assets/portfolio-typography.css?v=1">
-<link rel="stylesheet" href="../assets/pm.css">
+<link rel="stylesheet" href="../assets/pm.css?sorane=1">
 </head>
 <body data-p="nayeon" class="pm-case">
-<header class="v-top"><a class="home" href="../index.html#projects">← 이재민<b>.</b></a><span class="now">강나연과 여울</span><a class="btn" href="../play/demo.html">게임 시연</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header>
+<header class="v-top"><a class="home" href="../index.html#projects">← 이재민<b>.</b></a><span class="now">강나연과 소라네</span><a class="btn" href="../play/demo.html">게임 시연</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header>
 <main>
 <header class="ny-title">
   <div class="title-copy">
-    <p class="pm-label">강나연과 여울 <span>/</span> 개인 프로젝트, 2026.12</p>
-    <h1>나연을 보러 온 사람이<br>여울의 팬이 될까?</h1>
-    <p>버거 매장에서 만난 나연이 ‘세이코’라는 이름으로 데뷔합니다. 나연의 이야기를 아는 사람이 무대에서 무엇을 발견할지, 그 순간을 다른 팬과 어떻게 나눌지 게임으로 만들었습니다.</p>
-    <div class="ny-actions"><a class="pm-cta" href="../play/demo.html">짧은 시연 시작 <span aria-hidden="true">→</span></a><a class="pm-under" href="../play/full.html">본편 처음부터 →</a><a class="pm-under" href="#stage">첫 무대 46초 보기 ↓</a></div>
-    <p class="ny-credits">캐릭터의 행동과 팬 활동, 수익 구조를 기획하고 검증 기준을 정했습니다. 코드 작성과 이미지, 음악, 영상 제작에 AI를 활용했습니다.</p>
+    <p class="pm-label">강나연과 소라네 <span>/</span> 개인 프로젝트, 2026.12</p>
+    <h1>나연을 보러 온 사람이<br>소라네의 팬이 될까?</h1>
+    <p>나연이 세이코로 데뷔합니다. 놀이공원에서 나눈 손인사를 첫 무대에서 다시 건넵니다.</p>
+    <div class="ny-actions"><a class="pm-cta" href="../play/demo.html">짧은 시연 시작 <span aria-hidden="true">→</span></a><a class="pm-under" href="../play/full.html">첫 만남부터 플레이 →</a></div>
+    <p class="ny-credits">공개판은 대본으로 진행합니다. <a href="#model">AI 초대판 준비 중</a></p>
   </div>
-  <figure><img src="../assets/nayeon/yeoul.webp" alt="버추얼 그룹 여울의 미오, 세이코, 리카"><figcaption>여울 &nbsp; / &nbsp; 왼쪽부터 미오, 세이코, 리카</figcaption></figure>
+  <figure id="stage" class="ny-movie">
+    <video id="show" preload="none" playsinline controls poster="../assets/nayeon/broadcast.jpg?v=sorane" src="../play/nakcha.mp4?v=sorane" aria-label="소라네의 데뷔곡 낙차, 한국어 가사 자막 제공"></video>
+    <figcaption><b>SORANE &nbsp; 〈낙차〉</b><span>첫 무대, 47초</span></figcaption>
+    <div class="ny-cuts" role="group" aria-label="팬이 고른 장면부터 재생">
+      <button type="button" data-at="32.4" aria-controls="show"><time>00:32</time><b>미오</b><span>세이코와 눈맞춤</span></button>
+      <button type="button" data-at="34.6" aria-controls="show"><time>00:34</time><b>리카</b><span>먼저 터진 웃음</span></button>
+      <button type="button" data-at="35.9" aria-controls="show"><time>00:35</time><b>세이코</b><span>그날의 손인사</span></button>
+    </div>
+    <p id="video-help" class="v-note" role="status"></p>
+  </figure>
 </header>
 <div class="v-wrap">
 <aside class="v-spine" aria-label="강나연 사례 목차"><p>사업 기획과 검증</p><ol></ol></aside>
 <div class="v-main">
-<section class="v-beat" id="story" data-step="플레이" data-short="같은 무대에 두 가지 입구를 만들었습니다">
-<p class="pm-label">01 &nbsp; 게임에서 시작되는 팬 활동</p>
-<h2>무대를 먼저 본 사람과<br><em>나연을 먼저 만난 사람</em></h2>
-<p class="v-sub">시연을 열면 두 가지 시작점이 있습니다. ‘나연과 이야기하기’에서는 놀이공원에서 인사를 나눕니다. ‘세이코로 처음 만나기’에서는 같은 손인사를 첫 방송의 한 장면으로 봅니다.</p>
-<div class="ny-phone">
-  <img class="zoom" src="../assets/nayeon/notice.jpg" loading="lazy" alt="나연의 인스타 사진을 보고 있을 때 휴대폰 위로 도착한 카톡 알림">
-  <div><h3>둘만 아는 장면이 생기는 과정</h3>
-  <p>나연은 남의 접시부터 채우다 자기 앞접시를 비워 둡니다. 플레이어가 이걸 알아채는 순간부터 ‘괜찮다’는 나연의 말을 다르게 들을 수 있습니다.</p>
-  <p>만나지 않는 날에는 인스타에 올라온 사진을 보고 한마디를 보냅니다. 첫 합주 소식은 카톡으로, 세 사람의 프로필은 공식 계정으로 도착합니다. 같은 휴대폰에서 사적인 대화와 공개 활동이 이어집니다.</p>
-  <a class="pm-under" href="../play/full.html">첫 만남부터 전체 6장 플레이 ↗</a>
-  <p class="v-note">짧은 시연과 본편 모두 로그인 없이 준비된 대사로 플레이할 수 있습니다. 본편은 처음 열 때 약 50MB를 읽습니다.</p></div>
-</div>
-<details class="v-more"><summary>플레이하며 어색했던 두 장면을 어떻게 고쳤는지</summary><div class="in"><p><b>첫 만남.</b> 낯선 손님이 직원의 휴대폰을 덥석 집어 드는 장면이 불편했습니다. 반납대 끝에서 진동하는 휴대폰이 떨어지려 하자, 양손에 쟁반을 든 나연이 먼저 잡아 달라고 부탁하도록 고쳤습니다.</p><p><b>첫 방송.</b> 데뷔조에 뽑힌 직후 곧바로 무대에 서던 흐름에 합주, 프로필 공개, 녹음과 티저를 넣었습니다. 그 사이 카톡은 플레이어가 다 읽고 넘길 때까지 기다립니다.</p></div></details>
-</section>
-<section class="v-beat" id="stage" data-step="첫 무대" data-short="다른 팬이 좋아한 몇 초를 따라가 봅니다">
-<p class="pm-label">02 &nbsp; 데뷔 이벤트</p>
-<h2>세 팬이 다시 보는 <em>세 장면</em></h2>
-<p class="v-sub">세이코가 손을 흔드는 장면을 보러 왔는데 미오 팬의 댓글에는 “미오가 세이코랑 눈 마주칠 때까지 기다려 줌…”라고 적혀 있습니다. 댓글을 누르면 같은 영상이 그 순간으로 돌아갑니다. 아래에서도 세 장면을 골라 볼 수 있습니다.</p>
-<figure class="v-vis ny-movie">
-  <video id="show" preload="none" playsinline controls poster="../assets/nayeon/broadcast.jpg" src="../play/nakcha.mp4" aria-label="여울의 첫 무대 낙차, 보컬 없이 연주곡에 맞춘 세 멤버의 애니메이션"></video>
-  <figcaption class="v-cap">여울 〈낙차〉, 46초 분량의 연주곡과 애니메이션으로 만든 음악방송 시연입니다.</figcaption>
-</figure>
-<div class="ny-cuts" role="group" aria-label="첫 무대에서 팬이 고른 순간으로 이동">
-  <button type="button" data-at="36.2" aria-controls="show"><time>00:36</time><b>미오</b><span>옆을 보는 반 박자</span></button>
-  <button type="button" data-at="38.1" aria-controls="show"><time>00:38</time><b>리카</b><span>먼저 웃은 순간</span></button>
-  <button type="button" data-at="40" aria-controls="show"><time>00:40</time><b>세이코</b><span>놀이공원의 그 인사</span></button>
-</div>
-<p id="video-help" class="v-note" role="status"></p>
-<p>세 사람이 각자 다른 이야기를 거쳐 한 무대에서 만납니다. 이번에 직접 플레이할 수 있는 이야기는 나연 편입니다. 미오와 리카 편은 마지막 장에서 두 팬이 남긴 글로 소개했습니다.</p>
-<details class="v-more"><summary>해외 게임의 공연 운영에서 참고한 두 가지</summary><div class="in"><p><a href="https://colorfulstage.com/news/detail/000953.html" target="_blank" rel="noopener noreferrer">프로젝트 세카이 글로벌판의 이벤트 공지 ↗</a>에는 종료 후 공연 시간과 참가 보상이 함께 나옵니다. 여울도 첫 방송 시간을 함께 기다리게 하되, 재시청 실험에는 보상을 붙이지 않기로 했습니다. 곡을 다시 찾아오는 이유를 구분하기 위해서입니다.</p><p><a href="https://bang-dream.com/about/" target="_blank" rel="noopener noreferrer">BanG Dream! 공식 소개 ↗</a>에서는 캐릭터를 연기하는 출연자들이 실제 악기를 연주합니다. 여울의 경우 실제 공연을 준비한다면 캐릭터의 인사 동작을 모션 캡처 리허설부터 확인하겠습니다. 게임과 무대 양쪽에서 팬이 알아볼 수 있어야 하는 동작입니다.</p></div></details>
-</section>
-<section class="v-beat" id="business" data-step="수익 구조" data-short="대화와 공연에서 각각 무엇을 팔지 나눴습니다">
-<p class="pm-label">03 &nbsp; 사업 가설</p>
-<h2>첫 방송이 끝난 뒤<br><em>무엇을 사고 싶어질까?</em></h2>
-<p class="v-sub">데뷔한 나연의 새벽 카톡에 답하고 싶은 사람과 여울의 노래를 소장하고 싶은 사람은 서로 다른 이유로 돌아옵니다. 게임 안에서 두 선택을 모두 해 볼 수 있게 했습니다.</p>
+<section class="v-beat" id="business" data-step="팬 활동" data-short="한 멤버에서 그룹으로">
+<p class="pm-label" id="story">01 &nbsp; 플레이와 수익 구조</p>
+<h2>세이코를 보러 왔다가 <em>미오를 발견하는 순간</em></h2>
+<p class="v-sub">미오 팬이 남긴 댓글을 누르면 손인사 3초 전으로 돌아갑니다. 이번엔 세이코가 돌아볼 때까지 기다리는 미오가 보입니다.</p>
 <div class="ny-switch" id="products" data-v="a">
-  <div class="v-seg" data-for="products" role="group" aria-label="시연 화면 전환"><button type="button" data-v="a">상품 관심 목록</button><button type="button" data-v="b">세 팬의 시점</button><button type="button" data-v="c">내 플레이와 수익</button></div>
-  <figure class="v-vis" data-show="a"><img class="zoom" loading="lazy" src="../assets/nayeon/album.jpg" alt="낙차 첫 음반, 공연, 키링 중 관심 상품을 담는 게임 화면"><figcaption class="v-cap">가격은 기획 예시입니다. 관심 목록에 담는 단계까지만 구현했습니다.</figcaption></figure>
-  <figure class="v-vis" data-show="b"><img class="zoom" loading="lazy" src="../assets/nayeon/fans.jpg" alt="마지막 장에서 멤버별로 무대를 본 팬들의 이야기를 읽는 화면"><figcaption class="v-cap">각자 다른 한 사람을 보러 왔던 팬이 다음에는 같은 공연을 기다립니다.</figcaption></figure>
-  <figure class="v-vis" data-show="c"><img class="zoom" loading="lazy" src="../assets/nayeon/revenue.jpg" alt="한 회차의 게임 행동과 게임 및 버추얼 엔터 수익 구조를 연결하는 마지막 장"><figcaption class="v-cap">엔딩을 본 후 열리는 마지막 장입니다. 방금 플레이한 기록으로 어떤 사업 기회가 생겼는지 되짚습니다.</figcaption></figure>
+  <div class="v-seg" data-for="products" role="group" aria-label="게임 화면 선택"><button type="button" data-v="a">세 팬의 시선</button><button type="button" data-v="b">음반과 공연</button><button type="button" data-v="c">내 플레이와 매출</button></div>
+  <figure class="v-vis" data-show="a"><img class="zoom" loading="lazy" src="../assets/nayeon/fans.jpg?v=sorane" alt="첫 무대에서 각자 다른 순간을 기억하는 세 멤버의 팬들"><figcaption class="v-cap">나연 편을 플레이할 수 있습니다. 미오와 리카의 이야기는 팬의 글로 소개합니다.</figcaption></figure>
+  <figure class="v-vis" data-show="b"><img class="zoom" loading="lazy" src="../assets/nayeon/album.jpg?v=sorane" alt="첫 음반과 공연, 키링을 관심 목록에 담는 게임 화면"><figcaption class="v-cap">가격은 예시입니다. 관심 목록에 담아도 결제되지 않습니다.</figcaption></figure>
+  <figure class="v-vis" data-show="c"><img class="zoom" loading="lazy" src="../assets/nayeon/revenue.jpg?v=sorane" alt="플레이한 기록에서 게임 상품과 엔터 사업의 접점을 보여 주는 마지막 장"><figcaption class="v-cap">엔딩을 보면 나의 선택이 어떤 상품으로 이어지는지 열어 볼 수 있습니다.</figcaption></figure>
 </div>
+<details class="v-more"><summary>게임과 엔터에서 각각 무엇을 팔까?</summary><div class="in">
 <dl class="pm-rows">
-  <div><dt>게임 매출</dt><dd>약속한 시각의 대화는 무료로 둡니다. 사진을 보고 먼저 연락하는 ‘모먼트’, 데이트 외전과 음성 편지를 선택 상품으로 설계했습니다. 먼저 연락하려면 시연권을 한 장 씁니다. 기다렸다가 무료로 대화해도 나연의 신뢰는 달라지지 않습니다.</dd></div>
-  <div><dt>엔터 매출</dt><dd>첫 곡을 정식 발매한다면 음원 정산과 음반 판매부터 시작합니다. 다음 무대를 기다리는 팬이 얼마나 되는지 확인한 뒤 공연 티켓과 굿즈로 확대합니다. 실연자, 모션 캡처, 유통, 제작과 배송 비용을 각각 계산해야 합니다.</dd></div>
-  <div><dt>다음 유입</dt><dd>공개 무대에서 팬이 공유한 구간을 보고 들어온 사람에게 해당 멤버의 첫 이야기를 엽니다. 기존 플레이어에겐 방송이 끝난 뒤 나연에게 온 카톡이 다시 게임을 열 이유가 됩니다.</dd></div>
-</dl>
-<p class="v-note">포트폴리오용 프로토타입입니다. 음원 유통과 실제 방송 출연, 결제는 아직 진행하지 않았습니다.</p>
+<div><dt>게임</dt><dd>약속한 시간에 오는 카톡은 무료입니다. 사진을 보고 먼저 연락하는 모먼트, 데이트 외전과 음성 편지를 선택 상품으로 뒀습니다.</dd></div>
+<div><dt>엔터</dt><dd>멤버별 이야기에서 모인 팬이 한 무대를 기다립니다. 음원 발매와 음악방송 출연을 추진하고, 유료 예약으로 수요와 마진을 확인한 뒤 음반, 공연, 굿즈에 투자합니다.</dd></div>
+<div><dt>다시 게임으로</dt><dd>팬이 공유한 몇 초를 보고 온 사람은 그 멤버의 이야기로, 기존 팬은 방송 직후 나연이 보낸 카톡으로 돌아옵니다.</dd></div>
+</dl><p>음원 유통과 방송 출연, 유료 판매는 사업 계획입니다.</p></div></details>
+<details class="v-more"><summary>나연과의 첫 만남부터 데뷔까지</summary><div class="in"><div class="ny-phone">
+<img class="zoom" src="../assets/nayeon/notice.jpg" loading="lazy" alt="나연의 사진을 보던 중 휴대폰에 뜬 메시지 알림">
+<div><p>떨어질 뻔한 휴대폰을 잡아 달라는 부탁으로 시작합니다. 인스타 사진에 답하고, 카톡으로 첫 합주 소식을 듣습니다. 데뷔조 발표 뒤에는 프로필 공개와 녹음, 티저를 거쳐 무대에 섭니다.</p><a class="pm-under" href="../play/full.html">첫 만남부터 플레이 →</a></div>
+</div></div></details>
 </section>
-<section class="v-beat" id="model" data-step="AI와 원가" data-short="40쌍을 비교하고 모델 역할을 유지했습니다">
-<p class="pm-label">04 &nbsp; 온라인 개발 버전의 비교 기록</p>
-<h2>말을 읽는 AI와 연기하는 AI,<br><em>역할을 바꾸면</em> 대화가 나아질까?</h2>
-<p class="v-sub">같은 상황 20개를 두 번씩 실행했습니다. 현행은 6.1 TERRA가 플레이어의 말을 해석하고 6.2 SOL이 나연을 연기합니다. 교체안은 두 모델의 역할을 바꿨습니다.</p>
+<section class="v-beat" id="model" data-step="AI와 원가" data-short="두 모델의 역할과 한 판 비용">
+<p class="pm-label">02 &nbsp; AI 대화 초대판</p>
+<h2>말뜻은 <em>6.1 TERRA</em>가 읽고<br>나연은 <em>6.2 SOL</em>이 연기합니다</h2>
+<p>두 모델의 역할을 바꿔 같은 상황을 40쌍 비교했습니다. AI 평가에서 기존 조합이 24쌍, 교체안이 8쌍 앞섰고 8쌍은 비겼습니다.</p>
+<details class="v-more"><summary>대사 평가 40쌍과 응답 시간 비교</summary><div class="in">
 <figure class="pm-trials">
   <figcaption>장면별 AI 비교 평가 <span>2026.12.15</span></figcaption>
   <div aria-hidden="true"><div class="trial"><b>1차</b>
@@ -373,31 +356,28 @@ img.zoom{cursor:zoom-in}
 <span class="swap" title="일상을 나누지 않은 밤, 교체안">20</span>
 </div></div>
   <ul><li><i class="keep"></i>현행 24쌍</li><li><i class="swap"></i>교체안 8쌍</li><li><i class="tie"></i>동률 8쌍</li></ul>
-  <p class="v-note">모델 이름을 가리고 같은 계열 AI 세 개에 각각 대사를 평가하게 했습니다. 두 표 이상을 받은 쪽을 선택했습니다. 실제 유저 선호도는 별도로 확인해야 합니다.</p>
+  <p class="v-note">모델명을 가리고 같은 계열 AI 세 개가 평가했습니다. 두 표 이상을 받은 쪽이 우세합니다. 실제 이용자 선호도는 아직 모릅니다.</p>
 </figure>
-<p><strong>현행 조합을 유지했습니다.</strong> 플레이어가 먼저 말한 36쌍에서 API 응답 완료 시간의 중앙값은 현행 6.20초, 교체안 7.33초였습니다. 나연이 먼저 말한 4쌍은 시간 비교에서 뺐습니다.</p>
-<p>두 조합 모두 놓친 순간도 있었습니다. 나연의 추측이 틀렸다고 말했는데도 대답을 재촉하거나 관계 점수가 떨어졌습니다. 그래서 플레이어가 바로잡은 추측을 일지와 다음 대화의 근거에서 제외하도록 고쳤습니다.</p>
-<a class="pm-under" href="../downloads/nayeon-40.csv" download>장면별 평가와 응답 시간 40쌍 내려받기 (CSV) ↓</a>
-<div class="ny-cost"><h3>한 판 비용은 목표보다 5.8% 높았습니다</h3>
-<p>12월 14일 온라인 버전으로 41번 입력해 자동 완주한 한 판의 게임 측 추정 비용은 <b>0.529달러</b>였습니다. 목표는 0.50달러였습니다. 플레이어 역할을 한 봇 비용은 제외했습니다.</p>
-<details class="v-more"><summary>유료 이용자 한 명이 얼마나 부담해야 할까?</summary><div class="in"><p>가령 100명이 각각 한 판씩 마치고 5명이 결제한다면, 게임 측 AI 비용만 52.90달러입니다. 이 비용을 충당하려면 결제자당 수수료와 다른 변동비를 뺀 금액이 평균 <strong>10.58달러</strong>는 남아야 합니다.</p><p>5%는 계산을 위한 가정입니다. 실제로는 중간에 나간 사람과 여러 번 플레이한 사람의 호출 비용까지 합산해야 합니다. 다음 테스트에서 진행 경로별 총비용과 상위 10%의 비용을 확인한 뒤 무료 대화 범위를 정하겠습니다.</p></div></details>
-</div>
+<p>같은 상황 20개를 두 번씩 실행했습니다. 플레이어가 먼저 말한 36쌍의 응답 시간 중앙값은 기존 조합 6.20초, 교체안 7.33초였습니다.</p>
+<p>두 조합 모두 나연의 짐작이 틀렸다고 알려 줘도 대답을 재촉하는 경우가 있었습니다. 플레이어가 바로잡은 추측은 일지와 다음 대화에서 제외했습니다.</p>
+<a class="pm-under" href="../downloads/nayeon-40.csv" download>장면별 평가 내려받기 (CSV) ↓</a>
+</div></details>
+<details class="v-more"><summary>한 판에 0.529달러, 목표를 5.8% 넘긴 비용</summary><div class="in">
+<p>온라인 개발판을 41번의 입력으로 자동 완주한 한 판의 추정 비용입니다. 목표는 0.50달러였고 플레이어 역할을 한 봇의 비용은 뺐습니다.</p>
+<p>100명이 한 판씩 마치면 AI 비용은 52.90달러입니다. 5명이 결제한다고 가정하면 수수료와 다른 변동비를 빼고 한 명당 10.58달러가 남아야 이 비용을 충당합니다. 중도 이탈과 반복 플레이 비용은 초대판에서 확인할 계획입니다.</p>
+</div></details>
 </section>
-<section class="v-beat" id="launch" data-step="출시 계획" data-short="다음 멤버 제작 전에 재시청부터 검증합니다">
-<p class="pm-label">05 &nbsp; 첫 방송 이벤트 운영 제안</p>
-<h2>다음 멤버를 만들기 전에<br><em>한 곡을 두 번 듣는지</em> 보겠습니다</h2>
-<p class="v-sub">먼저 검증할 질문은 하나입니다. 나연의 이야기를 먼저 만난 사람이 무대부터 본 사람보다 여울의 무대를 더 자주 다시 찾아올까요?</p>
-<ol class="pm-rows">
-  <li><b>공개 7일 전</b><div>같은 모집 경로의 신규 이용자를 무작위로 절반씩 나눕니다. A는 나연의 짧은 이야기로, B는 첫 무대로 시작합니다. 이후에는 두 그룹 모두 같은 곡과 댓글, 같은 다시 보기 메뉴를 이용합니다.</div></li>
-  <li><b>첫 방송 당일</b><div>개발팀과 배정, 첫 재생, 재생 오류, 직접 다시 보기, 다른 멤버 구간 선택을 구분해 기록합니다. 대화 원문은 수집하지 않습니다. 특정 기기에서 영상이 멈추면 홍보 확대를 보류하고 재생 문제부터 고칩니다.</div></li>
-  <li><b>공개 다음 날</b><div>첫 무대 도달률과 구간 선택률을 나눠 봅니다. A에서 무대 도달률이 낮으면 이야기 길이와 중단 지점을 확인합니다. 다른 멤버 구간을 본 사람이 적으면 댓글의 문구와 노출 위치를 점검합니다.</div></li>
-  <li><b>7일 관찰 후</b><div>각 그룹에 배정된 전체 인원 중 배정 후 7일 안에 재방문해 직접 무대를 다시 튼 사람의 비율을 비교합니다. 중도 이탈자는 분모에 남기고 자동 재생, 같은 방문의 구간 반복은 제외합니다.</div></li>
-</ol>
-<h3>어떤 결과라면 더 투자할까?</h3>
-<p>스토리로 시작한 그룹의 재시청률이 높고 제작비를 감당할 만큼 차이가 크면, 미오의 짧은 이야기까지 만들어 같은 효과가 나타나는지 보겠습니다. 차이가 작거나 불확실하면 다른 두 멤버의 장편 제작은 보류합니다.</p>
-<p>관심 목록에 담긴 음반 수는 수요의 단서입니다. 실제 제작량은 별도 유료 예약에서 확인한 주문 수와 건당 마진이 제작 고정비를 충당할 때 정하겠습니다.</p>
-<details class="v-more"><summary>실험 전에 합의할 판단 기준과 한계</summary><div class="in"><p>먼저 소규모로 기본 재시청률과 회당 비용을 구합니다. 추가 스토리 제작비를 회수하는 데 필요한 최소 상승 폭을 정한 뒤 표본 수와 실험 기간을 고정합니다. 관찰 종료 후 그룹 간 재시청률 차이의 95% 신뢰구간 하한이 그 기준을 넘는지 봅니다.</p><p>이번에 만든 두 시작점은 길이와 진입 순서가 모두 다릅니다. 첫 실험에서 알 수 있는 것은 두 경로 전체의 차이입니다. 손인사의 효과만 따로 보려면 플레이 시간과 순서를 맞추고 그 장면만 달리한 후속 비교가 필요합니다.</p></div></details>
-<div class="ny-actions"><a class="pm-cta" href="../play/demo.html">두 시작점 시연하기 →</a><a class="pm-under" href="../play/full.html">전체 게임 열기 ↗</a></div>
+<section class="v-beat" id="launch" data-step="출시 검증" data-short="7일 안에 돌아온 팬">
+<p class="pm-label">03 &nbsp; 첫 방송 운영안</p>
+<h2>일주일 안에 <em>다시 보러 올까?</em></h2>
+<p>나연을 먼저 만난 사람과 무대를 먼저 본 사람 중 누가 더 많이 돌아와 직접 〈낙차〉를 다시 틀었는지 비교합니다.</p>
+<details class="v-more"><summary>재시청률을 어떻게 재고 다음 멤버 제작을 결정할까?</summary><div class="in">
+<p>같은 경로로 모집한 신규 이용자를 무작위로 절반씩 나눕니다. 첫 장면 이후에는 두 그룹에 같은 무대와 댓글을 보여 줍니다. 재시청 보상은 없습니다.</p>
+<p>각 그룹에 배정된 전체 인원 중 7일 안에 다시 방문해 직접 무대를 재생한 비율을 봅니다. 이탈자는 분모에 남기고 자동 재생과 같은 방문에서의 반복 재생은 뺍니다.</p>
+<p>제작비를 회수할 최소 상승 폭과 표본 수를 먼저 정합니다. 재시청률 차이의 95% 신뢰구간 하한이 기준을 넘으면 미오의 짧은 이야기로 다시 검증합니다. 두 경로의 길이가 달라 손인사만의 효과는 따로 실험해야 합니다.</p>
+</div></details>
+<div class="ny-actions"><a class="pm-cta" href="../play/demo.html">두 시작점 플레이 →</a><a class="pm-under" href="#stage">첫 무대로 돌아가기 ↑</a></div>
+<p class="v-note">기획, 사업 가설과 검증 설계 이재민. 코드, 이미지, 안무 영상과 한국어 합성 보컬 제작에 AI를 활용했습니다. <a href="../play/CREDITS.md">제작 정보</a></p>
 </section>
 </div></div>
 </main>
@@ -405,6 +385,11 @@ img.zoom{cursor:zoom-in}
 <script>
 (() => {
  const movie = document.querySelector('#show'), help = document.querySelector('#video-help');
+ if ('VTTCue' in window && movie.addTextTrack) {
+   const words = [[0.0, "처마 끝에 매달린 빗방울"], [3.4, "하나 둘 셋 먼저 뛰어내려"], [6.9, "발끝만 보던 내가 고개를 들어"], [10.2, "저기 네가 손을 흔들어"], [12.4, "꼭대기에서 세상이 멈춘 찰나"], [15.2, "눈을 뜰래 이젠"], [18.72, "아찔한 낙차 내 맘이 쿵"], [22.1, "떨어지는 순간에 날아올라"], [25.6, "반짝인 널 따라 한 번 더 쿵"], [29.0, "반짝인 널 따라 한 번 더 쿵"], [32.36, "저 멀리 맨 끝자리까지"], [35.8, "내가 먼저 손을 흔들게"], [39.28, "이 높이만큼 널 좋아해"], [42.9, "하나 둘 셋"], [45.0, "낙차!"]];
+   const track = movie.addTextTrack('captions', '한국어 가사', 'ko');
+   words.forEach(([at, line], i) => track.addCue(new VTTCue(at, words[i+1]?.[0] ?? 46.733, line)));
+ }
  const cuts = Array.from(document.querySelectorAll('[data-at]'));
  cuts.forEach(btn => btn.addEventListener('click', async () => {
    help.textContent = '';
@@ -419,7 +404,7 @@ img.zoom{cursor:zoom-in}
  }));
  movie.addEventListener('timeupdate', () => {
    const active=cuts.filter(button=> Number(button.dataset.at) <= movie.currentTime).pop();
-   cuts.forEach(btn=>btn.classList.toggle('is-current',!movie.ended && btn===active));
+   cuts.forEach(btn=>btn.classList.toggle('is-current',!movie.ended && movie.currentTime < 39.3 && btn===active));
  });
 })();
 </script>

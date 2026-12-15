@@ -115,3 +115,25 @@
   .ny-actions {gap:6px 12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ny-cuts button{transition:none}}
+
+/* 첫 무대와 팬이 고른 장면 */
+.ny-title .ny-movie {min-width:0;scroll-margin-top:88px}
+.ny-title .ny-movie video {display:block;width:100%;background:#0b1021;border-radius:6px}
+.ny-title .ny-movie figcaption {display:flex;justify-content:space-between;align-items:baseline;margin:12px 0;color:var(--ink-2);font-size:14px}
+.ny-title .ny-movie figcaption b {color:var(--ink);letter-spacing:.045em}
+.ny-title .ny-cuts {margin-bottom:0}
+.ny-title .ny-cuts button {padding:13px 9px;min-width:0}
+.ny-title .ny-cuts span {font-size:14px}
+.ny-title .ny-cuts button.is-current time::before {content:none}
+.ny-title .ny-credits a {color:var(--ink-2);text-underline-offset:.19em}
+#video-help:empty {display:none}
+@media(min-width:1041px){
+ .pm-case .ny-title {grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);padding-block:100px 44px}
+}
+@media(max-width:640px){
+ .ny-title .ny-cuts {flex-direction:row}
+ .ny-title .ny-cuts button {display:flex;flex-wrap:wrap;justify-content:flex-start;align-content:flex-start;gap:4px;padding:10px 3px;border:0;font-size:13px}
+ .ny-title .ny-cuts button time {font-size:13px;margin-right:2px}
+ .ny-title .ny-cuts button span {width:100%;font-size:12px;line-height:1.5;margin:0}
+ .ny-title .ny-movie figcaption {font-size:13px;margin:9px 0}
+}
