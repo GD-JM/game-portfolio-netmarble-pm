@@ -49,5 +49,6 @@ CC0 1.0은 출처 표시 없이 쓸 수 있지만, 고마운 마음으로 모두
 
 - `after/yeoul.png`는 기존 `cg/cg-ep-stage.webp`의 세이코를 참고해 이 게임용으로 새로 생성한 미오, 세이코, 리카의 프로필 그림이다.
 - `after/nakcha.mp3`는 vidIQ의 Lyria 3 Pro로 만든 46.733초 분량의 한국어 합성 보컬 곡이다.
-- `after/nakcha.mp4`는 vidIQ의 MiniMax H3로 생성한 8초 안무 영상에 OpenAI ImageGen으로 만든 삽화와 추가 장면을 편집해 완성한 가상 음악방송이다. 객석과 시각 효과는 코드로 제작했다.
+- `after/nakcha.mp4`는 소라네의 가상 음악방송이다. OpenAI ImageGen으로 네 시점을 한 화면에 담은 첫 프레임을 만들고, vidIQ MiniMax H3로 네 시점이 동시에 움직이는 12초 분량의 영상을 생성했다. 각 시점을 분리해 Real-ESRGAN ncnn Vulkan의 `realesr-animevideov3` 모델로 두 배 확대했다.
+- 이 네 시점과 기존 MiniMax H3 안무 원본 8초 중 일부를 곡의 박자에 맞춰 편집했다. 같은 동작이 다시 나올 때는 다른 각도에서 보여 준다.
 - 위 생성물에는 각 제작 서비스의 이용 조건이 적용된다. 표에 명시한 OpenGameArt.org의 음원에만 CC0 1.0을 표시했다.
