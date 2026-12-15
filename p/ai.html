@@ -256,9 +256,10 @@ img.zoom{cursor:zoom-in}
 .srl-table td{font-variant-numeric:tabular-nums}
 </style>
 <link rel="stylesheet" href="../assets/portfolio-typography.css?v=1">
+<link rel="stylesheet" href="../assets/pm.css">
 </head>
 <body data-p="ai">
-<header class="v-top"><a class="home" href="../index.html">이재민<b>.</b></a><span class="now">AI와 만든 작업 도구: 반복 작업은 맡기고, 판단의 기준을 남기는 설계</span><a class="btn" href="../downloads/AI_작업_도구.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero supplement-hero"><div class="in"><h1>반복 작업은 도구에,<br>선택의 기준은 기획자에게</h1><p class="lead"><span class="kc"><span class="kc">리뷰를 읽고,</span> <span class="kc">지난 결정을 찾고,</span> <span class="kc">장면에 맞는 소리를 고르는 작업을 AI와 나눴습니다.</span></span></p><p class="supp-role"><span class="kc">개인 도구의 목적과 요구사항:</span> <span class="kc">본인 / 코드 구현과 데이터 처리:</span> <span class="kc">AI / 경매장: 팀 프로젝트</span></p></div></header>
+<header class="v-top"><a class="home" href="../index.html#projects" aria-label="이재민 포트폴리오 프로젝트 목록">이재민<b>.</b></a><span class="now">AI와 만든 작업 도구: 반복 작업은 맡기고, 판단의 기준을 남기는 설계</span><a class="btn" href="../downloads/AI_작업_도구.pdf" download>프로젝트 PDF 다운로드</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header><header class="v-hero supplement-hero"><div class="in"><h1>반복 작업은 도구에,<br>선택의 기준은 기획자에게</h1><p class="lead"><span class="kc"><span class="kc">리뷰를 읽고,</span> <span class="kc">지난 결정을 찾고,</span> <span class="kc">장면에 맞는 소리를 고르는 작업을 AI와 나눴습니다.</span></span></p><p class="supp-role"><span class="kc">개인 도구의 목적과 요구사항:</span> <span class="kc">본인 / 코드 구현과 데이터 처리:</span> <span class="kc">AI / 경매장: 팀 프로젝트</span></p></div></header>
 <div class="v-wrap"><aside class="v-spine" aria-label="기획의 핵심"><p>핵심만 이어 읽기</p><ol></ol></aside><main class="v-main">
 <section class="v-beat" id="ai-review" data-step="리뷰 분석" data-short="Steam Review Lab: 집계와 최종 해석을 나눕니다">
 <h2>평점 하나보다,<br><em>누가 무엇을 불편해했는지</em> 봅니다</h2><p class="v-sub"><span class="kc">Steam Review Lab은 이용자 리뷰를 모으고,</span> <span class="kc">언어, 플레이 시간,</span> <span class="kc">주제별 차이를 살펴보는 개인 분석 도구입니다.</span></p>
@@ -274,33 +275,41 @@ img.zoom{cursor:zoom-in}
 </div>
 <div class="srl-case" id="srl-origin">
 <h3><span class="kc">넷마블 〈일곱 개의 대죄: 오리진〉</span><br><span class="kc">스팀 리뷰 16,863건에 써 봤습니다</span></h3>
-<p class="srl-meta"><span class="kc">2026.12.10 수집, 스팀 공식 집계 16,870건 대비 99.96%.</span> <span class="kc">수집, 통계, 시장 분석 초안은 AI가 만들었고,</span> <span class="kc">직접 플레이한 평가와 운영 제안은 따로 씁니다.</span></p>
+<p class="srl-meta"><span class="kc">2026.12.10 수집, 스팀 공식 집계 16,870건 대비 99.96%.</span> <span class="kc">수집, 통계, 시장 분석 초안은 AI가 만들었고,</span> <span class="kc">리뷰로 확인할 수 있는 사실과 제가 제안하는 대응을 나눴습니다.</span></p>
 <div class="v-two srl-charts">
 <div class="v-panel"><h4><span class="kc">플레이 시간별 긍정률:</span> <span class="kc">두 번 꺾입니다</span></h4><ol class="srl-bars srl-play"><li><span class="srl-l">1시간 미만</span><span class="srl-t"><i style="width:25%"></i></span><b>25.3%</b><small>n=2,521</small></li><li><span class="srl-l">1~2시간</span><span class="srl-t"><i style="width:46%"></i></span><b>45.9%</b><small>n=1,505</small></li><li><span class="srl-l">2~5시간</span><span class="srl-t"><i style="width:64%"></i></span><b>64.0%</b><small>n=2,538</small></li><li><span class="srl-l">5~10시간</span><span class="srl-t"><i style="width:71%"></i></span><b>71.2%</b><small>n=2,134</small></li><li><span class="srl-l">10~20시간</span><span class="srl-t"><i style="width:71%"></i></span><b>70.7%</b><small>n=1,838</small></li><li><span class="srl-l">20~50시간</span><span class="srl-t"><i style="width:76%"></i></span><b>75.9%</b><small>n=2,311</small></li><li><span class="srl-l">50~100시간</span><span class="srl-t"><i style="width:78%"></i></span><b>77.9%</b><small>n=1,604</small></li><li><span class="srl-l">100시간 이상</span><span class="srl-t"><i style="width:63%"></i></span><b>63.4%</b><small>n=2,412</small></li></ol><p class="v-note"><span class="kc">첫 1시간에는 실행 실패, 튜토리얼 조작 먹통, 프레임 저하가,</span> <span class="kc">100시간 이후에는 하루 열쇠 한도와 재화 구조,</span> <span class="kc">순위 경쟁의 과금 유도가 주된 불만입니다.</span></p></div>
 <div class="v-panel"><h4><span class="kc">언어권별 긍정률:</span> <span class="kc">권역 차이가 큽니다</span></h4><ol class="srl-bars srl-lang"><li><span class="srl-l">스페인어권</span><span class="srl-t"><i style="width:76%"></i></span><b>76.4%</b><small>n=2,283</small></li><li><span class="srl-l">포르투갈어권</span><span class="srl-t"><i style="width:70%"></i></span><b>69.8%</b><small>n=2,610</small></li><li><span class="srl-l">영어권</span><span class="srl-t"><i style="width:59%"></i></span><b>59.3%</b><small>n=4,526</small></li><li><span class="srl-l">동슬라브권</span><span class="srl-t"><i style="width:52%"></i></span><b>51.9%</b><small>n=2,066</small></li><li><span class="srl-l">동남아</span><span class="srl-t"><i style="width:46%"></i></span><b>46.4%</b><small>n=336</small></li><li><span class="srl-l">일본어</span><span class="srl-t"><i style="width:46%"></i></span><b>45.7%</b><small>n=346</small></li><li><span class="srl-l">중화권</span><span class="srl-t"><i style="width:31%"></i></span><b>30.8%</b><small>n=987</small></li></ol><p class="v-note"><span class="kc">중화권 리뷰의 16.8%(166건)가 원신을 언급했고</span> <span class="kc">그중 79%가 부정입니다.</span> <span class="kc">언어는 국가가 아니라 대리 지표로만 읽습니다.</span></p></div>
 </div>
 <ul class="srl-finds">
 <li><b>조작감과 UI</b><span class="kc">부정률 68.0%(n=1,120)로,</span> <span class="kc">언급하지 않은 리뷰보다 1.85배 높습니다.</span> <span class="kc">한국어 리뷰에서도 가장 많이 말한 불만입니다.</span></li>
-<li><b>9월 3일 급증</b><span class="kc">하루 70건 중 47건이 프랑스어였습니다.</span> <span class="kc">플레이 296시간(중간값)의 이용자들이</span> <span class="kc">반주년 모드 제외와 소통을 거의 같은 문장으로 항의했습니다.</span></li>
+<li><b>9월 3일의 리뷰 급증</b><span class="kc">하루 70건 중 47건이 프랑스어였습니다.</span> <span class="kc">플레이 296시간(중간값)의 이용자들이</span> <span class="kc">반주년 모드 제외와 소통을 거의 같은 문장으로 항의했습니다.</span></li>
 <li><b>개발사 답변의 치우침</b><span class="kc">간체 리뷰에는 22.9%, 프랑스어에는 10.1% 답했지만,</span> <span class="kc">평가가 가장 좋은 브라질 포르투갈어 2,506건에는 0건,</span> <span class="kc">스페인어 1,832건에는 1건이었습니다.</span></li>
 <li><b>최근 회복의 조건</b><span class="kc">최근 90일 긍정률 77%의 대부분은 11월 23~30일에 몰린 609건입니다.</span> <span class="kc">본문 중간값이 17자(전체 66자)라,</span> <span class="kc">원인을 확인하기 전에는 회복으로 읽지 않습니다.</span></li>
 </ul>
 <details class="v-more"><summary>표본과 판단을 미룬 것</summary><div class="in"><p><span class="kc">전체 긍정률은 61.1%이고 스팀 공식 61.1%와 같습니다.</span> <span class="kc">출시 달인 3월 리뷰가 63%라 전체 평점은 첫 달 인상에 크게 좌우됩니다.</span> <span class="kc">도움이 5개 이상인 리뷰는 긍정률 34.0%(n=867)로 훨씬 비판적입니다.</span></p><p><span class="kc">번역 품질은 언급률 0.9%라 일반화하지 않았고,</span> <span class="kc">매출과 잔존율은 리뷰로 알 수 없습니다.</span> <span class="kc">9월 모드 제외는 리뷰의 주장이라 공지 원문 확인이 남아 있습니다.</span></p></div></details>
-<!-- 본인 작성 자리: 직접 플레이한 평가와 운영 제안을 쓴 뒤 hidden 속성을 지운다. -->
-<div class="srl-mine" hidden>
-<h4>직접 플레이한 평가와 운영 제안</h4>
-<p></p>
+<div class="pm-global" id="srl-action">
+<p class="pm-label">운영 대응 제안 <span>/</span> 글로벌 출시 후 첫 점검</p>
+<h3>두 게임에서 로그인이 막혔다면<br>먼저 같은 환경에서 재현하겠습니다</h3>
+<p>〈오리진〉과 〈킹스로드〉에 넷마블 ID로 로그인한 뒤 흰 사각형만 뜬다는 제보가 있었습니다. 조작감에 대한 불만도 많았지만, 접속이 막히면 첫 플레이 자체가 불가능합니다. 제보 수가 적어도 먼저 확인할 문제로 골랐습니다.</p>
+<ol class="pm-rows">
+  <li><b>현지 운영</b><div>러시아어 제보 원문에서 발생 시각과 오류 화면을 모읍니다. 실제 접속 국가와 운영체제, 클라이언트 버전은 별도로 확인합니다. 리뷰 언어만으로 이용자의 위치를 정할 수는 없습니다.</div></li>
+  <li><b>개발과 QA</b><div>동일한 환경에서 두 게임의 로그인 화면을 열고, 인증창이 뜨기 전과 인증이 끝난 뒤 중 어느 단계에서 멈추는지 비교합니다. 증상이 같아도 원인은 다를 수 있습니다.</div></li>
+  <li><b>사업PM</b><div>같은 시간대에 로그인 버튼을 누른 세션 중 인증을 마친 세션의 비율을 권역과 버전별로 봅니다. 인증창이 뜨지 않은 세션도 분모에 포함합니다. 특정 버전에서만 하락했다면 해당 버전의 배포 확대를 보류하고 현지 공지를 준비합니다.</div></li>
+</ol>
+<p class="v-note">개인 분석에 쓴 자료는 공개 스팀 리뷰입니다. 사내 로그인 지표와 현지 재현 결과는 서비스팀과 확인할 항목입니다.</p>
+<a class="pm-under" href="#srl-compare">세 작품의 수치 대조하기 ↓</a>
 </div>
+
 </div>
 
 <div class="srl-case srl-compare" id="srl-compare">
 <h3><span class="kc">같은 기준으로</span> <span class="kc">넷마블 PC 출시작 세 편을 비교했습니다</span></h3>
 <p class="srl-meta"><span class="kc">2026.12.10 수집, 세 작품 리뷰 30,740건.</span> <span class="kc">수집, 통계, 시장 분석 초안은 AI가 만들었습니다.</span></p>
-<div class="srl-table-wrap"><table class="srl-table"><caption class="sr">넷마블 PC 출시작 세 편의 스팀 리뷰 비교</caption><thead><tr><th scope="col"><span class="sr">항목</span></th><th scope="col">일곱 개의 대죄: 오리진</th><th scope="col">나 혼자만 레벨업: 어라이즈 오버드라이브</th><th scope="col">왕좌의 게임: 킹스로드</th></tr></thead><tbody><tr><th scope="row">출시, 개발</th><td>2026.03, 넷마블 F&amp;C</td><td>2025.11, 넷마블네오</td><td>2026.05, 넷마블네오</td></tr><tr><th scope="row">판매 방식</th><td>부분 유료</td><td>유료 패키지</td><td>부분 유료</td></tr><tr><th scope="row">리뷰(수집률)</th><td>16,863건 (99.96%)</td><td>9,549건 (99.98%)</td><td>4,328건 (97.74%)</td></tr><tr><th scope="row">긍정률</th><td>61.1%</td><td>71.3%</td><td>63.5%</td></tr><tr><th scope="row">가장 큰 약점</th><td>조작감과 UI</td><td>버그, 가성비</td><td>버그, 과금, 서버</td></tr><tr><th scope="row">평가가 꺾이는 구간</th><td>1시간 미만, 100시간 이상</td><td>50시간 이상</td><td>5시간 전후</td></tr><tr><th scope="row">가장 낮은 권역</th><td>중화권 30.8%</td><td>중화권 46.3%</td><td>동슬라브권 36.6%</td></tr><tr><th scope="row">한국어 리뷰</th><td>56.9%</td><td>55.1%</td><td>79.8%</td></tr><tr><th scope="row">스팀 개발사 답변</th><td>719건 (4.3%)</td><td>0건</td><td>857건 (19.8%)</td></tr></tbody></table></div>
+<div class="srl-table-wrap"><table class="srl-table"><caption class="sr">넷마블 PC 출시작 세 편의 스팀 리뷰 비교</caption><thead><tr><th scope="col"><span class="sr">항목</span></th><th scope="col">일곱 개의 대죄: 오리진</th><th scope="col">나 혼자만 레벨업: 어라이즈 오버드라이브</th><th scope="col">왕좌의 게임: 킹스로드</th></tr></thead><tbody><tr><th scope="row">출시, 개발</th><td>2026.03, 넷마블 F&amp;C</td><td>2025.11, 넷마블네오</td><td>2026.05, 넷마블네오</td></tr><tr><th scope="row">판매 방식</th><td>부분 유료</td><td>유료 패키지</td><td>부분 유료</td></tr><tr><th scope="row">리뷰(수집률)</th><td>16,863건 (99.96%)</td><td>9,549건 (99.98%)</td><td>4,328건 (97.74%)</td></tr><tr><th scope="row">긍정률</th><td>61.1%</td><td>71.3%</td><td>63.5%</td></tr><tr><th scope="row">가장 큰 약점</th><td>조작감과 UI</td><td>버그, 가성비</td><td>버그, 과금, 서버</td></tr><tr><th scope="row">평가가 꺾이는 구간</th><td>1시간 미만, 100시간 이상</td><td>50시간 이상</td><td>5시간 전후</td></tr><tr><th scope="row">긍정률이 가장 낮은 언어권</th><td>중화권 30.8%</td><td>중화권 46.3%</td><td>동슬라브권 36.6%</td></tr><tr><th scope="row">한국어 리뷰</th><td>56.9%</td><td>55.1%</td><td>79.8%</td></tr><tr><th scope="row">스팀 개발사 답변</th><td>719건 (4.3%)</td><td>0건</td><td>857건 (19.8%)</td></tr></tbody></table></div>
 <ul class="srl-finds">
-<li><b>잘 쓰인 리뷰일수록 비판적</b><span class="kc">도움이 5개 이상 달린 리뷰의 긍정률은 세 작품 모두 34~36%로,</span> <span class="kc">전체 평점보다 27~37%p 낮습니다.</span></li>
+<li><b>도움이 5개 이상인 리뷰</b><span class="kc">도움이 5개 이상 달린 리뷰의 긍정률은 세 작품 모두 34~36%로,</span> <span class="kc">전체 평점보다 27~37%p 낮습니다.</span></li>
 <li><b>첫 1시간이 가장 낮음</b><span class="kc">1시간 미만에 쓴 리뷰의 긍정률은 25~36%입니다.</span> <span class="kc">실행 실패, 튜토리얼 조작, 프레임 저하가 공통으로 나옵니다.</span></li>
-<li><b>같은 권역, 다른 이유</b><span class="kc">중화권은 세 작품 모두 평균보다 낮지만,</span> <span class="kc">오리진은 원신 비교, 나 혼자만 레벨업은 상시 온라인 요구,</span> <span class="kc">킹스로드는 과금과 지연이 중심입니다.</span></li>
+<li><b>같은 언어권, 다른 이유</b><span class="kc">중화권은 세 작품 모두 평균보다 낮지만,</span> <span class="kc">오리진은 원신 비교, 나 혼자만 레벨업은 상시 온라인 요구,</span> <span class="kc">킹스로드는 과금과 지연이 중심입니다.</span></li>
 <li><b>러시아 접속</b><span class="kc">넷마블 ID를 쓰는 오리진과 킹스로드에서</span> <span class="kc">로그인 뒤 흰 사각형만 뜬다는 같은 증상이 나왔습니다.</span> <span class="kc">킹스로드의 동슬라브권 긍정률은 36.6%입니다.</span></li>
 </ul>
 <details class="v-more"><summary>작품별로 두드러진 것과 판단을 미룬 것</summary><div class="in"><p><span class="kc">나 혼자만 레벨업은 가챠 없는 유료 패키지로 팔았지만,</span> <span class="kc">6월 17일 유료 DLC에 강한 캐릭터와 무기를 넣은 뒤 이틀간 78건, 부정 50%의 항의가 몰렸습니다.</span> <span class="kc">스팀 리뷰 9,549건에 개발사 답변은 없습니다.</span></p><p><span class="kc">킹스로드는 리뷰의 57%가 중화권이고,</span> <span class="kc">첫 5시간 75%에서 메인 스토리의 전투력 확인과 과금 압박이 나오는 5~10시간에 59%로 떨어집니다.</span></p><p><span class="kc">11월 23~30일에는 세 작품 모두 긍정 리뷰가 늘었습니다.</span> <span class="kc">공통 요인일 수 있지만 원인은 확정하지 않았고,</span> <span class="kc">매출과 잔존율은 리뷰로 알 수 없습니다.</span></p></div></details>

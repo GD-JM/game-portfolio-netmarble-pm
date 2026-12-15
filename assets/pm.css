@@ -1,0 +1,117 @@
+/* 기존 포트폴리오의 두 테마와 프로젝트별 색상을 유지한다. */
+:root { --nm-tone:#b2cfff; --nm-title:#f5f6fa; }
+[data-theme="light"] { --nm-tone:#254f96; --nm-title:#171a21; --a-nayeon:#a03560; }
+#resume, #srl-origin, #srl-action, #srl-compare, #update-history, #projects {scroll-margin-top:90px}
+.pm-label {font-size:14px; line-height:1.45; font-weight:680; margin:0 0 16px; color:var(--accent)}
+.pm-label>span,.pm-works small span {color:var(--ink-3);padding:0 .3em;font-weight:400}
+.pm-under {display:inline-flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;line-height:1.5;font-weight:640;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--ink-3);min-height:42px}
+.pm-under:hover, .pm-under:focus-visible {color:var(--accent);text-decoration-color:currentColor}
+.pm-cta {display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:6px;min-height:46px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:730;font-size:15px;line-height:1.4;padding:12px 20px;white-space:nowrap}
+.pm-cta:hover,.pm-cta:focus-visible {background:var(--accent);color:var(--bg)}
+/* 사례 본문 */
+.pm-case {--accent:var(--nm-tone);--pc:var(--nm-tone);--on-pc:var(--bg)}
+.pm-case .ny-title {padding:110px clamp(16px,4vw,40px) 48px;margin:0 auto;max-width:1280px;display:grid;grid-template-columns: .94fr 1.06fr;align-items:center;gap:clamp(32px,4vw,64px)}
+.ny-title h1 {font-size:clamp(37px,3.74vw,51px);line-height:1.22;font-weight:780;letter-spacing:-.045em;margin:0 0 20px}
+.ny-title figure {margin:0}
+.ny-title figure img {width:100%;aspect-ratio:1.49;object-fit:cover;border-radius:6px}
+.ny-title figcaption {font-size:13px;margin-top:9px;color:var(--ink-3)}
+.title-copy>p:not(.pm-label) {font-size:17px;line-height:1.75;margin:0;max-width:29em;color:var(--ink-2);text-wrap:pretty}
+.ny-actions {display:flex;gap:8px 19px;flex-wrap:wrap;align-items:center;margin:24px 0 0}
+.title-copy>p.ny-credits {font-size:14px;line-height:1.6;color:var(--ink-3);margin-top:18px;max-width:36em}
+.pm-case .v-spine {padding-top:54px}
+.pm-case .v-wrap {border-top:1px solid var(--line)}
+.pm-case .v-beat {padding:54px 0 60px;scroll-margin-top:55px}
+.pm-case .v-beat:first-child {border-top:0}
+.pm-case .v-beat h2 {font-size:clamp(29px,2.76vw,38px);line-height:1.32;margin:0 0 20px;text-wrap:pretty;letter-spacing:-.03em;max-width:none}
+.pm-case .v-beat h3, .pm-global h3 {margin:26px 0 10px;line-height:1.4;letter-spacing:-.025em;font-size:23px}
+.pm-case .v-beat p:not(.pm-label, .v-note),.pm-rows, .pm-global>p:not(.pm-label, .v-note) {color:var(--ink-2);line-height:1.78;text-wrap:pretty}
+.pm-case strong, .pm-case b {color:var(--ink)}
+.pm-case .v-beat .v-sub {max-width:45em}
+.pm-case .v-note,.pm-global .v-note {font-size:14px;line-height:1.65}
+.ny-phone {display:grid;grid-template-columns: minmax(160px,26%) 1fr;align-items:center;gap:clamp(24px,4vw,60px);margin-bottom:30px}
+.ny-phone img {border-radius:6px;max-height:420px;margin:auto}
+.pm-case .ny-phone h3 {margin:0}
+.ny-movie video {aspect-ratio:16/9;object-fit:contain}
+.pm-case .v-vis img,.pm-case .v-vis video {border-radius:6px;box-shadow:none}
+.ny-cuts {display:flex;align-items:stretch;border-block:1px solid var(--line);margin-bottom:23px}
+.ny-cuts button {appearance:none;text-align:left;flex:1;border:none;background:none;color:var(--ink-2);font-size:15px;line-height:1.35;cursor:pointer;padding:18px 12px;transition:background-color .15s}
+.ny-cuts button:hover,.ny-cuts button.is-current {background:var(--card2)}
+.ny-cuts time {color:var(--accent);font-size:14px;font-weight:660;font-variant-numeric:tabular-nums;margin-right:12px}
+.ny-cuts span {display:block;font-size:15px;margin-top:6px}
+.ny-cuts button.is-current time::before {content:"▷ ";font-size:11px}
+#video-help:empty {display:none}
+.ny-switch .v-seg {background:none;padding:0;gap:0;border:0;border-bottom:1px solid var(--line);border-radius:0;display:flex}
+.ny-switch .v-seg button {border-radius:0;padding:12px 14px;font-size:15px;color:var(--ink-2)}
+.ny-switch .v-seg button[aria-pressed=true] {background:none;color:var(--accent);box-shadow:inset 0 -2px currentColor}
+.pm-rows {padding:0;margin:20px 0;list-style:none}
+.pm-rows>li, .pm-rows>div {display:grid;grid-template-columns:116px minmax(0,1fr);gap:15px;align-items:baseline;padding:19px 0;border-top:1px solid var(--line)}
+.pm-rows>li:last-child,.pm-rows>div:last-child {border-bottom:1px solid var(--line)}
+.pm-rows dt, .pm-rows b {font-weight:680;line-height:1.5;color:var(--ink)}
+.pm-rows dd {margin:0}
+.pm-global {padding:30px 0;margin:28px 0;border-block:1px solid var(--line);--accent:var(--nm-tone)}
+.pm-global h3 {margin-top:12px}
+.pm-trials {margin:20px 0 24px;padding:24px 0;border-block:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pm-trials figcaption {display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:680;margin-bottom:18px}
+.pm-trials figcaption span {font-size:14px;color:var(--ink-3);font-weight:400}
+.trial {display:grid;grid-template-columns:40px repeat(20,minmax(0,1fr));gap:4px;margin:4px 0;align-items:center}
+.trial b {font-size:14px}
+.trial span {display:grid;place-items:center;aspect-ratio:1;line-height:1;font-size:clamp(11px,1vw,14px);font-weight:620;border-radius:3px}
+.pm-trials .keep {color:var(--bg);background:var(--nm-tone)}
+.pm-trials .swap {color:var(--bg);background:var(--a-nayeon)}
+.pm-trials .tie {background:var(--card2);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+.pm-trials ul {padding:0;display:flex;gap:20px;flex-wrap:wrap;list-style:none;font-size:14px;margin:18px 0 0;line-height:1.45}
+.pm-trials i {display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.ny-cost {background:var(--bg2);padding:24px 28px;margin-top:30px}
+.pm-case .ny-cost h3 {margin:0}
+.ny-cost .v-more {margin:0}
+.ny-cost .v-more summary {padding-bottom:4px}
+.ny-cost .v-more .in {padding:16px 0 0}
+@media(max-width:1040px){
+  .pm-case .v-spine {padding:10px clamp(16px,4vw,40px)}
+  .pm-case .v-beat, #srl-origin, #srl-action, #srl-compare, #update-history {scroll-margin-top:118px}
+}
+@media(min-width:781px) and (max-width:965px){
+  .pm-case .ny-title {grid-template-columns:1fr 1fr;gap:22px}
+  .ny-title h1 {font-size:34px}
+  .ny-title figure img {aspect-ratio:1.05}
+}
+@media(max-width:780px){
+  .pm-case .v-top .home {margin-right:auto}
+  .pm-case .v-top .now {display:block}
+  .pm-case .ny-title {grid-template-columns:minmax(0,1fr);gap:30px;padding-block:88px 35px}
+  .pm-label {font-size:13px}
+  .ny-title h1 {font-size:clamp(31px,6.9vw,40px)}
+  .ny-title figure img {aspect-ratio:1.78}
+  .ny-phone {grid-template-columns: minmax(120px,30%) 1fr;gap:24px}
+  .ny-phone h3 {font-size:21px}
+  .trial {grid-template-columns:32px repeat(10,minmax(0,1fr));margin:12px 0}
+  .trial b {grid-row:span 2}
+  .pm-case .v-beat {padding:38px 0 40px}
+  .ny-actions {margin-top:18px;gap:10px 20px}
+}
+@media(max-width:560px){
+  .title-copy>p:not(.pm-label) {font-size:16px}
+  .title-copy>p.ny-credits {font-size:13px}
+  .pm-case .ny-title {gap:22px;padding-bottom:20px}
+  .ny-actions .pm-cta {font-size:14px;padding:10px 15px}
+  .ny-actions .pm-under {font-size:14px}
+  .ny-phone {display:block}
+  .ny-phone img {height:350px;margin-bottom:22px}
+  .pm-rows>li,.pm-rows>div {grid-template-columns:1fr;gap:6px;padding:16px 0}
+  .ny-cuts {flex-direction:column}
+  .ny-cuts button {display:grid;grid-template-columns:62px 72px 1fr;gap:4px;align-items:baseline;padding:12px 4px;min-height:46px}
+  .ny-cuts button+button {border-top:1px solid var(--line-soft)}
+  .ny-cuts span,.ny-cuts time {margin:0;font-size:14px}
+  .ny-switch .v-seg {justify-content:space-between}
+  .ny-switch .v-seg button {font-size:13px;padding:10px 4px}
+  .pm-trials ul {gap:12px;font-size:13px}
+  .pm-case .v-beat h2 {font-size:26px}
+  .pm-case .v-beat h3,.pm-global h3 {font-size:21px}
+  .ny-cost {padding:22px 18px}
+}
+@media(max-width:370px){
+  .ny-switch .v-seg button {font-size:12px;padding-inline:2px}
+  .pm-case .v-beat h2 {font-size:24px}
+  .ny-actions {gap:6px 12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ny-cuts button{transition:none}}
