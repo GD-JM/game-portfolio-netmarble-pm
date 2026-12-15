@@ -8,7 +8,7 @@
 
 | 프로젝트 | 구분 | 주요 작업 | 보기 |
 | --- | --- | --- | --- |
-| 강나연과 여울 | 개인, 스토리 게임 | 첫 대화부터 버추얼 그룹 데뷔까지의 팬 경험, AI 비교와 비용 검토 | [사업 기획](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/nayeon.html) / [짧은 시연](https://gd-jm.github.io/game-portfolio-netmarble-pm/play/demo.html) / [본편](https://gd-jm.github.io/game-portfolio-netmarble-pm/play/full.html) |
+| 강나연과 소라네 | 개인, 스토리 게임 | 첫 대화부터 버추얼 그룹 데뷔까지의 팬 경험, AI 비교와 비용 검토 | [사업 기획](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/nayeon.html) / [짧은 시연](https://gd-jm.github.io/game-portfolio-netmarble-pm/play/demo.html) / [본편](https://gd-jm.github.io/game-portfolio-netmarble-pm/play/full.html) |
 | Darkest Refined | 개인, 리밸런스 모드 | 영웅 밸런스 설계, 수치 판단과 변경 근거 기록 | [소개](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/darkest.html) / [저장소](https://github.com/GD-JM/darkest-dungeon-rebalance) |
 | Steam Review Lab | 개인, 분석 도구 | 넷마블 게임 세 편의 스팀 리뷰 분석과 운영 제안 | [사례](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/ai.html#srl-origin) |
 | Samurai Kendo | 개인, Unity 프로토타입 | 1대1 검술 대전의 행동, 거리, 판정과 자원 설계 | [소개와 영상](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/kendo.html) |
@@ -21,7 +21,7 @@
 - 수업과 기획 과제: [쿠크세이튼의 랜덤 박스](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/dungeon.html), [오버워치 설계 제안](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/overwatch.html)
 - 기타: [AI와 만든 작업 도구](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/ai.html)
 
-[강나연 게임의 소리와 글꼴 출처](play/CREDITS.md)
+[강나연의 무대, 사운드와 글꼴 출처](play/CREDITS.md)
 
 ## 저장소 구성
 
