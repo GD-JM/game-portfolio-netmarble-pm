@@ -260,6 +260,8 @@ img.zoom{cursor:zoom-in}
 <style>
 .ny-offer dd b{display:block;margin-bottom:3px}
 .ny-offer dt{font-variant-numeric:tabular-nums}
+.ny-actions.ny-trials{margin:20px 0 10px;gap:14px 28px;align-items:center;flex-wrap:wrap}
+#revenue .ny-preview{margin:0;color:var(--ink-2);font-size:14px;line-height:1.65}
 .ny-math{margin:34px 0 24px}
 .ny-math h3{font-size:clamp(23px,3vw,30px);margin:0 0 12px;letter-spacing:-.04em}
 .ny-math .v-seg{margin:4px 0 16px}
@@ -317,18 +319,21 @@ img.zoom{cursor:zoom-in}
 <section class="v-beat" id="revenue" data-step="상품과 손익" data-short="묶음 상품의 손익분기점">
 <p class="pm-label">01 &nbsp; 첫 결제 실험 &nbsp; / &nbsp; 출시 전 가정</p>
 <h2>답장은 무료로 남기고<br><em>그날 밤의 외전</em>을 팝니다</h2>
-<p class="v-sub">첫 방송 뒤 나연의 카톡에 답하면 약속한 대화는 끝까지 이어집니다. 대화가 끝난 뒤에만 팬이 첫 무대의 뒷이야기를 미리 들어볼 수 있습니다.</p>
+<p class="v-sub">나연에게 답장을 보내고 대화가 끝난 뒤에만 상품을 보여 줍니다. 그냥 지나쳐도 다음 카톡과 공연은 그대로 열립니다.</p>
 <dl class="pm-rows ny-offer">
-<div><dt>3,300원</dt><dd><b>음성 편지</b>무대에서 누구를 보고 손을 흔들었는지, 나연이 대기실에서 따로 녹음한 편지입니다.</dd></div>
-<div><dt>9,900원</dt><dd><b>첫 무대 묶음</b>편지와 함께, 둘이 놀이공원에 다시 가는 데이트 외전과 연습 사진을 담습니다.</dd></div>
+<div><dt>3,300원</dt><dd><b>음성 편지</b>무대에서 손을 흔든 나연이 팬의 손팻말 뒷면에서 읽은 한마디를 들려줍니다.</dd></div>
+<div><dt>9,900원</dt><dd><b>첫 무대 묶음</b>같은 편지에 놀이공원 데이트 외전과 미오가 뒷면에 글을 남긴 첫 녹음 사진을 더합니다.</dd></div>
 </dl>
+<div class="ny-actions ny-trials"><a class="pm-under" href="../play/demo.html?v=offer1#solo">단품만 볼 때 →</a><a class="pm-cta" href="../play/demo.html?v=offer1#offer">묶음도 함께 볼 때 →</a></div>
+<p class="v-note ny-preview">같은 카톡 뒤의 두 가지 시연입니다. 편지는 대본으로, 외전은 첫 대사를 합성 음성으로 확인할 수 있습니다. 결제는 없습니다.</p>
 <div class="ny-math" id="sales" data-v="b">
 <h3>묶음을 몇 건 팔아야 할까?</h3>
-<p>첫 무대를 본 1만 명의 30일을 가정했습니다. 묶음을 추가하면 단품 구매가 500건에서 320건으로 줄어든다고 봤습니다.</p>
+<p>첫 무대 관람자 1만 명의 30일간 구매를 가정했습니다. 묶음을 추가하면 단품 구매가 500건에서 320건으로 줄어든다고 봤습니다.</p>
 <div class="v-seg" data-for="sales" role="group" aria-label="묶음 판매량 가정"><button type="button" data-v="a">200건</button><button type="button" data-v="b">300건</button><button type="button" data-v="c">400건</button></div>
 <div aria-live="polite" aria-atomic="true"><div class="ny-delta"><span>단품 대비 손익 차이</span><strong><span data-show="a">−296,000원</span><span data-show="b">+354,000원</span><span data-show="c">+1,004,000원</span></strong></div>
 <p class="ny-reason"><span data-show="a">결제액은 늘지만 제작비를 회수하지 못합니다. 다음 외전의 제작 범위를 줄입니다.</span><span data-show="b">단품 판매 감소와 제작비를 메웠습니다. 첫 주 재방문이 유지되는지 확인한 뒤 다음 편을 결정합니다.</span><span data-show="c">다음 멤버의 짧은 외전도 시험할 여유가 생깁니다. 음반은 유료 예약을 따로 받습니다.</span></p></div>
 <table><caption>모의 손익 비교 &nbsp; / &nbsp; 금액 단위 원</caption><thead><tr><th scope="col">30일 기준</th><th scope="col">단품만</th><th scope="col">묶음 추가</th></tr></thead><tbody><tr><th scope="row">단품 구매</th><td>500건</td><td><span data-show="a">320건</span><span data-show="b">320건</span><span data-show="c">320건</span></td></tr><tr><th scope="row">묶음 구매</th><td>없음</td><td><span data-show="a">200건</span><span data-show="b">300건</span><span data-show="c">400건</span></td></tr><tr><th scope="row">결제액</th><td>1,650,000</td><td><span data-show="a">3,036,000</span><span data-show="b">4,026,000</span><span data-show="c">5,016,000</span></td></tr><tr><th scope="row">변동비 등 차감 후</th><td>1,100,000</td><td><span data-show="a">2,004,000</span><span data-show="b">2,654,000</span><span data-show="c">3,304,000</span></td></tr><tr><th scope="row">추가 제작비</th><td>0</td><td><span data-show="a">1,200,000</span><span data-show="b">1,200,000</span><span data-show="c">1,200,000</span></td></tr><tr><th scope="row">남는 금액</th><td>1,100,000</td><td><span data-show="a">804,000</span><span data-show="b">1,454,000</span><span data-show="c">2,104,000</span></td></tr></tbody></table>
+<p class="v-note ny-demand">1만 명 중 2천 명이 카톡에 답한다고 가정하면 단품만 팔 때는 그중 500명(25%)이 결제해야 합니다. 묶음을 함께 팔 때는 <b><span data-show="a">520명(26%)</span><span data-show="b">620명(31%)</span><span data-show="c">720명(36%)</span></b>이 결제해야 위 금액이 나옵니다.</p>
 <p class="v-note">단품 180건에서 잃는 39만 6천 원과 추가 제작비 120만 원을 메우려면 묶음이 <b>최소 246건</b> 팔려야 합니다. 게임 전체의 흑자 기준과는 다릅니다.</p>
 </div>
 <details class="v-more"><summary>가격과 원가를 정한 근거, 계산표 내려받기</summary><div class="in">
@@ -337,8 +342,9 @@ img.zoom{cursor:zoom-in}
 <p>공통 개발비, 광고비, 무료 대화 원가는 두 안에 같다고 보고 제외했습니다. 신작 전체의 수익성은 신규 유치비와 AI 비용까지 포함해 다시 봅니다.</p>
 <a class="pm-under" href="../downloads/sorane-sales.csv" download>판매량별 계산표 CSV ↓</a>
 </div></details>
-<details class="v-more"><summary>실제 판매 실험에서 지킬 기준</summary><div class="in">
-<p>첫 무대를 본 이용자를 무작위로 나눠 같은 시점에 단품만, 또는 단품과 묶음 중 하나를 제안합니다. 계정당 한 번만 구매할 수 있고, 안내를 닫아도 다음 카톡은 그대로 옵니다.</p>
+<details class="v-more"><summary>답장한 팬이 적다면 어떻게 할까?</summary><div class="in">
+<p>단품 320건에 묶음 246건을 더하면 최소 566명이 결제해야 합니다. 상품을 본 사람이 이보다 적다면 전원이 사도 목표를 채울 수 없습니다. 이때는 외전 제작을 보류하고, 답장을 건너뛴 팬도 공연표에서 직접 찾아볼 수 있는 공개 리허설 상품을 별도로 시험합니다.</p>
+<p>첫 무대를 본 계정을 무작위로 나눕니다. 두 집단 모두 답장을 마친 사람에게만 같은 시점에 제안합니다. 한쪽은 단품만, 다른 쪽은 단품과 묶음 중 하나를 고를 수 있습니다. 계정당 한 번만 구매할 수 있고, 안내를 닫아도 다음 카톡은 그대로 옵니다.</p>
 <p>구매하지 않은 사람도 포함한 배정자 1인당 30일 기여액을 비교합니다. 예시 규모에서는 차이의 95% 신뢰구간 하한이 제작비 몫인 120원을 넘어야 다음 편을 검토합니다. 첫 주 재방문이 줄거나 환불이 늘면 판매 시점을 늦춰 다시 시험합니다.</p>
 <p>1만 명은 손익 계산용입니다. 실제 표본은 예비 실험에서 변동 폭을 본 뒤 정합니다. 다른 상품의 매출 감소도 전체 결제 기록으로 확인합니다.</p>
 </div></details>
@@ -357,7 +363,7 @@ img.zoom{cursor:zoom-in}
   <div class="v-seg" data-for="products" role="group" aria-label="게임 화면 선택"><button type="button" data-v="a">세 팬의 시선</button><button type="button" data-v="b">음반과 공연</button><button type="button" data-v="c">엔딩과 수익 구조</button></div>
   <figure class="v-vis" data-show="a"><img class="zoom" loading="lazy" src="../assets/nayeon/fans.jpg?v=sorane" alt="첫 무대에서 각자 다른 순간을 기억하는 세 멤버의 팬들"><figcaption class="v-cap">나연 편을 플레이할 수 있습니다. 미오와 리카의 이야기는 팬의 글로 소개합니다.</figcaption></figure>
   <figure class="v-vis" data-show="b"><img class="zoom" loading="lazy" src="../assets/nayeon/album.jpg?v=sorane" alt="첫 음반과 공연, 키링을 관심 목록에 담는 게임 화면"><figcaption class="v-cap">가격은 예시입니다. 관심 목록에 담아도 결제되지 않습니다.</figcaption></figure>
-  <figure class="v-vis" data-show="c"><img class="zoom" loading="lazy" src="../assets/nayeon/revenue.jpg?v=stage-v4" alt="플레이한 기록에서 게임 상품과 엔터 사업의 접점을 보여 주는 마지막 장"><figcaption class="v-cap">엔딩을 보면 나의 선택이 어떤 상품으로 이어지는지 열어 볼 수 있습니다.</figcaption></figure>
+  <figure class="v-vis" data-show="c"><img class="zoom" loading="lazy" src="../assets/nayeon/revenue.jpg?v=offer1" alt="플레이한 기록에서 게임 상품과 엔터 사업의 접점을 보여 주는 마지막 장"><figcaption class="v-cap">엔딩을 보면 나의 선택이 어떤 상품으로 이어지는지 열어 볼 수 있습니다.</figcaption></figure>
 </div>
 <details class="v-more"><summary>어떤 넷마블 사례를 참고했나?</summary><div class="in">
 <p><a href="https://ch.netmarble.com/Newsroom/PressRelease/Detail?bbs_code=1014&amp;post_seq=6310">아이돌 연희</a>는 코스튬과 OST를 함께 공개했습니다. <a href="https://ch.netmarble.com/Inside/Detail?bbs_code=1001&amp;post_seq=3729">메이브</a>는 데뷔 뒤 모두의마블에 등장했고, <a href="https://ch.netmarble.com/Newsroom/Detail?bbs_code=1013&amp;post_seq=1150">BTS 월드</a>는 OST와 스토리 카드를 묶어 팔았습니다.</p>
