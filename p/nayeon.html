@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>강나연과 소라네 | 이재민 사업PM 포트폴리오</title>
-<meta name="description" content="대화 게임에서 만난 한 멤버를 따라 버추얼 그룹의 무대를 다시 찾아올까? 플레이 시연과 AI 비교 결과, 첫 데뷔 이벤트 운영안을 담았습니다.">
+<meta name="description" content="데뷔 무대까지 무료로 공개하고, 외전과 음성 편지의 판매 손익을 비교했습니다. 게임 시연과 음반 제작 기준을 함께 볼 수 있습니다.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23111111'/><circle cx='8' cy='8' r='4.5' fill='%23ffffff'/></svg>">
 <style>
 /* v42 · 여러 권 공용 서식. 한 권 = 한 프로젝트 = 기획력 하나. 기본은 어둡게, 밝게로 바꿀 수 있음 */
@@ -257,6 +257,37 @@ img.zoom{cursor:zoom-in}
 </style>
 <link rel="stylesheet" href="../assets/portfolio-typography.css?v=1">
 <link rel="stylesheet" href="../assets/pm.css?sorane=1">
+<style>
+.ny-offer dd b{display:block;margin-bottom:3px}
+.ny-offer dt{font-variant-numeric:tabular-nums}
+.ny-math{margin:34px 0 24px}
+.ny-math h3{font-size:clamp(23px,3vw,30px);margin:0 0 12px;letter-spacing:-.04em}
+.ny-math .v-seg{margin:4px 0 16px}
+.ny-math .v-seg button{padding-inline:clamp(12px,2.45vw,29px)}
+.ny-delta{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line);font-weight:670}
+.ny-delta strong{font-weight:760;font-variant-numeric:tabular-nums;font-size:clamp(27px,3.3vw,40px);letter-spacing:-.045em;color:var(--accent)}
+#sales[data-v="a"] .ny-delta strong{color:var(--ink)}
+.ny-math .ny-reason{margin:8px 0 22px;font-size:16px}
+.ny-math table{width:100%;font-size:16px;font-variant-numeric:tabular-nums;border-collapse:collapse;color:var(--ink-2);line-height:1.5}
+.ny-math caption{text-align:right;padding:0 0 8px;font-size:13px}
+.ny-math :is(th,td){text-align:right;padding:11px 8px;border-bottom:1px solid var(--line-soft);font-weight:460}
+.ny-math tr>:first-child{text-align:left;padding-left:0}
+.ny-math tr>:last-child{padding-right:0}
+.ny-math :is(thead th,tbody tr:last-child>*),.ny-math b{font-weight:720;color:var(--ink)}
+.ny-math tbody tr:last-child>*{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ny-math .v-note{font-size:15px;line-height:1.65;color:var(--ink-2)}
+#business .ny-switch{margin-top:22px}
+#business .v-more a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:580px){
+ .ny-math table{font-size:clamp(12px,3.52vw,15px)}
+ .ny-math :is(th,td){padding:10px 3px}
+ .ny-delta{font-size:14px}
+ .ny-math .ny-reason,.ny-math .v-note{font-size:14px}
+ .ny-math .v-seg button{padding-inline:13px}
+}
+
+@media(max-width:355px){.pm-case .v-top .now{display:none}}
+</style>
 </head>
 <body data-p="nayeon" class="pm-case">
 <header class="v-top"><a class="home" href="../index.html#projects">← 이재민<b>.</b></a><span class="now">강나연과 소라네</span><a class="btn" href="../play/demo.html">게임 시연</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header>
@@ -264,13 +295,13 @@ img.zoom{cursor:zoom-in}
 <header class="ny-title">
   <div class="title-copy">
     <p class="pm-label">강나연과 소라네 <span>/</span> 개인 프로젝트, 2026.12</p>
-    <h1>나연을 보러 온 사람이<br>소라네의 팬이 될까?</h1>
-    <p>나연이 세이코로 데뷔합니다. 놀이공원에서 나눈 손인사를 첫 무대에서 다시 건넵니다.</p>
-    <div class="ny-actions"><a class="pm-cta" href="../play/demo.html">짧은 시연 시작 <span aria-hidden="true">→</span></a><a class="pm-under" href="../play/full.html">첫 만남부터 플레이 →</a></div>
-    <p class="ny-credits">공개판은 대본으로 진행합니다. <a href="#model">AI 초대판 준비 중</a></p>
+    <h1>나연의 첫 무대 뒤에<br>무엇을 팔까?</h1>
+    <p>첫 무대까지는 무료입니다. 3,300원 음성 편지에 9,900원 외전 묶음을 추가하면 얼마가 더 남는지 계산했습니다.</p>
+    <div class="ny-actions"><a class="pm-cta" href="../play/demo.html">짧은 시연 시작 <span aria-hidden="true">→</span></a><a class="pm-under" href="#revenue">묶음 246건이 기준인 이유 ↓</a></div>
+    <p class="ny-credits"><a href="../play/full.html">본편 플레이</a> &nbsp; 공개판은 대본으로 진행하며 실제 결제는 없습니다.</p>
   </div>
   <figure id="stage" class="ny-movie">
-    <video id="show" preload="none" playsinline controls poster="../assets/nayeon/broadcast.jpg?v=sorane-stage2" src="../play/nakcha.mp4?v=eyes-v3" aria-label="소라네의 데뷔곡 낙차, 한국어 가사 자막 제공"></video>
+    <video id="show" preload="none" playsinline controls poster="../assets/nayeon/broadcast.jpg?v=stage-v4" src="../play/nakcha.mp4?v=stage-v4" aria-label="소라네의 데뷔곡 낙차, 한국어 가사 자막 제공"></video>
     <figcaption><b>SORANE &nbsp; 〈낙차〉</b><span>첫 무대, 47초</span></figcaption>
     <div class="ny-cuts" role="group" aria-label="팬이 고른 장면부터 재생">
       <button type="button" data-at="32.4" aria-controls="show"><time>00:32</time><b>미오</b><span>둘의 하이파이브</span></button>
@@ -283,31 +314,67 @@ img.zoom{cursor:zoom-in}
 <div class="v-wrap">
 <aside class="v-spine" aria-label="강나연 사례 목차"><p>사업 기획과 검증</p><ol></ol></aside>
 <div class="v-main">
+<section class="v-beat" id="revenue" data-step="상품과 손익" data-short="묶음 상품의 손익분기점">
+<p class="pm-label">01 &nbsp; 첫 결제 실험 &nbsp; / &nbsp; 출시 전 가정</p>
+<h2>답장은 무료로 남기고<br><em>그날 밤의 외전</em>을 팝니다</h2>
+<p class="v-sub">첫 방송 뒤 나연의 카톡에 답하면 약속한 대화는 끝까지 이어집니다. 대화가 끝난 뒤에만 팬이 첫 무대의 뒷이야기를 미리 들어볼 수 있습니다.</p>
+<dl class="pm-rows ny-offer">
+<div><dt>3,300원</dt><dd><b>음성 편지</b>무대에서 누구를 보고 손을 흔들었는지, 나연이 대기실에서 따로 녹음한 편지입니다.</dd></div>
+<div><dt>9,900원</dt><dd><b>첫 무대 묶음</b>편지와 함께, 둘이 놀이공원에 다시 가는 데이트 외전과 연습 사진을 담습니다.</dd></div>
+</dl>
+<div class="ny-math" id="sales" data-v="b">
+<h3>묶음을 몇 건 팔아야 할까?</h3>
+<p>첫 무대를 본 1만 명의 30일을 가정했습니다. 묶음을 추가하면 단품 구매가 500건에서 320건으로 줄어든다고 봤습니다.</p>
+<div class="v-seg" data-for="sales" role="group" aria-label="묶음 판매량 가정"><button type="button" data-v="a">200건</button><button type="button" data-v="b">300건</button><button type="button" data-v="c">400건</button></div>
+<div aria-live="polite" aria-atomic="true"><div class="ny-delta"><span>단품 대비 손익 차이</span><strong><span data-show="a">−296,000원</span><span data-show="b">+354,000원</span><span data-show="c">+1,004,000원</span></strong></div>
+<p class="ny-reason"><span data-show="a">결제액은 늘지만 제작비를 회수하지 못합니다. 다음 외전의 제작 범위를 줄입니다.</span><span data-show="b">단품 판매 감소와 제작비를 메웠습니다. 첫 주 재방문이 유지되는지 확인한 뒤 다음 편을 결정합니다.</span><span data-show="c">다음 멤버의 짧은 외전도 시험할 여유가 생깁니다. 음반은 유료 예약을 따로 받습니다.</span></p></div>
+<table><caption>모의 손익 비교 &nbsp; / &nbsp; 금액 단위 원</caption><thead><tr><th scope="col">30일 기준</th><th scope="col">단품만</th><th scope="col">묶음 추가</th></tr></thead><tbody><tr><th scope="row">단품 구매</th><td>500건</td><td><span data-show="a">320건</span><span data-show="b">320건</span><span data-show="c">320건</span></td></tr><tr><th scope="row">묶음 구매</th><td>없음</td><td><span data-show="a">200건</span><span data-show="b">300건</span><span data-show="c">400건</span></td></tr><tr><th scope="row">결제액</th><td>1,650,000</td><td><span data-show="a">3,036,000</span><span data-show="b">4,026,000</span><span data-show="c">5,016,000</span></td></tr><tr><th scope="row">변동비 등 차감 후</th><td>1,100,000</td><td><span data-show="a">2,004,000</span><span data-show="b">2,654,000</span><span data-show="c">3,304,000</span></td></tr><tr><th scope="row">추가 제작비</th><td>0</td><td><span data-show="a">1,200,000</span><span data-show="b">1,200,000</span><span data-show="c">1,200,000</span></td></tr><tr><th scope="row">남는 금액</th><td>1,100,000</td><td><span data-show="a">804,000</span><span data-show="b">1,454,000</span><span data-show="c">2,104,000</span></td></tr></tbody></table>
+<p class="v-note">단품 180건에서 잃는 39만 6천 원과 추가 제작비 120만 원을 메우려면 묶음이 <b>최소 246건</b> 팔려야 합니다. 게임 전체의 흑자 기준과는 다릅니다.</p>
+</div>
+<details class="v-more"><summary>가격과 원가를 정한 근거, 계산표 내려받기</summary><div class="in">
+<p>넷마블 회사 사이트의 모바일 25종을 한국 앱스토어에서 대조했습니다. 구매 항목 241건을 대조한 결과 16종에 1,500원 이하 상품이 있었습니다. 같은 이름의 항목도 포함했습니다. 첫 결제 부담을 낮추는 단품을 두되, 소라네의 가격은 별도 검증할 가정입니다.</p>
+<p>결제액은 취소와 환불을 뺀 금액입니다. 세금 포함 가격을 1.1로 나누고 수수료 20%와 건당 제공비 200원, 700원을 각각 빼면 단품은 2,200원, 묶음은 6,500원이 남습니다. 수수료와 비용은 예시입니다.</p>
+<p>공통 개발비, 광고비, 무료 대화 원가는 두 안에 같다고 보고 제외했습니다. 신작 전체의 수익성은 신규 유치비와 AI 비용까지 포함해 다시 봅니다.</p>
+<a class="pm-under" href="../downloads/sorane-sales.csv" download>판매량별 계산표 CSV ↓</a>
+</div></details>
+<details class="v-more"><summary>실제 판매 실험에서 지킬 기준</summary><div class="in">
+<p>첫 무대를 본 이용자를 무작위로 나눠 같은 시점에 단품만, 또는 단품과 묶음 중 하나를 제안합니다. 계정당 한 번만 구매할 수 있고, 안내를 닫아도 다음 카톡은 그대로 옵니다.</p>
+<p>구매하지 않은 사람도 포함한 배정자 1인당 30일 기여액을 비교합니다. 예시 규모에서는 차이의 95% 신뢰구간 하한이 제작비 몫인 120원을 넘어야 다음 편을 검토합니다. 첫 주 재방문이 줄거나 환불이 늘면 판매 시점을 늦춰 다시 시험합니다.</p>
+<p>1만 명은 손익 계산용입니다. 실제 표본은 예비 실험에서 변동 폭을 본 뒤 정합니다. 다른 상품의 매출 감소도 전체 결제 기록으로 확인합니다.</p>
+</div></details>
+</section>
 <section class="v-beat" id="business" data-step="팬 활동" data-short="한 멤버에서 그룹으로">
-<p class="pm-label" id="story">01 &nbsp; 플레이와 수익 구조</p>
+<p class="pm-label" id="story">02 &nbsp; 팬 활동과 음반 제작</p>
 <h2>세이코를 보러 왔다가 <em>미오를 발견하는 순간</em></h2>
-<p class="v-sub">미오 팬이 남긴 댓글을 누르면 손인사 3초 전으로 돌아갑니다. 미오와 세이코가 눈을 맞추고 손바닥을 마주치는 순간입니다.</p>
+<p class="v-sub">놀이공원에서 나눈 손인사가 첫 무대에 다시 나옵니다. 세이코를 보러 온 팬이 미오 팬의 댓글을 누르면, 손인사 3초 전 두 사람이 손바닥을 마주치는 장면으로 돌아갑니다.</p>
+<dl class="pm-rows">
+<div><dt>다음 결제</dt><dd>첫 구매 일주일 뒤 미오의 시점에서 본 리허설을 공개합니다. 세이코의 외전을 산 팬이 다른 멤버의 외전까지 사는지 30일간 추적합니다.</dd></div>
+<div><dt>첫 음반</dt><dd>18,000원짜리 싱글 한 장당 7,500원이 남고 제작 고정비가 300만 원이라면, 취소를 뺀 유료 예약 <b>400장</b>부터 비용을 회수합니다. 관심 목록에 담은 수는 제외합니다.</dd></div>
+<div><dt>다음 투자</dt><dd>9,000원 키링은 음반과 함께 보낼 때 남는 금액을 봅니다. 59,000원 공연은 대관료와 출연료를 회수할 유료 좌석이 공연장 정원보다 많으면 보류합니다.</dd></div>
+</dl>
+<p class="v-note">음반, 공연, 키링 가격은 게임 속 예시입니다. 원가와 예약 수량은 가정이며 음원 발매와 방송 출연은 계획입니다.</p>
 <div class="ny-switch" id="products" data-v="a">
-  <div class="v-seg" data-for="products" role="group" aria-label="게임 화면 선택"><button type="button" data-v="a">세 팬의 시선</button><button type="button" data-v="b">음반과 공연</button><button type="button" data-v="c">내 플레이와 매출</button></div>
+  <div class="v-seg" data-for="products" role="group" aria-label="게임 화면 선택"><button type="button" data-v="a">세 팬의 시선</button><button type="button" data-v="b">음반과 공연</button><button type="button" data-v="c">엔딩과 수익 구조</button></div>
   <figure class="v-vis" data-show="a"><img class="zoom" loading="lazy" src="../assets/nayeon/fans.jpg?v=sorane" alt="첫 무대에서 각자 다른 순간을 기억하는 세 멤버의 팬들"><figcaption class="v-cap">나연 편을 플레이할 수 있습니다. 미오와 리카의 이야기는 팬의 글로 소개합니다.</figcaption></figure>
   <figure class="v-vis" data-show="b"><img class="zoom" loading="lazy" src="../assets/nayeon/album.jpg?v=sorane" alt="첫 음반과 공연, 키링을 관심 목록에 담는 게임 화면"><figcaption class="v-cap">가격은 예시입니다. 관심 목록에 담아도 결제되지 않습니다.</figcaption></figure>
-  <figure class="v-vis" data-show="c"><img class="zoom" loading="lazy" src="../assets/nayeon/revenue.jpg?v=sorane" alt="플레이한 기록에서 게임 상품과 엔터 사업의 접점을 보여 주는 마지막 장"><figcaption class="v-cap">엔딩을 보면 나의 선택이 어떤 상품으로 이어지는지 열어 볼 수 있습니다.</figcaption></figure>
+  <figure class="v-vis" data-show="c"><img class="zoom" loading="lazy" src="../assets/nayeon/revenue.jpg?v=stage-v4" alt="플레이한 기록에서 게임 상품과 엔터 사업의 접점을 보여 주는 마지막 장"><figcaption class="v-cap">엔딩을 보면 나의 선택이 어떤 상품으로 이어지는지 열어 볼 수 있습니다.</figcaption></figure>
 </div>
-<details class="v-more"><summary>게임과 엔터에서 각각 무엇을 팔까?</summary><div class="in">
-<dl class="pm-rows">
-<div><dt>게임</dt><dd>약속한 시간에 오는 카톡은 무료입니다. 사진을 보고 먼저 연락하는 모먼트, 데이트 외전과 음성 편지를 선택 상품으로 뒀습니다.</dd></div>
-<div><dt>엔터</dt><dd>멤버별 이야기에서 모인 팬이 한 무대를 기다립니다. 음원 발매와 음악방송 출연을 추진하고, 유료 예약으로 수요와 마진을 확인한 뒤 음반, 공연, 굿즈에 투자합니다.</dd></div>
-<div><dt>다시 게임으로</dt><dd>팬이 공유한 몇 초를 보고 온 사람은 그 멤버의 이야기로, 기존 팬은 방송 직후 나연이 보낸 카톡으로 돌아옵니다.</dd></div>
-</dl><p>음원 유통과 방송 출연, 유료 판매는 사업 계획입니다.</p></div></details>
+<details class="v-more"><summary>어떤 넷마블 사례를 참고했나?</summary><div class="in">
+<p><a href="https://ch.netmarble.com/Newsroom/PressRelease/Detail?bbs_code=1014&amp;post_seq=6310">아이돌 연희</a>는 코스튬과 OST를 함께 공개했습니다. <a href="https://ch.netmarble.com/Inside/Detail?bbs_code=1001&amp;post_seq=3729">메이브</a>는 데뷔 뒤 모두의마블에 등장했고, <a href="https://ch.netmarble.com/Newsroom/Detail?bbs_code=1013&amp;post_seq=1150">BTS 월드</a>는 OST와 스토리 카드를 묶어 팔았습니다.</p>
+<p>소라네는 게임에서 처음 팬을 모읍니다. 따라서 첫 무대에서 다른 멤버까지 찾아보는지, 그 관심이 유료 예약으로 이어지는지를 따로 확인합니다.</p>
+<p><a href="../downloads/nm-catalog.csv" download>게임별 판매 방식과 출처 CSV</a> &nbsp; <a href="../downloads/nm-ios.csv" download>한국 iOS 가격 대조 CSV</a></p>
+</div></details>
 <details class="v-more"><summary>나연과의 첫 만남부터 데뷔까지</summary><div class="in"><div class="ny-phone">
 <img class="zoom" src="../assets/nayeon/notice.jpg" loading="lazy" alt="나연의 사진을 보던 중 휴대폰에 뜬 메시지 알림">
 <div><p>떨어질 뻔한 휴대폰을 잡아 달라는 부탁으로 시작합니다. 인스타 사진에 답하고, 카톡으로 첫 합주 소식을 듣습니다. 데뷔조 발표 뒤에는 프로필 공개와 녹음, 티저를 거쳐 무대에 섭니다.</p><a class="pm-under" href="../play/full.html">첫 만남부터 플레이 →</a></div>
 </div></div></details>
 </section>
 <section class="v-beat" id="model" data-step="AI와 원가" data-short="두 모델의 역할과 한 판 비용">
-<p class="pm-label">02 &nbsp; AI 대화 초대판</p>
+<p class="pm-label">03 &nbsp; AI 대화 초대판</p>
 <h2>말뜻은 <em>6.1 TERRA</em>가 읽고<br>나연은 <em>6.2 SOL</em>이 연기합니다</h2>
 <p>두 모델의 역할을 바꿔 같은 상황을 40쌍 비교했습니다. AI 평가에서 기존 조합이 24쌍, 교체안이 8쌍 앞섰고 8쌍은 비겼습니다.</p>
+<p><b>전 구간에 AI를 무료로 제공하기엔 비쌉니다.</b> 한 판에 0.529달러라면 1만 판에 약 741만 원이 듭니다. 묶음 300건을 판 예시에서 남은 145만 4천 원으로는 부족합니다. 초대판에서 사진을 보고 먼저 연락하는 모먼트의 추가 결제액과 호출비를 비교하겠습니다.</p>
+<p class="v-note">완주 한 판을 기준으로 환율은 달러당 1,400원을 가정했습니다. 재시도와 중도 이탈에 든 호출비는 별도로 기록합니다.</p>
 <details class="v-more"><summary>대사 평가 40쌍과 응답 시간 비교</summary><div class="in">
 <figure class="pm-trials">
   <figcaption>장면별 AI 비교 평가 <span>2026.12.15</span></figcaption>
@@ -368,11 +435,15 @@ img.zoom{cursor:zoom-in}
 </div></details>
 </section>
 <section class="v-beat" id="launch" data-step="출시 검증" data-short="7일 안에 돌아온 팬">
-<p class="pm-label">03 &nbsp; 첫 방송 운영안</p>
-<h2>일주일 안에 <em>다시 보러 올까?</em></h2>
-<p>나연을 먼저 만난 사람과 무대를 먼저 본 사람 중 누가 더 많이 돌아와 직접 〈낙차〉를 다시 틀었는지 비교합니다.</p>
+<p class="pm-label">04 &nbsp; 첫 방송 운영안</p>
+<h2>첫 결제 뒤에도 <em>다시 보러 올까?</em></h2>
+<p>한국에서 먼저 첫 주 재방문과 30일 내 두 번째 구매를 봅니다. 단품 구매자가 다른 멤버의 장면까지 찾아오는지 확인한 뒤 후속 외전의 주인공을 정합니다.</p>
+<details class="v-more"><summary>한국에서 시험하고 일본에서 바꿀 것</summary><div class="in">
+<p>개발팀과 첫 무대 도달, 다른 멤버의 장면 재생, 상품 노출, 결제와 환불 시점을 맞춥니다. AI로 공개 리뷰와 동의받은 설문에서 가격과 대화 단절에 대한 불만을 분류합니다. 담당자가 원문을 대조하고, 사적인 카톡은 제외합니다.</p>
+<p>일본 운영팀과 호칭과 목소리 연기를 검수합니다. 자막과 현지 음성 시안의 미리듣기 완주율, 구매율을 비교하고, 현지 가격과 녹음비로 손익분기점을 다시 계산합니다.</p>
+</div></details>
 <details class="v-more"><summary>재시청률을 어떻게 재고 다음 멤버 제작을 결정할까?</summary><div class="in">
-<p>같은 경로로 모집한 신규 이용자를 무작위로 절반씩 나눕니다. 첫 장면 이후에는 두 그룹에 같은 무대와 댓글을 보여 줍니다. 재시청 보상은 없습니다.</p>
+<p>판매 실험과 별도로 같은 경로로 모집한 신규 이용자를 무작위로 절반씩 나눕니다. 한쪽은 나연을 먼저 만나고 다른 쪽은 무대부터 봅니다. 첫 장면 이후에는 두 그룹에 같은 무대와 댓글을 보여 줍니다. 재시청 보상은 없습니다.</p>
 <p>각 그룹에 배정된 전체 인원 중 7일 안에 다시 방문해 직접 무대를 재생한 비율을 봅니다. 이탈자는 분모에 남기고 자동 재생과 같은 방문에서의 반복 재생은 뺍니다.</p>
 <p>제작비를 회수할 최소 상승 폭과 표본 수를 먼저 정합니다. 재시청률 차이의 95% 신뢰구간 하한이 기준을 넘으면 미오의 짧은 이야기로 다시 검증합니다. 두 경로의 길이가 달라 손인사만의 효과는 따로 실험해야 합니다.</p>
 </div></details>

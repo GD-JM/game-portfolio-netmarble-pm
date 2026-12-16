@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | Darkest Refined | 개인, 리밸런스 모드 | 영웅 밸런스 설계, 수치 판단과 변경 근거 기록 | [소개](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/darkest.html) / [저장소](https://github.com/GD-JM/darkest-dungeon-rebalance) |
 | Steam Review Lab | 개인, 분석 도구 | 넷마블 게임 세 편의 스팀 리뷰 분석과 운영 제안 | [리뷰 분석](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/ai.html#ai-review) / [넷마블 사례](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/ai.html#srl-origin) |
-| 강나연과 소라네 | 개인, 스토리 게임 | 첫 대화부터 버추얼 그룹 데뷔까지의 팬 경험, AI 비교와 비용 검토 | [사업 기획](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/nayeon.html) / [짧은 시연](https://gd-jm.github.io/game-portfolio-netmarble-pm/play/demo.html) / [본편](https://gd-jm.github.io/game-portfolio-netmarble-pm/play/full.html) |
+| 강나연과 소라네 | 개인, 스토리 게임 | 첫 결제 상품과 30일 손익 시나리오, 음반 제작 기준, AI 대화 비용과 라이브 운영 | [사업 기획](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/nayeon.html) / [짧은 시연](https://gd-jm.github.io/game-portfolio-netmarble-pm/play/demo.html) / [본편](https://gd-jm.github.io/game-portfolio-netmarble-pm/play/full.html) |
 
 ## 서브 프로젝트
 
