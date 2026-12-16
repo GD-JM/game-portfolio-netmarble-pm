@@ -4,22 +4,28 @@
 
 **[포트폴리오 보기](https://gd-jm.github.io/game-portfolio-netmarble-pm/)**
 
-## 대표 작업
+## 메인 프로젝트
 
 | 프로젝트 | 구분 | 주요 작업 | 보기 |
 | --- | --- | --- | --- |
-| 강나연과 소라네 | 개인, 스토리 게임 | 첫 대화부터 버추얼 그룹 데뷔까지의 팬 경험, AI 비교와 비용 검토 | [사업 기획](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/nayeon.html) / [짧은 시연](https://gd-jm.github.io/game-portfolio-netmarble-pm/play/demo.html) / [본편](https://gd-jm.github.io/game-portfolio-netmarble-pm/play/full.html) |
 | Darkest Refined | 개인, 리밸런스 모드 | 영웅 밸런스 설계, 수치 판단과 변경 근거 기록 | [소개](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/darkest.html) / [저장소](https://github.com/GD-JM/darkest-dungeon-rebalance) |
-| Steam Review Lab | 개인, 분석 도구 | 넷마블 게임 세 편의 스팀 리뷰 분석과 운영 제안 | [사례](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/ai.html#srl-origin) |
-| Samurai Kendo | 개인, Unity 프로토타입 | 1대1 검술 대전의 행동, 거리, 판정과 자원 설계 | [소개와 영상](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/kendo.html) |
+| Steam Review Lab | 개인, 분석 도구 | 넷마블 게임 세 편의 스팀 리뷰 분석과 운영 제안 | [리뷰 분석](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/ai.html#ai-review) / [넷마블 사례](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/ai.html#srl-origin) |
+| 강나연과 소라네 | 개인, 스토리 게임 | 첫 대화부터 버추얼 그룹 데뷔까지의 팬 경험, AI 비교와 비용 검토 | [사업 기획](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/nayeon.html) / [짧은 시연](https://gd-jm.github.io/game-portfolio-netmarble-pm/play/demo.html) / [본편](https://gd-jm.github.io/game-portfolio-netmarble-pm/play/full.html) |
+
+## 서브 프로젝트
+
+| 프로젝트 | 구분 | 주요 작업 | 보기 |
+| --- | --- | --- | --- |
 | Who's Tail | 5인 팀, Unity 게임 | 메인 UI, 힘겨루기 QTE와 아이템 기획 | [담당 작업과 영상](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/whostail.html) |
+| Samurai Kendo | 개인, Unity 프로토타입 | 1대1 검술 대전의 행동, 거리, 판정과 자원 설계 | [소개와 영상](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/kendo.html) |
+| 쿠크세이튼의 랜덤 박스 | 로스트아크 기획 과제 | 레이드 부담 분석과 협동 던전 설계 | [제안서](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/dungeon.html) |
+| 오버워치 설계 제안 | 기획 과제 | 대기열 정책과 탱커 기피를 분석해 UI와 영웅 제안 | [제안서](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/overwatch.html) |
 | 미지의 경매장 | 3인 팀, 해커톤 | 경제 설계, 콘텐츠 기획, 사운드와 QA | [담당 작업과 결과](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/auction.html) |
 
 ## 다른 작업
 
-- 개인 프로젝트: [BLINDSPOT](docs/blindspot.md)
-- 수업과 기획 과제: [쿠크세이튼의 랜덤 박스](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/dungeon.html), [오버워치 설계 제안](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/overwatch.html)
-- 기타: [AI와 만든 작업 도구](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/ai.html)
+- [BLINDSPOT](docs/blindspot.md)
+- [AI와 만든 작업 도구](https://gd-jm.github.io/game-portfolio-netmarble-pm/p/ai.html)
 
 [강나연의 무대, 사운드와 글꼴 출처](play/CREDITS.md)
 
