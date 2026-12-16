@@ -44,6 +44,7 @@ CC0 1.0은 출처 표시 없이 쓸 수 있지만, 고마운 마음으로 모두
 
 - `moments/winter.png`는 강나연의 기존 캐릭터 그림을 참고해 이 게임용으로 새로 생성한 아홉 장면이다. 실제 SNS 게시물을 가져오지 않았다.
 - `moments/counter.wav`는 프로젝트에서 미리 만든 `voice-samples/bright-marin.wav`의 사본이다. `scripts/voice/samples.ts`의 매장 인사 대본을 합성한 음성이다. 본편의 성우나 그룹의 보컬을 확정한 샘플은 아니다.
+- `moments/arcade.wav`는 프로젝트의 기존 합성 음성 `voice-samples/guarded-marin.wav`를 사용했다. 놀이공원 외전의 “왜 그렇게 사람 얼굴을 빤히 보세요?” 한 줄만 재생한다. 대기실 음성 편지는 대본으로만 미리 볼 수 있다.
 
 ## 소라네의 첫 무대
 
