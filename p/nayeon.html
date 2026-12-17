@@ -178,284 +178,13 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .lift input[type=range]{width:100%;accent-color:var(--accent);height:36px;margin:0}
 .lift input[type=number]{background:var(--bg2);border:1px solid var(--line);padding:9px;width:100px;text-align:right;border-radius:5px;margin-inline:6px}
 #lift-result{padding:15px 19px;background:var(--depth);font-weight:600;border-radius:5px}
-/* 한 사진 위의 세 사람. 작은 화면에서는 얼굴 아래로 선택지를 내린다. */
-
-.story-picker {
-  --sp-gold:#ffdc9c;
-  --sp-night:#0b172c;
-  --sp-photo:url('../assets/nayeon/yeoul.webp');
-  display:grid; place-items:center; min-height:100vh; min-height:100dvh;
-  position:relative; isolation:isolate; overflow:hidden;
-  font:500 16px/1.52 Paperlogy,"Pretendard Variable","Malgun Gothic",sans-serif;
-  color:#f6f9ff; background:#071022; word-break:keep-all; overflow-wrap:break-word;
-  letter-spacing:-.025em;
-}
-.story-picker:before {
-  content:""; position:absolute; inset:0; z-index:-1;
-  background:var(--sp-photo) center/cover; filter:blur(44px); opacity:.17;
-}
-.story-picker .sp-sheet {
-  width:min(100%, max(740px,140vh), 1500px); width:min(100%, max(740px,140dvh), 1500px);
-  container-type:inline-size; min-width:0; align-self:center;
-}
-.story-picker .sp-head {
-  display:flex; align-items:center; justify-content:space-between; gap:2.5cqi;
-  font-size:clamp(15px,1.65cqi,24px); padding:clamp(16px,2cqi,28px) 4cqi; line-height:1.4;
-}
-.story-picker .sp-rule {height:1px;flex:1;background:#b9d5ff38}
-.story-picker .sp-mark {display:inline-flex;align-items:center;gap:.55em;font-size:.86em;letter-spacing:.22em;font-weight:800;color:#d8eaff}
-.story-picker .sp-mark svg {width:1.4em;height:1.4em;color:var(--sp-gold)}
-.story-picker .sp-cast {
-  background:var(--sp-night); display:grid; grid-template-columns:35% 30% 35%;
-  position:relative; isolation:isolate;
-}
-.story-picker .sp-cast:before {
-  content:""; pointer-events:none; position:absolute; inset:0 0 auto; height:56cqi;
-  z-index:-1; background:linear-gradient(to bottom,transparent 48%, #0b172cde 74%,var(--sp-night) 96%), var(--sp-photo) center top/100% auto no-repeat;
-}
-.story-picker .sp-cast .sp-person {
-  display:flex; position:relative; flex-direction:column; align-items:center;
-  justify-content:flex-start; gap:0; cursor:pointer; appearance:none; border:0; border-radius:0; margin:0;
-  font:inherit; line-height:1.5; letter-spacing:inherit; min-width:0;
-  color:#daE6f6; background:linear-gradient(#09173355,#07152c77 48%,#0a162700);
-  text-align:center; padding:0 2cqi clamp(15px,2.2cqi,34px); grid-row:1;
-  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
-}
-.story-picker [data-cast="mio"] {grid-column:1}
-.story-picker [data-cast="rika"] {grid-column:3}
-.story-picker .sp-cast [data-cast="nayeon"] {
-  grid-column:2; color:white; background:linear-gradient(transparent 45%,#18294122 60%,#26375685);
-}
-.story-picker .sp-face {height:36cqi;display:block}
-.story-picker .sp-name {display:block;font-size:clamp(22px,3.1cqi,44px);line-height:1.32;font-weight:800;letter-spacing:-.04em;text-shadow:0 2px 8px #000b}
-.story-picker .sp-name small {color:var(--sp-gold);font-size:.55em; font-weight:500;letter-spacing:0;vertical-align:.17em}
-.story-picker .sp-story {
-  display:block; font-size:clamp(14px,1.38cqi,21px); text-wrap:balance;
-  max-width:17em; padding:.7em 0 1.1em; line-height:1.62; margin:0 auto auto;
-}
-.story-picker .sp-go {
-  display:flex;align-items:center;justify-content:center;gap:.8em;
-  color:#b4c2d9;font-size:clamp(13px,1.27cqi,21px);font-weight:500;min-height:2.65em;
-}
-.story-picker [data-cast="nayeon"] .sp-go {
-  color:#15223a; background:var(--sp-gold); padding:0 1.45em; border-radius:4px; font-weight:800;
-}
-.story-picker .sp-go span {font-size:1.24em;line-height:1}
-.story-picker .sp-info {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.story-picker .sp-cast .sp-person:focus-visible {outline:3px solid #fff;outline-offset:-4px}
-@media (hover:hover){
-  .story-picker .sp-cast [data-cast="nayeon"]:hover .sp-go {background:#fff1d0}
-  .story-picker .sp-person:hover .sp-name {color:white}
-}
-@container (max-width:625px) {
-  .story-picker .sp-head {padding:18px 5cqi;font-size:clamp(14px,3.8cqi,18px)}
-  .story-picker .sp-cast {display:flex;flex-direction:column;padding-top:50cqi}
-  .story-picker .sp-cast:before {
-    height:50cqi; background-image:linear-gradient(90deg,#0a17395e 29%,transparent 41% 59%,#0a17395e 71%),
-    linear-gradient(transparent 68%,var(--sp-night)),var(--sp-photo);
-    background-size:100% 100%,100% 100%,100% auto;
-  }
-  .story-picker .sp-cast .sp-person {
-    display:grid; grid-template-columns:1fr auto; align-items:center; gap:4px 9px; position:static;
-    text-align:left; width:100%; padding:clamp(12px,3.5cqi,18px) 5cqi;
-    box-shadow:inset 0 -1px #d0dff224; background:none;
-  }
-  .story-picker .sp-cast [data-cast="nayeon"] {
-    background:#1e3353;
-  }
-  .story-picker .sp-face {position:absolute;top:0;left:0;height:50cqi;width:35%;cursor:pointer}
-  .story-picker [data-cast="nayeon"] .sp-face {left:35%;width:30%}
-  .story-picker [data-cast="rika"] .sp-face {left:65%}
-  .story-picker .sp-name {font-size:clamp(20px,5.25cqi,26px);align-self:center}
-  .story-picker .sp-name small {font-size:.63em}
-  .story-picker .sp-story {
-    grid-row:2;grid-column:1/-1; padding:0; margin:0; max-width:none;
-    font-size:clamp(14px,3.75cqi,18px); line-height:1.52; text-wrap:pretty;
-  }
-  .story-picker .sp-go {font-size:clamp(13px,3.45cqi,16px);min-height:2.15em;gap:.5em}
-  .story-picker [data-cast="nayeon"] .sp-go {padding:0 .85em}
-  .story-picker .sp-story {text-wrap:balance}
-}
-
-#extended .story-picker {min-height:0;font-family:var(--portfolio-font)}
-#extended:has(.story-picker)>:not(.story-picker){display:none}
-.pm-case .kc{display:inline-block;max-width:100%}
-.pm-case .story-note{max-width:46em;margin:10px 0 18px}
-.pm-case .story-note+.take{margin-top:12px}
-.pm-case .take+.story-note{margin-top:12px}
-.pm-case .source-links{display:flex;flex-wrap:wrap;gap:6px 18px}
-.pm-case .song-line{font-size:clamp(21px,2.4vw,30px);color:var(--accent);margin-top:26px}
-.pm-case .post-air .notify {min-width:0}
-#extended {
-  container-type:inline-size;
-  position:relative;
-  isolation:isolate;
-  width:100%;
-  min-width:0;
-  align-self:center;
-  overflow:hidden;
-  border-radius:14px;
-  background:#121622;
-  color:#fff;
-  line-height:1.5;
-  font-size:16px;
-  text-align:left;
-  letter-spacing:-.018em;
-  word-break:keep-all;
-  overflow-wrap:anywhere;
-  scroll-margin-top:88px;
-  box-shadow:0 10px 28px #0002;
-}
-#extended *,#extended *::before,#extended *::after{box-sizing:border-box}
-#extended button:not(.sp-person),#extended a {
-  padding:0;
-  display:flex;
-  align-items:center;
-  cursor:pointer;
-  background:none;
-  border:none;
-  color:inherit;
-  text-decoration:none;
-  font:inherit;
-  text-align:left;
-  letter-spacing:inherit;
-  word-break:inherit;
-  overflow-wrap:anywhere;
-  -webkit-tap-highlight-color:transparent;
-  touch-action:manipulation;
-}
-#extended :is(a,button):focus-visible{outline:3px solid #ffcf7c;outline-offset:2px}
-#extended .ny-scene{position:relative;height:clamp(292px,45cqw,320px);overflow:hidden}
-#extended .ny-frame,#extended .ny-frame::after{position:absolute;inset:0}
-#extended .ny-frame{background:#212333;overflow:hidden}
-#extended .ny-frame::after {
-  content:'';
-  background:linear-gradient(180deg,#0d142657,transparent 29%,transparent 64%,#12162257 82%,#121622 100%);
-  pointer-events:none;
-}
-#extended .ny-frame img{position:absolute;display:block;border:none;max-width:none;max-height:none;border-radius:0;pointer-events:none}
-#extended .ny-frame .ny-image{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
-#extended .ny-frame .ny-actor{position:absolute;top:4%;left:50%;height:295%;aspect-ratio:2/3;transform:translateX(-50%)}
-#extended .ny-actor .ny-person{inset:0;width:100%;height:100%}
-#extended .ny-frame[data-scene="shop"] .ny-actor{height:139%;top:2%}
-#extended .ny-frame[data-scene="er"] .ny-actor{height:155%;top:2%}
-/* 원본 uniform-title/set.json의 표정 레이어와 동일한 기준점 */
-#extended .ny-actor :is(.ny-half,.ny-closed){left:36.133%;top:26.432%;width:28.125%;height:6.901%;opacity:0}
-#extended .ny-actor .ny-mouth{left:43.945%;top:34.375%;width:14.258%;height:5.859%;opacity:0}
-#extended .ny-smile .ny-mouth{opacity:1}
-#extended .ny-frame.ny-dusk .ny-image{filter:brightness(.62)}
-#extended .ny-frame.ny-dusk .ny-actor{transform:translateX(-50%) scale(.89);transform-origin:50% 35%}
-#extended .ny-frame .ny-detail {
-  width:clamp(76px,19cqw,123px);
-  height:auto;
-  aspect-ratio:1;
-  bottom:9%;
-  right:4%;
-  z-index:1;
-  object-fit:cover;
-  border-radius:8px;
-  border:2px solid #fffaefdd;
-  box-shadow:0 4px 20px #0006;
-}
-#extended .ny-top {
-  position:absolute;
-  inset:0 0 auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:start;
-  padding:13px 15px;
-}
-#extended .ny-place {
-  padding:7px 11px;
-  background:#0b0d1cbe;
-  border-radius:7px;
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:0 9px;
-  color:white;
-  font-size:14px;
-}
-#extended .ny-when{font-size:13px;color:#eee9ec}
-#extended .ny-pads{display:flex;gap:4px}
-#extended .ny-pads button{background:#0b0d1cbe;width:40px;height:40px;border-radius:50%;justify-content:center}
-#extended .ny-pads svg{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
-#extended .ny-tone[aria-pressed="true"]{color:#ffe8bd}
-#extended .ny-tone[aria-pressed="true"] .ny-off,#extended .ny-tone[aria-pressed="false"] .ny-on{display:none}
-#extended .ny-script {
-  position:relative;
-  margin:-23px 0 0;
-  padding:0 clamp(18px,4.2cqw,32px) 14px;
-}
-#extended .ny-speaker{display:block;font-weight:700;color:#ffd5bf;font-size:14px;line-height:1.5;text-shadow:0 1px 4px #000}
-#extended .ny-line{font-weight:600;font-size:clamp(18px,3.05cqw,21px);line-height:1.45;text-wrap:pretty;margin:4px 0}
-#extended .ny-narrative{font-size:clamp(14px,2.4cqw,15.5px);color:#bfc5d2;line-height:1.52;text-wrap:pretty}
-#extended .ny-options{display:grid;gap:7px;padding:0 clamp(13px,3.25cqw,25px) 19px;min-height:116px;align-content:start}
-#extended .ny-options:has(:only-child){align-content:center}
-#extended .ny-options :is(a,button) {
-  position:relative;
-  background:#232937;
-  border:1px solid #3a4151;
-  padding:10px 40px 10px 17px;
-  min-height:46px;
-  border-radius:8px;
-  font-size:clamp(15px,2.54cqw,17px);
-  line-height:1.46;
-  font-weight:550;
-  text-wrap:pretty;
-}
-#extended .ny-options :is(a,button)::after {
-  content:'';
-  position:absolute;
-  right:19px;
-  height:8px;width:8px;
-  border:solid #c7cddd;
-  border-width:1.6px 1.6px 0 0;
-  transform:rotate(45deg);
-}
-#extended .ny-options .ny-forward{background:#303749}
-#extended .ny-options a.ny-forward{color:#241c22;background:#ffdaca;border-color:#ffdaca}
-#extended .ny-options a.ny-forward::after{border-color:currentColor}
-@media(hover:hover) {
-  #extended .ny-options :is(a,button):hover{background:#3d4357;border-color:#e5c3b8;color:#fff}
-  #extended .ny-pads button:hover{background:#13182d}
-}
-@container (max-width:510px){
-  #extended .ny-scene{height:clamp(215px,63cqw,270px)}
-  #extended .ny-place{flex-direction:column;align-items:flex-start;padding:5px 8px;font-size:13px}
-  #extended .ny-when{font-size:11.5px}
-  #extended .ny-top{padding:9px}
-  #extended .ny-frame .ny-detail{width:clamp(65px,21cqw,87px);bottom:7%;right:3%}
-  #extended .ny-options:has(:only-child){min-height:88px}
-  #extended .ny-options :is(a,button){padding:10px 28px 10px 12px;text-wrap:balance}
-  #extended .ny-options :is(a,button)::after{right:13px}
-  #extended .ny-script{margin-top:-19px}
-  #extended .ny-line,#extended .ny-narrative{text-wrap:balance}
-}
-@container (max-width:370px){
-  #extended .ny-pads{flex-direction:column}
-  #extended .ny-script{padding-inline:15px}
-  #extended .ny-options{padding-inline:10px}
-  #extended .ny-place{max-width:82px}
-}
-@media(prefers-reduced-motion:no-preference) {
-  #extended .ny-actor,#extended .ny-detail,#extended .ny-script .ny-line{animation:ny-intro-appear .2s ease-out}
-  #extended .ny-actor .ny-half{animation:ny-intro-lids 4.8s steps(1) infinite}
-  #extended .ny-actor .ny-closed{animation:ny-intro-blink 4.8s steps(1) infinite}
-  #extended .ny-actor .ny-mouth{transition:opacity .2s}
-}
-@keyframes ny-intro-appear{from{opacity:.2}to{opacity:1}}
-@keyframes ny-intro-lids{0%,49.1%,51.8%,100%{opacity:0}48.2%,50.9%{opacity:1}}
-@keyframes ny-intro-blink{0%,50.9%,100%{opacity:0}49.1%{opacity:1}}
-#extended [data-cast][aria-pressed=true]{background:linear-gradient(transparent 36%,#203354 80%);color:#fff}
-#extended [aria-pressed=true] .sp-go{color:var(--sp-gold)}
 
 :root{--measure:min(1080px,88vw)}
 .inner{width:var(--measure);margin-inline:auto}
 :where([id],details){scroll-margin-top:76px}
 .v-main{min-width:0}
 .v-main :where(h2,h3,p){margin:0;letter-spacing:-.025em}
-.v-main :where(h2,h3,p):not(#extended *){text-wrap:pretty}
+.v-main :where(h2,h3,p){text-wrap:pretty}
 .v-main h2{font:750 clamp(30px,3.3vw,45px)/1.25 var(--portfolio-font);letter-spacing:-.045em}
 .v-main h3{font-size:clamp(21px,2.1vw,30px);line-height:1.35;letter-spacing:-.04em}
 .v-main p{font-size:clamp(16px,1.3vw,18px);line-height:1.68;color:var(--ink-2)}
@@ -468,7 +197,6 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .v-main .v-more .in{max-width:850px;margin:auto}
 .v-more .in p,.panel p{max-width:46em;font-size:16px}
 .v-main .v-more .in p+p,.panel p{margin-block:12px}
-#extended{max-width:790px;margin:6px auto 18px}
 .cover{margin-top:56px;padding-block:clamp(42px,5vw,80px) clamp(36px,4.2vw,68px);border-bottom:1px solid var(--line)}
 .cover,.letter{--blue:#90c4ff;--pink:#ffadb9;--gold:#ffcf85;--draw:#a7b8d1;--rail:#73829a}
 [data-theme=light] :is(.cover,.letter){--blue:#3370b5;--pink:#c54063;--gold:#a5660a;--draw:#365e96;--rail:#67788e}
@@ -508,7 +236,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .opening-actions>a:not(.go){color:var(--ink-2)}
 .opening-actions .go{background:var(--accent);color:var(--bg)}
 .opening-actions .go:hover{background:var(--ink)}
-.lead h2,.letter h2,.evidence h2,.baseline h2{text-wrap:balance}
+.lead h2,.letter h2,.baseline h2{text-wrap:balance}
 @media(min-width:851px) and (max-width:1100px){
  .cover.inner{width:94vw}
  .map-row .label>span{font-size:clamp(13.5px,1.55vw,15px)}
@@ -565,36 +293,14 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .go span{font-size:20px;line-height:1}
 .chapter{padding-block:clamp(46px,5vw,76px);border-bottom:1px solid var(--line)}
 .slug{color:var(--accent);font-weight:680;font-size:15px;line-height:1.55;margin-bottom:16px}
-.dinner,.lead,.private,.audit,.extra{display:grid;grid-template-columns:1fr 1.16fr;align-items:center;gap:clamp(28px,5vw,76px)}
-.dinner{grid-template-columns:1fr 1.08fr;margin-bottom:24px}
-.scene{position:relative;background:#151217;border-radius:6px;overflow:hidden}
-.scene img{aspect-ratio:1.32;width:100%;object-fit:cover}
-.v-main .scene p{position:absolute;bottom:0;inset-inline:0;font-weight:540;color:white;line-height:1.5;padding:20% 7% 6%;background:linear-gradient(transparent,#09040aef);text-shadow:0 1px 6px #000}
-.v-main #voice{font-size:clamp(23px,2.22vw,32px);line-height:1.46;font-weight:680}
-#echo{margin-top:16px}
-#answers{display:grid;gap:9px;margin:23px 0 10px}
-#answers button,.options button,.phone button,.clips button{border:1px solid var(--line);background:var(--card);padding:13px 16px;font-size:16px;font-weight:600;border-radius:6px}
-#answers button{display:flex;justify-content:space-between;text-align:left}
-#answers button:after{content:'→';color:var(--accent)}
-#answers button:hover,.phone button:hover,.options button:hover,.clips button:hover{border-color:var(--accent)}
-#again{display:flex;gap:28px;margin:18px 0 8px;align-items:center}
-#again a{font-size:16px;font-weight:640;color:var(--accent)}
-#again button{font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:4px}
+.lead,.private,.audit,.extra{display:grid;grid-template-columns:1fr 1.16fr;align-items:center;gap:clamp(28px,5vw,76px)}
+.options button,.phone button,.clips button{border:1px solid var(--line);background:var(--card);padding:13px 16px;font-size:16px;font-weight:600;border-radius:6px}
+.phone button:hover,.options button:hover,.clips button:hover{border-color:var(--accent)}
 .lead{margin-bottom:30px}
 .match{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.match img,.match video,#club-screen video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
-#wave-now{padding:0;border:0;background:#141e2a;display:block;position:relative;width:100%;min-height:0;border-radius:5px}
-#wave-now span{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;background:#101426d9;color:white;padding:8px 18px;border-radius:50px;white-space:nowrap;font-size:16px}
-#wave-now i{border-block:6px solid transparent;border-left:10px solid white}
-#wave-now:hover span{background:#354366}
 .match figcaption{display:grid;gap:4px;padding-top:17px;font-size:16px;line-height:1.45}
 .match b{font-size:14px;color:var(--ink-3);font-weight:560}
 .match span{font-size:clamp(17px,1.6vw,21px);font-weight:640;letter-spacing:-.024em}
-.bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;column-gap:12px;line-height:1.5;color:var(--ink-2);margin-top:12px}
-#whole{color:var(--accent);flex-shrink:0}
-.full-song .match{display:block}
-.full-song #before{display:none}
-#back-then{font-size:14px}
 .v-main .shelf small{color:var(--ink-2);font-size:clamp(12px,2.9vw,14px);font-weight:480}
 .shelf button>span:not(.prop){font-variant-numeric:tabular-nums}
 .private{margin-top:26px;padding-top:34px;border-top:1px solid var(--line)}
@@ -611,7 +317,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 #club{margin-bottom:10px;border-bottom:1px solid var(--line)}
 #club[open]{padding-bottom:18px}
 .clips{display:flex;gap:8px;justify-content:center}
-#club-screen,.listening{max-width:650px;margin:14px auto}
+.listening{max-width:650px;margin:14px auto}
 .shelf{display:flex;align-items:stretch;justify-content:space-evenly;gap:6px}
 .shelf button{width:33%;display:flex;align-items:center;flex-direction:column;gap:4px;padding-block:0 12px;font-weight:480;color:var(--ink-2)}
 .shelf strong{font-size:clamp(17px,1.6vw,21px)}
@@ -637,7 +343,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .shelf-caption{font-size:14px;line-height:1.5;text-align:center;color:var(--ink-3);margin-top:10px}
 .panel{padding:30px 0 10px;margin-top:18px;border-top:1px solid var(--line)}
 .extra img{width:100%;object-fit:cover;border-radius:6px}
-.extra audio{width:100%;display:block;margin:10px 0}
+
 .moment-wrap{margin-bottom:20px}
 .mini-actions button{border:1px solid var(--line)}
 .v-main .mini-actions .solid{background:var(--accent);color:var(--bg)}
@@ -671,7 +377,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 
 @media(max-width:940px){
  :root{--measure:90vw}
- .dinner,.lead,.private,.audit,.extra{gap:4vw}
+ .lead,.private,.audit,.extra{gap:4vw}
  .scene img{aspect-ratio:1}
  .shelf .prop{font-size:1.96vw}
  .hall figcaption{font-size:14px}
@@ -682,14 +388,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
  .pm-case .v-top .now{font-size:12px}
  .chapter{padding-block:35px}
  .slug{margin-bottom:10px;font-size:14px}
- .dinner,.lead,.private,.audit,.extra{grid-template-columns:1fr;gap:17px}
- .dinner{position:relative;padding-top:34px;margin-bottom:14px}
- .script .slug{position:absolute;top:0}
- .scene img{aspect-ratio:2.01;object-position:center 59%}
- .v-main .scene p{font-size:15px;padding:14% 5% 5%}
- #answers{margin:16px 0 6px}
- #answers button{padding:12px 14px}
- .v-main #voice{font-size:clamp(19px,5.45vw,25px);line-height:1.42}
+ .lead,.private,.audit,.extra{grid-template-columns:1fr;gap:17px}
  .v-main h2{font-size:clamp(25px,7.3vw,33px)}
  .lead{margin-bottom:20px}
  .lead p br{display:none}
@@ -698,13 +397,6 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
  .match figcaption{padding-top:9px;gap:5px}
  .match figcaption b{font-size:12.5px}
  .match figcaption span{font-size:15px}
- #wave-now span{font-size:13px;padding:5px 10px;gap:6px}
- #wave-now i{border-block-width:4px;border-left-width:7px}
- .match:has(#show:not([hidden])){grid-template-columns:1fr}
- .match:has(#show:not([hidden])) #before{display:none}
- #after:has(#show:not([hidden])) figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
- .bar{font-size:13px;margin-top:4px}
- #whole{font-size:13px;letter-spacing:-.035em}
  .private{padding-top:22px;margin-top:12px}
  .private p{margin-top:9px;max-width:none}
  .phone{padding:12px 14px}
@@ -760,8 +452,6 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
  .pm-case .v-top .now{display:none}
  .v-main .v-more>summary span{max-width:30%;text-align:right}
  .shelf strong{font-size:14px}
- .bar{flex-wrap:wrap}
- #answers button{font-size:15px}
  .srow label{font-size:14px}
  .srow small{font-size:12px}
 }
@@ -781,10 +471,6 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
  .math small{font-size:14px}
  .baseline{margin-bottom:24px;padding-bottom:22px}
 }
-.evidence{margin-bottom:24px}
-.evidence .slug{margin-bottom:9px}
-.evidence p{margin-top:10px}
-.script .slug{margin-bottom:10px;font-weight:600;color:var(--ink-2)}
 #resonance{scroll-margin-top:calc(82px - clamp(46px,5vw,76px))}
 .letter{position:relative;text-align:center;container-type:inline-size}
 .letter .slug{margin-bottom:9px}
@@ -885,7 +571,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
  #bring-friend{grid-column:1/-1;font-size:14px;justify-content:center;padding:12px}
 }
 .stage-setup{margin:clamp(32px,4vw,60px) 0 20px}
-.stage-setup p{margin-top:8px;max-width:43em}
+
 .v-main .club-link{display:inline-flex;align-items:center;gap:12px;color:var(--accent);font-size:16px;line-height:1.55;padding-block:12px;font-weight:670;text-underline-offset:5px}
 .club-link:hover{text-decoration:underline}
 #business .lead{margin-bottom:8px}
@@ -897,9 +583,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 #club .session-head{flex-wrap:wrap}
 #club .session-head small{font-size:13px}
 @media(max-width:740px){
- .evidence{margin-bottom:18px}
- .v-main #one{font-size:14px}
- .v-main .evidence p,.v-main .stage-setup p{line-height:1.6}
+ .v-main .stage-setup p{line-height:1.6}
  .v-main .stage-setup h3{font-size:clamp(19px,5.15vw,25px)}
  .stage-setup{margin-bottom:16px}
  .v-main .club-link{font-size:15px}
@@ -926,10 +610,71 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
  .letter h2{font-size:26px}
 }
 #bring-friend[aria-pressed=true] small{display:none}
+#first-play{scroll-margin-top:calc(78px - clamp(46px,5vw,76px))}
+.chapter-top,.game-bar,.game-bar>div,.game-foot{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.chapter-top{margin-bottom:22px;align-items:end}
+.chapter-top .slug{margin-bottom:7px}
+.chapter-top h2{font-size:clamp(26px,2.7vw,38px)}
+.chapter-top p{font-size:clamp(15px,1.3vw,17px);line-height:1.55}
+.game-host{background:#0c1526;color:#f3f6ff;border-radius:9px;overflow:hidden;isolation:isolate}
+.game-scene{position:relative;height:clamp(480px,min(56.25vw,calc(100svh - 292px)),690px);background:#0d192c}
+.game-load,.game-scene iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.game-load{display:grid;place-content:center;color:#d8e7ff;font-size:16px}
+.game-load[hidden]{display:none}
+.game-scene iframe{opacity:0}
+.game-scene.ready iframe{opacity:1}
+.game-bar{padding-inline:22px;min-height:48px;background:#101d33;border-bottom:1px solid #ffffff16;font-size:14px}
+.game-bar strong{color:#f4dfb8;white-space:nowrap;font-size:14px}
+.game-bar a,.game-bar #expand-game{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#dce9fc;font-size:14px;font-weight:580;min-height:44px;padding:8px 0}
+.game-bar a:hover,.game-bar #expand-game:hover{color:#ffdfae}
+.game-host:fullscreen,.game-host.enlarged{background:#08121e;display:flex;flex-flow:column;width:100%;height:100%;border-radius:0}
+.game-host.enlarged{position:fixed;inset:0;z-index:210;height:100dvh}
+.game-host:is(:fullscreen,.enlarged) .game-scene{flex:1;height:auto}
+html:has(.game-host.enlarged){overflow:hidden}
+.game-foot{margin-top:12px;font-size:14px;color:var(--ink-2);line-height:1.55}
+.game-foot a{color:var(--accent);font-weight:600;text-underline-offset:4px}
+.game-foot span a{margin-left:.35em}
+.game-next{font-size:15px;text-decoration:none;white-space:nowrap;padding-block:6px}
+@media(max-width:740px){
+ #first-play{scroll-margin-top:31px}
+ .chapter-top{display:block;margin-bottom:14px}
+ .chapter-top p{margin-top:7px;font-size:14px;line-height:1.48}
+ .chapter-top .slug{margin-bottom:4px}
+ .game-host{width:100vw;margin-inline:calc(50% - 50vw);border-radius:0}
+ .game-scene{height:clamp(490px,calc(100svh - 240px),720px)}
+ .game-bar{padding-inline:5vw;gap:6px}
+ .game-bar>div{gap:15px}
+ .game-bar a,.game-bar #expand-game,.game-bar strong{font-size:13px}
+ .game-foot{display:block;margin-top:9px;font-size:13px}
+ .game-next{display:block;width:fit-content;margin-top:5px}
+}
+@media(max-width:355px){.game-bar>div{gap:10px}.game-bar #expand-game svg{display:none}}
+@media(max-height:540px) and (orientation:landscape){.game-scene{height:400px}}
+#debut{border-top:1px solid var(--line);margin-top:clamp(34px,5vw,62px);padding-top:clamp(32px,4vw,55px)}
+#debut .stage-setup{margin:0 0 21px}
+#debut .slug{margin-bottom:6px}
+#stage{gap:clamp(10px,1.6vw,20px)}
+#stage img{display:block;width:100%;aspect-ratio:1.61;object-fit:cover;border-radius:6px}
+#stage #after img{object-position:50% 16%}
+#stage figcaption em{font-style:normal}
+#stage figcaption strong{color:var(--accent);font-weight:780}
+#stage #before figcaption strong{color:#ffb4be}
+[data-theme=light] #stage #before figcaption strong{color:#b73557}
+#stage figcaption span{font-size:clamp(20px,2vw,26px);line-height:1.43;font-weight:640;letter-spacing:-.036em}
+#stage figcaption b{color:var(--ink-2)}
+#debut .lyric-note{margin:18px 0 0;font-size:16px;line-height:1.62}
+@media(max-width:630px){
+ #stage img{aspect-ratio:.98}
+ #stage figcaption b{font-size:12px;line-height:1.4}
+ #stage figcaption span{font-size:clamp(13px,3.65vw,18px)}
+ #stage figcaption{align-content:start;grid-template-rows:minmax(1.6em,auto) auto;font-size:12px}
+ #debut .lyric-note{font-size:14px;margin-top:14px}
+}
+.clips [aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
 </style>
 </head>
 <body data-p="nayeon" class="pm-case">
-<header class="v-top"><a class="home" href="../index.html#projects">← 이재민<b>.</b></a><span class="now">강나연과 소라네</span><a class="btn" href="../play/full.html">게임 본편</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header>
+<header class="v-top"><a class="home" href="../index.html#projects">← 이재민<b>.</b></a><span class="now">강나연과 소라네</span><a class="btn" href="#first-play">게임 본편</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header>
 <main>
 <header class="cover inner" id="begin">
  <h1>AI와의 대화에서 <span>사람과의 대화보다</span> <em>더 깊은 위로를 느꼈다.</em></h1>
@@ -1091,37 +836,35 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
    <span>공연 뒤, 둘만의 카톡으로 다시 게임에</span>
   </a>
  </nav>
- <div class="opening-actions"><a class="go" href="#first-play">나연과 대화하기 <span aria-hidden="true">↓</span></a><a href="#launch">사업 손익 보기</a></div>
+ <div class="opening-actions"><a class="go" href="#first-play">본편 플레이 <span aria-hidden="true">↓</span></a><a href="#launch">사업 손익 보기</a></div>
 </header>
 <div class="inner v-main">
 <section class="chapter" id="first-play" aria-labelledby="comfort">
- <div class="evidence">
-  <div class="slug">01　마음이론과 위로</div>
-  <h2 id="comfort">나연은 내 말뜻을 어떻게 알아챌까?</h2>
-  <p>짐작이 틀렸다면 고쳐 주세요. 며칠 뒤 답이 달라집니다.</p>
- </div>
- <div class="dinner" id="discovery">
-  <div class="scene">
-   <img id="dinner-img" src="../assets/nayeon/intro-media/c2-plate.webp" alt="나연이 내 접시에만 튀김을 덜어 주고 있다. 자기 앞접시는 비어 있다.">
-   <p id="setup">내 앞접시에만 튀김이 쌓인다.<br>나는 나연 씨에게 같이 먹자고 했다.</p>
+ <div class="chapter-top" id="longplay">
+  <div>
+   <div class="slug">01　게임 본편　/　전 6장</div>
+   <h2 id="comfort">강나연과의 첫 만남</h2>
   </div>
-  <div class="script">
-   <div class="slug" id="one">야시장, 둘이 먹는 첫 저녁</div>
-   <div id="talk" aria-live="polite">
-    <h2 id="voice">“제 접시가 빈 걸 보셨어요?<br>그래서 같이 먹자고 하신 거예요?”</h2>
-    <p id="echo" hidden></p>
-   </div>
-   <div id="answers" role="group" aria-label="나연에게 답하기">
-    <button data-answer="noticed">네, 제 앞접시만 자꾸 차길래요.</button>
-    <button data-answer="corrected">아뇨, 혼자 먹으면 심심해서요.</button>
-   </div>
-   <div id="again" hidden><button id="rewind">다시 대답하기</button><a href="#resonance">왜 나연을 응원할까? ↓</a></div>
-   <small>선택형 시연　<a href="#model">AI 개발판 비교</a></small>
+  <p>직접 대사를 입력해 보세요.<br>나연이 내 뜻을 잘못 짚었다면 바로잡을 수 있어요.</p>
+ </div>
+ <div class="game-host" id="discovery">
+  <div class="game-bar">
+   <strong id="game-chapter">스토리챗</strong>
+   <div><a href="../play/full.html?v=story6" target="_blank" rel="noopener">새 창에서 열기 ↗</a>
+   <button type="button" id="expand-game" aria-controls="story-game" aria-pressed="false">
+    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg>
+    <span>전체 화면</span>
+   </button></div>
+  </div>
+  <div class="game-scene" id="extended">
+   <div class="game-load" role="status"><span>강나연의 이야기를 불러오고 있어요.</span></div>
+   <iframe id="story-game" title="강나연 게임 본편, 인물 선택부터 여섯 장과 데뷔 이후까지" src="../play/full.html?v=story6" loading="lazy" allowfullscreen></iframe>
   </div>
  </div>
- <details id="longplay" class="v-more"><summary>첫 만남부터 플레이하기 <span>약 2분</span></summary>
-  <div id="extended" aria-label="처음 만나 서로를 알아가는 대화" role="region"></div>
- </details>
+ <div class="game-foot">
+  <span>공개판은 대본과 입력 규칙으로 답합니다. <a href="#model">AI 개발판 비교</a></span>
+  <a class="game-next" href="#resonance">왜 나연을 응원하게 될까? ↓</a>
+ </div>
 </section>
 <section class="chapter" id="resonance" aria-labelledby="why">
  <div class="letter" id="motive">
@@ -1180,32 +923,30 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
     <p id="invite-line">그 답을 나도 만들고 싶다. <strong>친구와 가면 두 자리가 찬다.</strong></p>
    </div>
    <button type="button" id="bring-friend" aria-pressed="false" aria-controls="invite-line">
-    <span id="invite-label">친구에게 〈낙차〉 들려주기</span> <small>시연</small>
+    <span id="invite-label">친구에게 후렴 가사 보여 주기</span> <small>시연</small>
    </button>
-   <audio id="friend-chorus" preload="none" src="../assets/nayeon/nakcha.mp3" hidden></audio>
   </div>
  </div>
  <div id="debut">
-  <div class="stage-setup"><h3>후렴에서 누가 먼저 손을 흔들까요?</h3>
-   <p>“저, 그 무대에 진짜 서고 싶어요.” 데뷔조 발표를 기다리던 밤이었습니다.</p>
+  <div class="stage-setup">
+   <div class="slug">데뷔곡 〈낙차〉 가사 기획</div>
+   <h3>그날은 내가, 무대에선 나연이</h3>
   </div>
   <div class="match" id="stage">
-   <figure id="before"><img src="../assets/nayeon/park-wave.png" alt="데뷔조 발표 전날 밤, 토끼 머리띠를 쓰고 마주 손을 흔드는 나연">
-    <figcaption><b>데뷔 전, 놀이공원</b><span>정문에서 내가 먼저 손을 흔들었다.</span></figcaption>
+   <figure id="before">
+    <img loading="lazy" src="../assets/nayeon/park-wave.png" alt="놀이공원 정문에서 토끼 귀가 눈앞까지 내려오도록 손을 흔드는 나연">
+    <figcaption><b>놀이공원 정문 / 1절 추가안</b>
+     <span><em>마지막 안내 방송 너머로</em><br>저기 <strong>네가</strong> 손을 흔들어</span>
+    </figcaption>
    </figure>
    <figure id="after">
-    <div class="screen">
-     <video id="show" preload="none" playsinline hidden controls poster="../assets/nayeon/wave-36.jpg" src="../play/nakcha.mp4?v=stage-v6" aria-label="소라네의 데뷔곡 낙차, 한국어 가사 자막 제공"></video>
-     <button id="wave-now" aria-label="낙차 후렴부터 재생, 손인사가 나오는 장면">
-      <img src="../assets/nayeon/wave-36.jpg" alt="소라네의 세이코로 데뷔한 나연이 같은 손인사를 한다">
-      <span><i aria-hidden="true"></i>후렴 듣기</span>
-     </button>
-    </div>
-    <figcaption><b>소라네 첫 방송, 〈낙차〉</b><span>“내가 먼저 손을 흔들게”</span></figcaption>
+    <img loading="lazy" src="../assets/nayeon/wave-36.jpg?v=hand" alt="세이코로 데뷔한 나연이 관객을 향해 손을 흔드는 장면">
+    <figcaption><b>소라네 첫 무대 / 후렴</b>
+     <span>저 멀리 맨 끝자리까지<br><strong>내가 먼저</strong> 손을 흔들게</span>
+    </figcaption>
    </figure>
   </div>
-  <div class="bar"><span id="who-is">나연의 활동명은 세이코입니다.</span><button id="back-then" hidden>사진과 비교하기</button><button id="whole">처음부터 보기　47초 ↗</button></div>
-  <div id="video-help" role="status"></div>
+  <p class="lyric-note">6장의 폐장 안내 방송을 1절에 넣으면, 모두를 향한 후렴이 나에겐 그날의 답장으로 들립니다.</p>
  </div>
  <div class="private" id="aftershow">
   <div><h3>방송 뒤에 온<br>둘만의 카톡</h3><p><span id="afterthought">세이코가 유명해져도 나연과 나만 아는 그날이 있습니다.</span></p></div>
@@ -1221,17 +962,16 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
  <div class="lead">
   <h2 id="biz">한 사람을 위해<br>한 팀을 응원합니다</h2>
   <div><p>미오, 세이코, 리카. 각자의 이야기로 만난 팬들이 한 그룹 <strong>소라네</strong>의 신곡을 함께 알립니다.</p>
-   <button class="club-link" id="invite">후렴을 감상회에 소개하기 (시연) <span aria-hidden="true">→</span></button></div>
+   <button class="club-link" id="invite">후렴 가사를 팬들에게 소개하기 (시연) <span aria-hidden="true">→</span></button></div>
  </div>
  <details class="v-more" id="club"><summary>팬들이 고른 무대 장면 <span>감상회 시연</span></summary>
-   <div class="clips" role="group" aria-label="멤버별 무대 장면"><button data-at="32.4">미오　00:32</button><button data-at="34.6">리카　00:34</button><button data-at="35.9">세이코　00:35</button></div>
-   <div id="club-screen"></div>
+   <div class="clips" role="group" aria-label="멤버별 팬의 시점"><button data-at="mio">미오</button><button data-at="rika">리카</button><button data-at="seiko">세이코</button></div>
  <div class="listening">
    <div class="session-head"><strong>소라네 감상회</strong><small>팬 커뮤니티 시연</small></div>
    <div id="club-talk" aria-live="polite"></div>
    <div id="club-choices" class="twoway" role="group" aria-label="팬들과 함께할 활동"></div>
  </div>
-   <a class="pm-under" href="../play/demo.html">데뷔와 팬 활동을 게임에서 체험하기 →</a>
+   <a class="pm-under" href="#first-play">나연과의 이야기로 돌아가기 ↑</a>
  </details>
  <div class="business-note">
   <h3>모먼트에서 공연까지</h3>
@@ -1265,15 +1005,14 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
  </div></details>
  </div>
  <div class="panel extra" id="record" hidden>
-  <img src="../play/cg-ep-stage.webp" alt="첫 음반에 수록할 세이코의 손인사 사진 예시" loading="lazy">
+  <img src="../assets/nayeon/wave-36.jpg?v=hand" alt="첫 음반에 수록할 세이코의 손인사 사진 예시" loading="lazy">
   <div><h3>한 소절을 세 사람의 목소리로</h3>
   <p>첫 싱글은 음원으로 공개하고 음악방송 출연을 추진합니다. 실물 음반에는 멤버별 버전과 연습생 사진집을 담습니다. 마지막 세 장을 넘기면 나연이 손을 흔듭니다.</p>
-  <small>소라네 〈낙차〉 단체곡 시연</small>
-  <audio id="single" aria-label="낙차 시연 음원" controls preload="none" src="../assets/nayeon/nakcha.mp3"></audio>
+  <small>〈낙차〉 후렴　“저 멀리 맨 끝자리까지, 내가 먼저 손을 흔들게”</small>
   <p>음원은 유통 계약에 따른 순정산금으로, 음반은 예약 수량에서 취소분을 빼고 계산합니다.</p></div>
  </div>
  <div class="panel extra" id="ticket" hidden>
-  <img src="../assets/nayeon/broadcast.png?v=stage-v6" loading="lazy" alt="소라네 세 멤버와 객석">
+  <img src="../assets/nayeon/hall.jpg" loading="lazy" alt="소라네 세 멤버와 객석">
   <div><h3>이번엔 객석이 먼저 손을 흔듭니다.</h3>
   <p>감상회에서 정한 인사를 앙코르에 맞춥니다. 유료 중계로 수요를 확인하고, 소극장 좌석과 기념 키링을 예약받습니다.</p>
   <p>다음 날, 새 곡 녹음실 사진이 모먼트에 올라옵니다. 처음 온 팬은 첫 만남부터, 기존 팬은 공연에서 나눈 인사부터 대화를 이어 갑니다.</p>
@@ -1356,7 +1095,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
  <details class="v-more" id="model"><summary>마음이론을 대화에 옮긴 방법 <span>AI 비교 40쌍</span></summary>
   <div class="in">
    <p>빈 접시를 보고 내가 나연의 마음을 짐작하듯, 나연도 내가 왜 같이 먹자고 했는지 생각합니다. 서로의 의도를 헤아릴 때 상대가 실감 납니다. 짐작이 틀리면 고치고, 내 마음을 받아 주고, 보답을 요구하지 않을 때 위로를 느꼈습니다.</p>
- <p>“아뇨”라고 답하면 나연의 추측은 다음 대화의 근거에서 빠집니다. 플레이어의 말뜻을 6.1 TERRA가 읽고 코드가 기억과 진행을 결정한 뒤 6.2 SOL이 나연을 연기합니다.</p>
+ <p>“아뇨”라고 답하면 나연의 추측은 다음 대화의 근거에서 빠집니다. AI 개발판에서는 플레이어의 말뜻을 6.1 TERRA가 읽고 코드가 기억과 진행을 결정한 뒤 6.2 SOL이 나연을 연기합니다.</p>
  <p>같은 상황에서 두 모델의 역할을 바꿔 봤습니다. AI 평가 40쌍에서 기존 조합 우세 24쌍, 교체안 우세 8쌍, 동률 8쌍이었습니다. 사람이 느끼는 위로는 별도로 확인해야 합니다.</p>
  <p>개발판 자동 완주 한 번에 입력 41회, 추정 비용 0.529달러였습니다. 달러당 1,400원 가정 시 1만 판이 약 741만 원입니다. <a href="#calculate">손익 계산기</a>에서 전 구간 AI 비용을 비교할 수 있습니다.</p>
  <p><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2000852/">마음이론의 개념과 언어 연구</a></p>
@@ -1481,8 +1220,8 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
   </dl>
  </div></details>
  </div></details>
- <div class="bottom"><a href="../play/full.html" class="go">게임 본편 열기 <span>↗</span></a><a href="#begin">처음으로 ↑</a></div>
- <small>기획 이재민　/　AI 이미지, 영상, 합성 보컬과 대본으로 만든 시연입니다. <a href="../play/CREDITS.md">제작 정보</a></small>
+ <div class="bottom"><a href="#first-play" class="go">본편으로 돌아가기 <span>↑</span></a><a href="#begin">처음으로 ↑</a></div>
+ <small>기획 이재민　/　AI 이미지와 대본으로 만든 공개판입니다. <a href="../play/CREDITS.md">제작 정보</a></small>
 </section>
 </div>
 </main>
@@ -1510,14 +1249,6 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 </script>
 <script>
 ;(()=>{
- const movie = document.querySelector('#show'), help = document.querySelector('#video-help');
- if ('VTTCue' in window && movie.addTextTrack) {
-   const words = [[0.0, "처마 끝에 매달린 빗방울"], [3.4, "하나 둘 셋 먼저 뛰어내려"], [6.9, "발끝만 보던 내가 고개를 들어"], [10.2, "저기 네가 손을 흔들어"], [12.4, "꼭대기에서 세상이 멈춘 찰나"], [15.2, "눈을 뜰래 이젠"], [18.72, "아찔한 낙차 내 맘이 쿵"], [22.1, "떨어지는 순간에 날아올라"], [25.6, "반짝인 널 따라 한 번 더 쿵"], [29.0, "반짝인 널 따라 한 번 더 쿵"], [32.36, "저 멀리 맨 끝자리까지"], [35.8, "내가 먼저 손을 흔들게"], [39.28, "이 높이만큼 널 좋아해"], [42.9, "하나 둘 셋"], [45.0, "낙차!"]];
-   const track = movie.addTextTrack('captions', '한국어 가사', 'ko');
-   track.mode='showing';
-   words.forEach(([at, line], i) => track.addCue(new VTTCue(at, words[i+1]?.[0] ?? 46.733, line)));
- }
-
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
 const put=(s,v)=>$(s).textContent=v
 const press=(sel,el)=>all(sel).forEach(b=>b.setAttribute('aria-pressed',String(b===el)))
@@ -1588,6 +1319,7 @@ const nightLog=$('#night-log'),reply=$('#night')
 function nightScript(){
  const m=activeMemory
  if(album.has(2))return ['비 온 뒤 사진에 붙인 답장','그날 사진 보시고 어떤 날이었냐고 물으셨잖아요. 오늘 사진은 제가 먼저 보내고 싶었어요.','오늘은 어떤 날이었어요?','웃으려고 안 해도 자꾸 웃음이 나던 날이요. 저, 무대 끝나고도 계속 웃고 있었대요 ㅎㅎ']
+ if(m?.gate)return ['놀이공원 정문에서 나눈 손인사','저 아까 마지막 줄까지 손 흔들었어요. 그날 정문에서 해 주신 것처럼요.','그럼 이번엔 제가 받았네요.','네 ㅎㅎ 오늘은 토끼 귀가 안 내려와서 끝까지 잘 보였어요.']
  if(m?.dinner==='corrected')return ['야시장에서 내가 바로잡아 준 말','숙소 가는 길에 떡볶이집이 있더라고요. 혼자 먹으면 심심하다고 하셨던 거 생각났어요.','그 말을 아직 기억해요?','그럼요. 오늘은 제가 먼저 물어보려고요. 내일 같이 드실래요?']
  if(m?.dinner==='noticed')return ['내가 알아봤던 빈 접시','저 아까 멤버들하고 야식 먹었거든요. 오늘은 튀김 하나 먼저 제 접시에 덜어 놨어요 ㅎㅎ','어떤 거 고르셨어요?','고구마요. 그때도 그거 먹으려고 집었다가 그쪽 접시에 드렸는데 ㅋㅋ']
  if(m?.evening==='quiet')return ['그날 조용히 걸었던 귀갓길','무대 끝나고 다들 소감 물어보는데요. 전 그냥 그날처럼 나란히 걷고 싶었어요.','한 바퀴만 걸을까요?','좋아요. 그때처럼 저 가로등까지만요.']
@@ -1596,6 +1328,7 @@ function nightScript(){
  if(m && 'waited' in m)return ['편의점에서 나를 깨워 준 목소리','오늘 대기실에서 이름 부르는 소리에 깼거든요. 순간 그날 편의점 앞인 줄 알았어요.','오늘은 다들 세이코라고 불렀겠네요.','네. 근데 여기서는 나연 씨라고 한 번만 불러 주시면 안 돼요?']
  if(album.has(0))return ['야시장에서 보낸 사진','저 오늘 멤버들이랑 분식 먹었어요. 오늘은 제 몫도 제가 먼저 챙겼어요 ㅎㅎ','뭐부터 드셨어요?','고구마튀김이요. 맨날 마지막에 먹던 거요.']
  if(album.has(1))return ['첫차 사진에 보낸 말','내일도 첫차 타요. 이번엔 방송하러 가요.','내일도 맨 뒷자리예요?','네 ㅎㅎ 해 뜨면 맨 먼저 보여 드릴게요.']
+ if(m&&m.stage>=2&&!m.gate)return ['첫 방송을 마친 밤','끝나고 나니까 이제야 조금 실감 나요.','처음 무대에 서니 어땠어요?','맨 끝까지 다 보이더라고요. 노래 끝나고도 한참 거기 서 있었어요.']
  return ['놀이공원, 데뷔조 발표를 기다리던 밤','오늘 손을 너무 크게 흔들었나 싶었는데, 그 부분만 열 번 봤다는 분도 있어요 ㅋㅋ','놀이공원 정문이 생각났어요.','아 토끼 귀요? ㅋㅋㅋ 이번엔 눈 안 가려져서 다행이에요.']
 }
 function bubble(out,line){
@@ -1605,7 +1338,7 @@ function bubble(out,line){
 function resetNight(){
  nightStep=0;nightLog.replaceChildren()
  const lines=nightScript()
- put('#afterthought',activeMemory||album.size?'무대는 모두가 봐도, 그날 내가 한 말은 나연만 기억합니다.':'세이코가 유명해질수록 둘만 아는 그날이 더 특별해집니다.')
+ put('#afterthought',$('#aftershow .phone').hidden?'이 회차에서는 연락을 이어 가지 않았습니다. 공개 무대와 팬 활동은 그대로 열립니다.':activeMemory?.gate||album.size?'무대는 모두가 봐도, 그날 내가 한 말은 나연만 기억합니다.':'세이코가 유명해질수록 둘만 아는 그날이 더 특별해집니다.')
  bubble(false,lines[1]);reply.textContent=lines[2]+'　↑'
 }
 reply.onclick=()=>{
@@ -1615,91 +1348,66 @@ reply.onclick=()=>{
  reply.textContent='다시 보기 ↺'
  if(reply.getBoundingClientRect().bottom>innerHeight)reply.scrollIntoView({block:'nearest'})
 }
-const opening={care:$('#care-line').innerHTML,voice:$('#voice').innerHTML,setup:$('#setup').innerHTML,alt:$('#dinner-img').alt,title:$('#one').textContent}
-function dinner(memory){
- activeMemory=memory
- const said=memory?.dinner, corrected=said==='corrected',takeout=said==='takeout'
- $('#answers').hidden=!!memory;$('#again').hidden=$('#echo').hidden=!memory
- $('#dinner-img').src=memory?'../play/cg-s4-eaves.webp':images[0][0]
- $('#dinner-img').alt=memory?'함께 비를 피하다 내 쪽으로 손을 내민 나연':opening.alt
- put('#one',memory?'며칠 뒤, 내가 지친 날':opening.title)
- $('#care-line').innerHTML=memory?.evening==='quiet'?'나연은 더 묻지 않고 나란히 걸어 줬다.':corrected?'나연은 내 말을 기억하고 밥을 같이 먹자고 했다.':takeout?'나연은 더 말하지 않아도 된다며 쉴 자리를 내줬다.':opening.care
- clearInvitation()
- $('#setup').innerHTML=!memory?opening.setup:memory.evening==='quiet'?'“오늘은 그냥 이대로도 좋아요.”<br>나는 나연 씨와 나란히 걸었다.':'“사실 오늘은 저도 조금 지쳤어요.”<br>비를 피하다 나도 모르게 털어놨다.'
- $('#voice').innerHTML=!memory?opening.voice:memory.evening==='quiet'?'“그럼 저 가로등까지만 더 걸어요.”':corrected?'“혼자 먹으면 심심하다고 하셨잖아요. 오늘은 같이 먹어요. 힘든 얘기는 안 하셔도 돼요.”':takeout?'“오늘 하루 길었겠어요. 여기서 잠깐 쉬었다 가요. 더 얘기 안 하셔도 돼요.”':'“그날 제 접시부터 봐주셨잖아요. 오늘은 제가 물어봐도 돼요? 저녁은 드셨어요?”'
- put('#echo',memory?.evening==='quiet'?'그냥 걷고 싶다는 말에 나연 씨는 더 묻지 않았다.':corrected?'그날 “제가 넘겨짚었네요”라며 웃던 나연 씨가 오늘은 말없이 내 곁에 앉았다.':takeout?'더 설명하지 않아도 곁에 있어 줬다.':'늘 내가 하던 질문을 오늘은 내가 받았다. 굳이 괜찮은 척하지 않아도 됐다.')
- album.clear();setPost(0);resetNight()
-}
-wire('[data-answer]',(_,b)=>{dinner({plate:true,dinner:b.dataset.answer});$('#rewind').focus({preventScroll:true})})
-$('#rewind').onclick=()=>{dinner(null);$('[data-answer]').focus({preventScroll:true})}
-window.addEventListener('nayeon-recall',e=>dinner(e.detail))
 setPost(0);resetNight()
-const single=$('#single'),screen=$('.screen'),wave=$('#wave-now')
-async function playFrom(t,club=false){
- const target=club?$('#club-screen'):screen
- wave.hidden=!club;target.prepend(movie);movie.hidden=false
- $('#back-then').hidden=club;$('#who-is').hidden=!club
- $('#stage').classList.toggle('full-song',!club&&t===0)
- help.textContent=''
- if(!club)movie.focus({preventScroll:true})
- if(target.getBoundingClientRect().top<72||target.getBoundingClientRect().bottom>innerHeight)target.scrollIntoView({block:'center',behavior:'instant'})
- try{
-  movie.currentTime=t
-  await movie.play()
- }catch(err){
-  if(err.name!=='AbortError')help.textContent='재생 버튼을 눌러 주세요. 영상이 열리지 않으면 게임 본편에서 확인할 수 있습니다.'
- }
+const game=$('#story-game'), host=$('.game-host'), expand=$('#expand-game')
+const note=$('#care-line').innerHTML, inviteLine=$('#invite-line').innerHTML
+function invitation(on){
+ $('.encore').classList.toggle('joined',on)
+ $('#bring-friend').setAttribute('aria-pressed',String(on))
+ $('#invite-line').innerHTML=on?'친구가 답했다. <strong>“그럼 우리도 가서 먼저 손 흔들까?”</strong>':inviteLine
+ put('#invite-label',on?'다시 보기':'친구에게 후렴 가사 보여 주기')
 }
-$('#back-then').onclick=()=>{
- movie.pause();movie.hidden=true;wave.hidden=false
- $('#back-then').hidden=true;$('#who-is').hidden=false
- $('#stage').classList.remove('full-song')
- wave.focus({preventScroll:true})
- if(wave.getBoundingClientRect().top<60)$('#stage').scrollIntoView({block:'center'})
+$('#bring-friend').onclick=()=>invitation(!$('.encore').classList.contains('joined'))
+function screenState(){
+ const expanded=host.classList.contains('enlarged')||document.fullscreenElement===host
+ expand.setAttribute('aria-pressed',String(expanded))
+ put('#expand-game span',expanded?'화면 줄이기':'전체 화면')
 }
-wave.onclick=()=>playFrom(35.35)
-$('#whole').onclick=()=>playFrom(0)
-movie.addEventListener('play',()=>{single.pause();$('#night-log').classList.remove('arrived')})
-movie.addEventListener('ended',()=>$('#night-log').classList.add('arrived'))
-single.addEventListener('play',()=>movie.pause())
-// 공개 후렴을 친구와 함께 듣는 가상 장면. 연락처나 개인 대화는 사용하지 않는다.
-const friendButton=$('#bring-friend'), chorus=$('#friend-chorus')
-const invitation=$('#invite-line').innerHTML
-function clearInvitation(){
- chorus.pause()
- $('.encore').classList.remove('joined')
- friendButton.setAttribute('aria-pressed','false')
- $('#invite-line').innerHTML=invitation
- put('#invite-label','친구에게 〈낙차〉 들려주기')
+expand.onclick=async()=>{
+ if(document.fullscreenElement===host){await document.exitFullscreen();return}
+ if(host.classList.contains('enlarged'))host.classList.remove('enlarged')
+ else if(document.fullscreenEnabled&&host.requestFullscreen){
+  try{await host.requestFullscreen()}catch{host.classList.add('enlarged')}
+ }else host.classList.add('enlarged')
+ screenState()
 }
-friendButton.onclick=()=>{
- if(friendButton.getAttribute('aria-pressed')==='true'){clearInvitation();return}
- movie.pause();single.pause()
- friendButton.setAttribute('aria-pressed','true')
- put('#invite-label','시연 멈추기')
- put('#invite-line','친구와 〈낙차〉 후렴을 듣고 있다.')
- chorus.currentTime=35.35
- chorus.play().catch(error=>{
-  if(error.name!=='AbortError'&&friendButton.getAttribute('aria-pressed')==='true'){
-   clearInvitation()
-   put('#invite-line','음원이 열리지 않았어요. 다시 눌러 주세요.')
-  }
- })
+document.addEventListener('fullscreenchange',screenState)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&host.classList.contains('enlarged')){host.classList.remove('enlarged');screenState();expand.focus()}})
+let inView=false
+function syncVisibility(){
+ if(location.protocol==='file:')return
+ game.contentWindow?.postMessage({type:'nayeon-visibility',visible:inView&&!document.hidden},location.origin)
 }
-chorus.addEventListener('timeupdate',()=>{
- if(chorus.paused||chorus.currentTime<37.15||$('.encore').classList.contains('joined'))return
- $('.encore').classList.add('joined')
- $('#invite-line').innerHTML='친구가 답했다. <strong>“노래 좋다. 나도 같이 보러 갈래!”</strong>'
- put('#invite-label','시연을 처음으로')
+new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;syncVisibility()}).observe(game)
+document.addEventListener('visibilitychange',syncVisibility)
+function readyGame(){
+ $('#extended').classList.add('ready');$('.game-load').hidden=true;syncVisibility()
+}
+game.addEventListener('load',readyGame)
+try{if(game.contentDocument?.readyState==='complete'&&game.contentDocument.URL!=='about:blank')readyGame()}catch{}
+window.addEventListener('message',event=>{
+ if(event.origin!==location.origin||event.source!==game.contentWindow||location.protocol==='file:')return
+ const m=event.data
+ if(!m||m.type!=='nayeon-progress'||!Number.isInteger(m.stage)||m.stage<0||m.stage>6)return
+ const reset=m.phase==='reset'||!m.stage
+ const label=reset?'스토리챗':m.phase==='ended'||m.phase==='epilogue'?'데뷔 이후':m.stage+'장 / 6장'
+ put('#game-chapter',label)
+ if(reset){album.clear();invitation(false)}
+ const context=reset?null:{plate:!!m.plate,dinner:m.together?'corrected':m.plate?'noticed':null,
+  evening:m.walked?'quiet':null,review:!!m.review,gate:!!m.gate,contact:m.contact===true,stage:m.stage,...(m.waited?{waited:true}:{})}
+ if(JSON.stringify(activeMemory)===JSON.stringify(context))return
+ activeMemory=context
+ $('#care-line').innerHTML=m.walked?'나연은 더 묻지 않고 나란히 걸어 줬다.':m.together?'나연은 혼자 먹기 싫다는 내 말을 기억했다.':note
+ $('#aftershow .phone').hidden=m.contact===false
+ setPost(pos);resetNight()
 })
-for(const media of [movie,single])media.addEventListener('play',clearInvitation)
 
-$('#club').ontoggle=()=>{if(!$('#club').open&&movie.closest('#club'))movie.pause()}
 const clubs=[
- {who:'미오별',at:'00:32',moment:'미오가 반 박자 기다려서 세이코랑 눈을 맞추는 거 보셨어요?',reply:'오늘 처음 봤어요. 전 리카 웃는 것만 돌려 봤거든요.'},
- {who:'물비늘',at:'00:34',moment:'리카가 마지막 박자까지 다 추고 웃는 거 보이죠? 저 표정 기다렸어요.',reply:'아 그래서 그다음에 셋이 같이 웃는구나. 다시 볼게요!'},
- {who:'밤산책',at:'00:35',moment:'세이코가 객석 맨 끝까지 손을 흔들어요. 다음 공연에선 우리가 먼저 흔들까요?',reply:'좋아요. 미오 팬들도 다 같이 해요. 후렴 들어갈 때 어때요?'}
+ {who:'미오별',title:'미오의 눈맞춤',moment:'미오가 세이코랑 눈을 맞출 때까지 반 박자 기다리는 게 좋아요.',reply:'처음 알았어요. 전 리카가 마지막 박자까지 추고 웃는 것만 봤거든요.'},
+ {who:'물비늘',title:'리카의 미소',moment:'리카가 이번엔 마지막 박자까지 다 추고 활짝 웃어요.',reply:'그래서 셋이 같이 웃는구나. 미오 보러 왔다가 리카도 좋아졌어요.'},
+ {who:'밤산책',title:'세이코의 손인사',moment:'다음 공연에서 “내가 먼저 손을 흔들게”가 나오면 우리가 먼저 흔들까요?',reply:'좋아요. 미오 팬들도 같이 할게요.'}
 ]
+
 let clip=2,job=''
 function fan(who,line){
  const row=document.createElement('div'),person=document.createElement('b'),body=document.createElement('span')
@@ -1707,20 +1415,20 @@ function fan(who,line){
 }
 function meeting(page=0,focus=false){
  const talk=$('#club-talk'),choices=$('#club-choices'),c=clubs[clip],other=clip===0?'물비늘':'미오별'
- talk.replaceChildren();choices.replaceChildren()
+ talk.replaceChildren();choices.replaceChildren();press('[data-at]',all('[data-at]')[clip])
  const button=(title,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=fn;choices.append(b)}
  if(page<2){
-  fan(c.who,c.at+'　'+c.moment);fan(other,c.reply)
+  fan(c.who,c.moment);fan(other,c.reply)
  }
  if(page===0){
   button('이 장면을 정리해 올린다',()=>{job='clip';meeting(1,true)})
   button('다음 감상회를 연다',()=>{job='host';meeting(1,true)})
  }else if(page===1){
-  fan('나',job==='clip'?'이 부분부터 다시 보게 재생 시간을 남길게요.':'다음 곡 나오는 날에도 여기서 같이 봐요.')
+  fan('나',job==='clip'?'이 장면을 새로 온 분들에게 보여 줄게요.':'다음 곡 나오는 날에도 여기서 같이 봐요.')
   fan(other,job==='clip'?'고마워요! 친구한테도 보여 줘야지.':'좋아요. 제가 새로 온 분들한테 알려 놓을게요.')
   button('다음 곡이 나온 날 →',()=>meeting(2,true))
  }else{
-  fan(other,job==='clip'?'지난번에 '+c.at+' 남겨 주신 분 오셨다! 이번 무대에선 어디가 좋았어요?':'지난번 감상회 열어 주신 분 맞죠? 오늘은 제 친구도 데려왔어요.')
+  fan(other,job==='clip'?'지난번에 '+c.title+' 소개해 주신 분 오셨다! 이번엔 어떤 장면이 좋았어요?':'지난번 감상회 열어 주신 분 맞죠? 오늘은 제 친구도 데려왔어요.')
   fan(c.who,'지난번에 같이 본 그 곡도 오늘 앙코르에서 해 준대요. 끝까지 같이 봐요!')
   button('공연 일정 보기',()=>{openProduct('ticket',true)})
   button('다시 참여하기',()=>meeting(0,true))
@@ -1733,16 +1441,14 @@ $('#invite').onclick=()=>{
  meeting(1)
  const talk=$('#club-talk')
  talk.replaceChildren()
- fan('나','00:35　세이코가 맨 뒷줄까지 손 흔드는 거 보셨어요? 다음 공연에선 우리가 먼저 흔들어요.')
- fan('미오별','저 미오 보러 왔는데 이 부분만 자꾸 돌려 보네요. 친구한테도 보여 줘야지.')
- fan('물비늘','리카 팬들도 같이해요. 후렴에 맞춰 연습할 수 있게 영상 올릴게요.')
- if(movie.closest('#club'))movie.pause()
+ fan('나','“내가 먼저 손을 흔들게”라는 후렴 있잖아요. 다음 공연에선 우리가 먼저 손을 흔들어요.')
+ fan('미오별','저 미오 보러 왔는데 이 가사 좋네요. 친구한테도 보여 줘야지.')
+ fan('물비늘','리카 팬들도 같이해요. 손 흔들 타이밍은 제가 정리할게요.')
  $('#club-talk').scrollIntoView({block:'center'})
  $('#club-choices button').focus({preventScroll:true})
 }
 wire('[data-at]',i=>{clip=i;meeting()})
 meeting()
-wire('[data-at]',(_,btn)=>playFrom(+btn.dataset.at,true))
 function openProduct(name,scroll){
  const visible=name&&!$('#'+name).hidden
  all('[data-item]').forEach(btn=>{
@@ -1750,7 +1456,6 @@ function openProduct(name,scroll){
   btn.setAttribute('aria-expanded',String(show))
   $('#'+btn.dataset.item).hidden=!show
  })
- if($('#record').hidden)single.pause()
  $('.shelf-caption').hidden=!!name&&(!visible||scroll)
  const current=$('[data-item="'+name+'"]')
  if(scroll&&current)current.focus({preventScroll:true})
@@ -1859,325 +1564,6 @@ function follow(){
 }
 window.addEventListener('hashchange',follow)
 if(location.hash)window.addEventListener('load',follow,{once:true})
-})();
-</script>
-<script>
-;(()=>{
-// 공개 본편의 첫 주문, 야시장, 파라솔과 골목 대화를 짧게 재구성한 발췌판.
-// 완료한 선택 분기만 이 페이지 안에서 전달하고 본편의 저장 기록은 건드리지 않는다.
-(() => {
-function chooseStory(host) {
-  const stage = document.createElement("section");
-  stage.className = "story-picker";
-  stage.setAttribute("aria-label", "소라네 이야기 선택");
-  stage.innerHTML = `
-    <div class="sp-sheet">
-      <div class="sp-head">
-        <span class="sp-mark" aria-label="소라네"><svg viewBox="0 0 26 26" aria-hidden="true"><path fill="currentColor" d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0M22 0Q22 4 26 4Q22 4 22 8Q22 4 18 4Q22 4 22 0"/></svg>SORANE</span>
-        <span class="sp-rule"></span><span>누구를 먼저 만날까요?</span>
-      </div>
-      <div class="sp-cast">
-        <button type="button" class="sp-person" data-cast="nayeon">
-          <span class="sp-face" aria-hidden="true"></span>
-          <span class="sp-name">강나연 <small>세이코</small></span>
-          <span class="sp-story">동생들을 챙기며 살았어요. 제 꿈은 생각할 틈도 없었죠.</span>
-          <span class="sp-go">이야기 시작 <span aria-hidden="true">→</span></span>
-        </button>
-        <button type="button" class="sp-person" data-cast="mio">
-          <span class="sp-face" aria-hidden="true"></span>
-          <span class="sp-name">미오</span>
-          <span class="sp-story">반 박자 늦는 데는 이유가 있어요. 눈이 마주칠 때까지 기다리거든요.</span>
-          <span class="sp-go">미리 보기</span>
-        </button>
-        <button type="button" class="sp-person" data-cast="rika">
-          <span class="sp-face" aria-hidden="true"></span>
-          <span class="sp-name">리카</span>
-          <span class="sp-story">왜 나만 마지막 박자를 놓칠까. 오늘은 음악을 끝까지 틀어 볼래요.</span>
-          <span class="sp-go">미리 보기</span>
-        </button>
-      </div>
-      <div class="sp-info" role="status" aria-live="polite" aria-atomic="true"></div>
-    </div>`;
-  host.append(stage);
-  const status = stage.querySelector(".sp-info");
-  const samples = {
-    mio: '뒤처진 줄 알았어요. 그런데 제 눈을 보고 들어오면 마음이 놓인대요.',
-    rika: '틀리면 처음부터 다시 했어요. 오늘은 셋이서 끝까지 부르고 싶어요.'
-  };
-  for (const button of stage.querySelectorAll('[data-cast]:not([data-cast="nayeon"])')) {
-    button.dataset.story = button.querySelector('.sp-story').textContent;
-    button.setAttribute('aria-pressed','false');
-  }
-  return new Promise((resolve) => {
-    stage.addEventListener("click", (event) => {
-      const target = event.target;
-      const pick = target instanceof Element ? target.closest("button[data-cast]") : null;
-      if (!pick) return;
-      if (pick.dataset.cast === "nayeon") {
-        stage.remove();
-        resolve();
-        return;
-      }
-      const name = pick.querySelector(".sp-name").textContent;
-      const show = pick.getAttribute('aria-pressed') !== 'true';
-      for (const button of stage.querySelectorAll('[data-story]')) {
-        const active = button === pick && show;
-        button.querySelector('.sp-go').textContent = active ? '소개로 돌아가기' : '미리 보기';
-        button.querySelector('.sp-story').textContent = active ? samples[button.dataset.cast] : button.dataset.story;
-        button.setAttribute('aria-pressed', String(active));
-      }
-      status.textContent = show ? name + ' 편 미리보기입니다. 본편 체험은 강나연 편에서 할 수 있어요.' : '';
-    });
-  });
-}
-
-  const host = document.getElementById('extended');
-  if (!host || host.querySelector('.ny-scene')) return;
-  const base = '../assets/nayeon/intro-media/';
-  const scenes = {
-    shop: ['버거 매장', '마감 20분 전', 'stage1', 'burger-shop', 'uniform-title', '눈 내리는 밤, 검은 앞치마를 맨 직원이 카운터에서 웃는다.'],
-    fall: ['버거 매장', '두 번째 방문', 'stage1', 'cg-s1-fall', '', '냅킨과 버거 봉투가 카운터 뒤로 쏟아진다.'],
-    er: ['응급실', '한 시간 뒤', 'stage1', 'er-bay', 'patient-er', '병원 침대에 앉은 나연이 이쪽을 본다.'],
-    dinner: ['야시장', '토요일 저녁', 'market', 'market-stall', 'casual-full', '분식집 천막 아래서 나연이 마주 앉는다.'],
-    sleep: ['편의점 앞', '며칠 뒤 자정', 'parasol', 'cg-s3-asleep', '', '편의점 앞 파라솔 아래, 나연이 탁자에 엎드려 잠들었다.'],
-    wake: ['편의점 앞', '그날 밤', 'parasol', 'cvs-table', 'hoodie-full', '나연이 잠에서 깨어 이쪽을 본다.'],
-    letter: ['귀갓길', '몇 주 뒤', 'stage5', 'cg-s5-collapse', '', '가로등 아래, 나연이 눈물을 흘리며 고개를 숙인다.'],
-    turn: ['귀갓길', '잠시 뒤', 'stage5', 'cg-s5-flip', '', '나연이 걸음을 늦추고 이쪽을 바라본다.']
-  };
-  const details = {
-    burn: ['c1-burn', '손등에 붉은 화상 자국이 있다.'],
-    plate: ['c2-plate', '식탁에 떡볶이와 빈 앞접시가 놓여 있다.'],
-    envelope: ['c5-envelope', '누나라고 쓴 흰 봉투']
-  };
-  const choices = [
-    ['불고기버거 세트요. 손등은 괜찮으세요?', 'burn'],
-    ['포장 말고 여기서 먹어도 될까요?', 'here']
-  ];
-  const next = (label, key) => [[label, key]];
-  // 각 장면에서 실제로 고른 말만 뒤의 대사에 반영한다.
-  const story = {
-    start: ['shop', '직원', '어서 오세요. 주문 도와드리겠습니다.',
-      '웃으며 인사하는 직원의 손등에 붉은 자국이 있다.', choices, 'burn'],
-    burn: ['shop', '직원', '아, 이거요? 이제 안 아파요. 번호표 받아 주세요.',
-      '손등을 앞치마 뒤로 슬쩍 감춘다.', next('주문한 음식을 기다린다', 'closing')],
-    here: ['shop', '직원', '네, 아직 시간 있어요. 번호표 받아 주세요.',
-      '번호표를 건네는 동안에도 눈길이 시계로 향한다.', next('주문한 음식을 기다린다', 'closing')],
-    closing: ['shop', '직원', '감사합니다. 안녕히 가세요. 눈길 조심하세요.',
-      '문밖에서 돌아보니, 직원은 두 볼을 탁 치고 빈 매장을 향해 다시 웃는다.', next('며칠 뒤, 다시 매장에 들렀다', 'fall')],
-    fall: ['fall', '직원', '아… 괜찮습니다, 괜찮—',
-      '냅킨을 채우던 직원이 카운터 뒤로 쓰러졌다.', next('매니저와 함께 응급실로 간다', 'er')],
-    er: ['er', '나연', '손님, 제가 밥이라도 한 끼 사고 싶어서요. 혹시 연락처 주시면 제가 내일 연락드려도 될까요?',
-      '눈을 뜬 직원이 이름을 알려 줬다. 강나연.', next('네, 내일 연락 주세요.', 'dinner')],
-    dinner: ['dinner', '나연', '튀김은 국물에 찍어 드세요. 여기 국물이 맛있어요.',
-      '내 앞접시에 튀김이 쌓인다. 나연 씨 앞접시는 비어 있다.',
-      [['따뜻할 때 같이 먹어요. 반씩 나눌까요?', 'share'], ['포장은 벌써 부탁하셨어요?', 'takeout']], 'plate'],
-    share: ['dinner', '나연', '…제 접시 비어 있는 거 보셨어요? 그래서 같이 먹자고 하신 거예요?',
-      '튀김 하나를 자기 접시에 덜다가 슬쩍 이쪽을 본다.',
-      [['네. 제 앞접시만 자꾸 차길래요.', 'noticed'], ['아뇨, 제가 혼자 먹으면 심심해서요.', 'corrected']]],
-    noticed: ['dinner', '나연', '…잘 보시네요. 저도 배고팠어요.',
-      '이번엔 자기 앞접시에 떡볶이를 던다.', next('며칠 뒤, 편의점에서 마주친다', 'sleep')],
-    corrected: ['dinner', '나연', '아, 제가 넘겨짚었네요. 그럼 저 이거 먹을게요.',
-      '나연 씨가 웃고는 방금 덜어 놓은 튀김을 한입 베어 문다.', next('며칠 뒤, 편의점에서 마주친다', 'sleep')],
-    takeout: ['dinner', '나연', '네, 여기 식어도 맛있거든요. 집에서도 좋아해요.',
-      '포장 봉투를 챙기고 나서야 튀김 한 조각을 집는다.', next('며칠 뒤, 편의점에서 마주친다', 'sleep')],
-    sleep: ['sleep', '나', '방금까지 얘기하고 있었는데…',
-      '파라솔 아래, 맞은편에 앉은 나연 씨가 팔에 얼굴을 묻고 잠들었다.',
-      [['깨우지 않고 옆에서 기다린다', 'waited'], ['나연 씨, 여기서 주무시면 추워요.', 'woke']]],
-    waited: ['wake', '나연', '…저도 모르게 잠들었나 봐요. 여기 계속 계셨구나.',
-      '한참 뒤, 문에 달린 종이 울린다. 나연 씨가 눈을 비비며 고개를 든다.',
-      next('가방에서 삐져나온 노트를 가리킨다', 'dream')],
-    woke: ['wake', '나연', '…네? 저 잠들었어요?',
-      '이름을 듣고 눈을 뜬 나연 씨가 허리를 펴며 주위를 둘러본다.',
-      next('가방에서 삐져나온 노트를 가리킨다', 'dream')],
-    dream: ['wake', '나연', '…이상하게 자꾸 들키네요. 저, 아이돌 연습생이에요.',
-      '표지에 ‘안무’라고 적힌 노트를 가방에 넣고 잠시 망설인다.',
-      next('어떻게 무대에 서고 싶어졌어요?', 'voice')],
-    voice: ['wake', '나연', '가게에 아빠랑 딸이 왔거든요. 그 애가 화면 속 가수를 가리키면서 자기도 저기 서고 싶대요.',
-      '나연 씨가 노트 귀퉁이를 매만진다.', next('아버지는 뭐라고 하셨어요?', 'father')],
-    father: ['wake', '나연', '“그럼 아빠는 맨 앞에 앉아야겠네.” …그 말이 참 부럽더라고요.',
-      '나연 씨가 잠시 말을 멈췄다가 노트를 다시 펼친다.', next('나연 씨도 그 무대에 서고 싶으셨어요?', 'tryout')],
-    tryout: ['wake', '나연', '네. 아빠 돌아가시고는 동생들한테만 물어봤거든요. 뭐 하고 싶냐고. 저한테는 그날 처음 물어봤어요.',
-      '그날 밤 찍은 영상을 다음 날 오디션에 냈다고 했다. 벌써 연습생이 된 지 반년이다.', next('몇 주 뒤, 나연 씨가 먼저 연락해 왔다', 'letter')],
-    letter: ['letter', '나연', '고맙다고 해야 되는데, 이제 나 없어도 되나, 그 생각부터 들었어요.',
-      '십 년간 돌본 동생이 첫 월급을 건넸다. “누나, 이제 우리 때문에 누나 인생 포기하지 마.”',
-      next('그동안 힘들다는 말도 못 하셨겠어요.', 'cry'), 'envelope'],
-    cry: ['letter', '나연', '네. 누나 노릇 안 하면 저는 뭐가 남나 싶었어요. …이런 얘기까지 할 줄은 몰랐는데.',
-      '나연 씨가 봉투를 두 손에 포갠 채 고개를 숙인다.',
-      next('말해 줘서 고마워요. 이렇게 있어요, 잠깐만.', 'turn')],
-    turn: ['turn', '나연', () => memory.waited
-        ? '그날 편의점에서 눈 떴을 때요. 옆에 계셔서 좋았어요. …저도 그냥 옆에 있을게요.'
-        : '그날 편의점에서 저 추울까 봐 깨워 주셨잖아요. 저만 한참 얘기했네요. 오늘 하루 어떠셨어요?',
-      '두어 걸음 앞서가던 나연 씨가 내 보폭에 맞춰 걷는다.',
-      [['사실 오늘은 저도 조금 지쳤어요.', 'tired'], ['오늘은 그냥 이대로도 좋아요.', 'quiet']]],
-    tired: ['turn', '나연', () => memory.dinner === 'corrected'
-        ? '그날 혼자 먹으면 심심하다고 하셨잖아요. 저도 오늘은 같이 먹고 싶어요. 저녁 드셨어요?'
-        : '…오늘 하루 길었겠어요. 여기서 잠깐 쉬었다 가요. 더 얘기 안 하셔도 돼요.',
-      '나연 씨가 걸음을 멈추고 내 곁에 선다.'],
-    quiet: ['turn', '나연', '그럼 저 가로등까지만 더 걸어요.', '나연 씨가 더 묻지 않는다. 한동안 아무 말 없이 나란히 걷는다.']
-  };
-  const memory = { waited: false, plate: false, dinner: '', evening: '' };
-  host.setAttribute('role', 'region');
-  host.setAttribute('aria-label', '강나연, 본편의 네 장면을 엮은 선택형 시연');
-  host.tabIndex = -1;
-  host.innerHTML = `
-    <div class="ny-scene">
-      <div class="ny-frame"></div>
-      <div class="ny-top">
-        <div class="ny-place"></div>
-        <div class="ny-pads">
-          <button type="button" class="ny-tone" aria-pressed="false" aria-label="배경음과 효과음" title="소리 켜기">
-            <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="ny-off" d="m16 9 6 6m0-6-6 6"/><path class="ny-on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
-          </button>
-          <button type="button" class="ny-retry" aria-label="짧은 이야기 다시 시작" title="다시 시작">
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-    <div class="ny-script" aria-live="polite" aria-atomic="true"></div>
-    <div class="ny-options"></div>
-  `;
-  const get = sel => host.querySelector(sel);
-  const stage = get('.ny-frame');
-  const soundButton = get('.ny-tone');
-  const menu = get('.ny-options');
-  const dialog = get('.ny-script');
-  const music = new Audio();
-  const effect = new Audio();
-  music.loop = true;
-  music.volume = .28;
-  effect.volume = .32;
-  let audible = false;
-  let current;
-  function mute() {
-    audible = false;
-    music.pause();
-    effect.pause();
-    soundButton.setAttribute('aria-pressed', 'false');
-    soundButton.title = '소리 켜기';
-  }
-  function sound() {
-    if (!audible) return;
-    const src = base + scenes[current][2] + '.ogg';
-    if (music.getAttribute('src') !== src) music.src = src;
-    if (music.paused) music.play().catch(e => {
-      if (e.name === 'AbortError' || !audible) return;
-      mute();
-      soundButton.title = '소리를 재생할 수 없습니다';
-    });
-  }
-  soundButton.onclick = () => {
-    if (audible) return mute();
-    document.querySelectorAll('audio,video').forEach(m => { if (!m.paused) m.pause(); });
-    audible = true;
-    soundButton.setAttribute('aria-pressed', 'true');
-    soundButton.title = '소리 끄기';
-    sound();
-  };
-  document.addEventListener('play', e => {
-    if (e.target instanceof HTMLMediaElement && audible) mute();
-  }, true);
-  window.addEventListener('pagehide', mute);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) mute(); });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) mute(); }).observe(host);
-  }
-  function el(tag, css, text) {
-    const node = document.createElement(tag);
-    node.className = 'ny-' + css;
-    if (text) node.textContent = text;
-    return node;
-  }
-  function pic(css, file, alt = '') {
-    const img = el('img', css);
-    img.src = base + file + '.webp';
-    img.alt = alt;
-    img.draggable = false;
-    return img;
-  }
-  function draw(scene, detail, key) {
-    const [place, time, , background, actor, alt] = scenes[scene];
-    if (current !== scene) {
-      current = scene;
-      stage.dataset.scene = scene;
-      const placeTag = get('.ny-place');
-      placeTag.replaceChildren(el('strong', 'here', place), el('span', 'when', time));
-      stage.replaceChildren(pic('image', background, alt));
-      if (actor) {
-        const sprite = el('div', 'actor');
-        sprite.append(pic('person', actor));
-        if (scene === 'shop') {
-          sprite.append(pic('mouth', 'mouth-smile'), pic('half', 'eyes-half'), pic('closed', 'eyes-closed'));
-        }
-        stage.append(sprite);
-      }
-    }
-    stage.classList.toggle('ny-dusk', key === 'closing');
-    stage.classList.toggle('ny-smile', key === 'start' || key === 'closing');
-    const old = get('.ny-detail');
-    if (old) old.remove();
-    if (detail) stage.append(pic('detail', ...details[detail]));
-  }
-  function focusFirst() {
-    (get('[data-cast="nayeon"]') || menu.firstElementChild)?.focus({preventScroll:true});
-  }
-  function play(key, first = false) {
-    if (key === 'start') {
-      memory.waited = memory.plate = false; memory.dinner = memory.evening = ''
-
-    }
-    if (['noticed', 'corrected', 'takeout'].includes(key)) {
-      memory.plate = key === 'noticed';
-      memory.dinner = key;
-    }
-    if (key === 'quiet' || key === 'tired') memory.evening = key;
-    if (['waited', 'woke'].includes(key)) memory.waited = key === 'waited';
-    const [scene, name, line, narration, options, detail] = story[key];
-    draw(scene, detail, key);
-    sound();
-    if (audible && !first) {
-      if (!effect.hasAttribute('src')) effect.src = base + 'page.ogg';
-      effect.currentTime = 0;
-      effect.play().catch(() => {});
-    }
-    const keep = text => text.replaceAll('나연 씨', '나연\u00a0씨');
-    dialog.replaceChildren(el('span', 'speaker', name),
-      el('div', 'line', keep(typeof line === 'function' ? line() : line)), el('div', 'narrative', keep(narration)));
-    menu.replaceChildren();
-    if (options) {
-      for (const [label, dest] of options) {
-        const button = el('button', options.length === 1 ? 'forward' : 'option', keep(label));
-        button.type = 'button';
-        button.onclick = () => play(dest);
-        menu.append(button);
-      }
-    } else {
-      const proceed = el('a', 'forward', '다음 장면에서 내 선택 보기');
-      proceed.href = '#discovery';
-      const full = el('a', 'option', '처음부터 본편 플레이');
-      full.href = '../play/full.html';
-      menu.append(proceed, full);
-      proceed.onclick = ()=>{mute();document.getElementById('longplay').open=false};full.onclick=mute;
-      window.dispatchEvent(new CustomEvent('nayeon-recall', { detail: { ...memory } }));
-    }
-    if (!first) focusFirst();
-  }
-  async function pickMember() {
-    mute();
-
-    const ready = chooseStory(host);
-    if (current) focusFirst();
-    await ready;
-    play('start', true);
-    const box = host.getBoundingClientRect();
-    if (box.top < 55 || box.bottom > innerHeight) host.scrollIntoView({block:'start',behavior:'instant'});
-    focusFirst();
-  }
-  get('.ny-retry').onclick = pickMember;
-  pickMember();
-  document.getElementById('longplay').addEventListener('toggle',e=>{if(!e.target.open)mute()})
-})();
-
 })();
 </script>
 </body>
