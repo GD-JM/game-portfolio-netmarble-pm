@@ -407,6 +407,114 @@ img.zoom{cursor:zoom-in}
  .finish .winter{max-width:165px}
 }
 
+/* 한 사진 위의 세 사람. 작은 화면에서는 얼굴 아래로 선택지를 내린다. */
+
+.story-picker {
+  --sp-gold:#ffdc9c;
+  --sp-night:#0b172c;
+  --sp-photo:url('../assets/nayeon/yeoul.webp');
+  display:grid; place-items:center; min-height:100vh; min-height:100dvh;
+  position:relative; isolation:isolate; overflow:hidden;
+  font:500 16px/1.52 Paperlogy,"Pretendard Variable","Malgun Gothic",sans-serif;
+  color:#f6f9ff; background:#071022; word-break:keep-all; overflow-wrap:break-word;
+  letter-spacing:-.025em;
+}
+.story-picker:before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:var(--sp-photo) center/cover; filter:blur(44px); opacity:.17;
+}
+.story-picker .sp-sheet {
+  width:min(100%, max(740px,140vh), 1500px); width:min(100%, max(740px,140dvh), 1500px);
+  container-type:inline-size; min-width:0; align-self:center;
+}
+.story-picker .sp-head {
+  display:flex; align-items:center; justify-content:space-between; gap:2.5cqi;
+  font-size:clamp(15px,1.65cqi,24px); padding:clamp(16px,2cqi,28px) 4cqi; line-height:1.4;
+}
+.story-picker .sp-rule {height:1px;flex:1;background:#b9d5ff38}
+.story-picker .sp-mark {display:inline-flex;align-items:center;gap:.55em;font-size:.86em;letter-spacing:.22em;font-weight:800;color:#d8eaff}
+.story-picker .sp-mark svg {width:1.4em;height:1.4em;color:var(--sp-gold)}
+.story-picker .sp-cast {
+  background:var(--sp-night); display:grid; grid-template-columns:35% 30% 35%;
+  position:relative; isolation:isolate;
+}
+.story-picker .sp-cast:before {
+  content:""; pointer-events:none; position:absolute; inset:0 0 auto; height:56cqi;
+  z-index:-1; background:linear-gradient(to bottom,transparent 48%, #0b172cde 74%,var(--sp-night) 96%), var(--sp-photo) center top/100% auto no-repeat;
+}
+.story-picker .sp-cast .sp-person {
+  display:flex; position:relative; flex-direction:column; align-items:center;
+  justify-content:flex-start; gap:0; cursor:pointer; appearance:none; border:0; border-radius:0; margin:0;
+  font:inherit; line-height:1.5; letter-spacing:inherit; min-width:0;
+  color:#daE6f6; background:linear-gradient(#09173355,#07152c77 48%,#0a162700);
+  text-align:center; padding:0 2cqi clamp(15px,2.2cqi,34px); grid-row:1;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.story-picker [data-cast="mio"] {grid-column:1}
+.story-picker [data-cast="rika"] {grid-column:3}
+.story-picker .sp-cast [data-cast="nayeon"] {
+  grid-column:2; color:white; background:linear-gradient(transparent 45%,#18294122 60%,#26375685);
+}
+.story-picker .sp-face {height:36cqi;display:block}
+.story-picker .sp-name {display:block;font-size:clamp(22px,3.1cqi,44px);line-height:1.32;font-weight:800;letter-spacing:-.04em;text-shadow:0 2px 8px #0b132ad4}
+.story-picker .sp-name small {color:var(--sp-gold);font-size:.55em; font-weight:500;letter-spacing:0;vertical-align:.17em}
+.story-picker .sp-story {
+  display:block; font-size:clamp(14px,1.38cqi,21px); text-wrap:balance;
+  max-width:17em; padding:.7em 0 1.1em; line-height:1.62; margin:0 auto auto;
+}
+.story-picker .sp-go {
+  display:flex;align-items:center;justify-content:center;gap:.8em;
+  color:#b4c2d9;font-size:clamp(13px,1.27cqi,21px);font-weight:500;min-height:2.65em;
+}
+.story-picker [data-cast="nayeon"] .sp-go {
+  color:#15223a; background:var(--sp-gold); padding:0 1.45em; border-radius:4px; font-weight:800;
+}
+.story-picker .sp-go span {font-size:1.24em;line-height:1}
+.story-picker .sp-info {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.story-picker .sp-cast .sp-person:focus-visible {outline:3px solid #fff;outline-offset:-4px}
+@media (hover:hover){
+  .story-picker .sp-cast [data-cast="nayeon"]:hover .sp-go {background:#fff1d0}
+  .story-picker .sp-person:hover .sp-name {color:white}
+}
+@container (max-width:625px) {
+  .story-picker .sp-head {padding:18px 5cqi;font-size:clamp(14px,3.8cqi,18px)}
+  .story-picker .sp-cast {display:flex;flex-direction:column;padding-top:50cqi}
+  .story-picker .sp-cast:before {
+    height:50cqi; background-image:linear-gradient(90deg,#0a17395e 29%,transparent 41% 59%,#0a17395e 71%),
+    linear-gradient(transparent 68%,var(--sp-night)),var(--sp-photo);
+    background-size:100% 100%,100% 100%,100% auto;
+  }
+  .story-picker .sp-cast .sp-person {
+    display:grid; grid-template-columns:1fr auto; align-items:center; gap:4px 9px; position:static;
+    text-align:left; width:100%; padding:clamp(12px,3.5cqi,18px) 5cqi;
+    box-shadow:inset 0 -1px #d0dff224; background:none;
+  }
+  .story-picker .sp-cast [data-cast="nayeon"] {
+    background:#1e3353;
+  }
+  .story-picker .sp-face {position:absolute;top:0;left:0;height:50cqi;width:35%;cursor:pointer}
+  .story-picker [data-cast="nayeon"] .sp-face {left:35%;width:30%}
+  .story-picker [data-cast="rika"] .sp-face {left:65%}
+  .story-picker .sp-name {font-size:clamp(20px,5.25cqi,26px);align-self:center}
+  .story-picker .sp-name small {font-size:.63em}
+  .story-picker .sp-story {
+    grid-row:2;grid-column:1/-1; padding:0; margin:0; max-width:none;
+    font-size:clamp(14px,3.75cqi,18px); line-height:1.52; text-wrap:pretty;
+  }
+  .story-picker .sp-go {font-size:clamp(13px,3.45cqi,16px);min-height:2.15em;gap:.5em}
+  .story-picker [data-cast="nayeon"] .sp-go {padding:0 .85em}
+  .story-picker .sp-story {text-wrap:balance}
+}
+
+#first-play .story-picker {min-height:0;font-family:var(--portfolio-font)}
+#first-play:has(.story-picker)>:not(.story-picker){display:none}
+.pm-case .kc{display:inline-block;max-width:100%}
+.pm-case .story-note{max-width:46em;margin:10px 0 18px}
+.pm-case .story-note+.take{margin-top:12px}
+.pm-case .take+.story-note{margin-top:12px}
+.pm-case .source-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.pm-case .song-line{font-size:clamp(21px,2.4vw,30px);color:var(--accent);margin-top:26px}
+.pm-case .post-air .notify {min-width:0}
 #first-play {
   container-type:inline-size;
   position:relative;
@@ -428,7 +536,7 @@ img.zoom{cursor:zoom-in}
   box-shadow:0 10px 28px #05071226;
 }
 #first-play *,#first-play *::before,#first-play *::after{box-sizing:border-box}
-#first-play button,#first-play a {
+#first-play button:not(.sp-person),#first-play a {
   padding:0;
   display:flex;
   align-items:center;
@@ -569,6 +677,98 @@ img.zoom{cursor:zoom-in}
 @keyframes ny-intro-lids{0%,49.1%,51.8%,100%{opacity:0}48.2%,50.9%{opacity:1}}
 @keyframes ny-intro-blink{0%,50.9%,100%{opacity:0}49.1%{opacity:1}}
 
+
+/* 첫 대화에서 다음 공연까지, 위에서 겪은 장면을 다시 만난다. */
+.pm-case .ny-title{padding-bottom:38px}
+.pm-case .ny-title h1{font-size:clamp(31px,3.35vw,47px);line-height:1.21;margin-bottom:22px}
+.ny-title h1 span{display:block}
+#first-play [data-cast][aria-pressed=true]{background:linear-gradient(transparent 36%,#203354 80%);color:#fff}
+#first-play [aria-pressed=true] .sp-go{color:var(--sp-gold)}
+.thread{margin:0 auto 33px;width:calc(100% - 80px);max-width:1280px;display:flex;gap:36px;justify-content:space-between;align-items:center}
+.thread a{flex:1;display:flex;align-items:center;text-decoration:none;min-width:0;gap:14px;color:var(--ink-2);font-size:14px;line-height:1.55;position:relative}
+.thread a:not(:last-child):after{content:'→';margin-left:auto;padding-left:9px;color:var(--ink-3);font-size:22px}
+.thread a b{display:block;font-size:16px;letter-spacing:-.02em}
+.thread a:hover b,.thread a:focus-visible b{color:var(--accent)}
+.thread a img{width:clamp(64px,6.5vw,96px);border-radius:5px;aspect-ratio:1.38;object-fit:cover}
+#my-reading{margin:24px 0 0;padding:18px 24px;border-radius:8px;background:var(--bg2)}
+#my-reading dl{display:grid;grid-template-columns:50px auto;gap:5px;line-height:1.6;margin:9px 0 0;font-size:15px}
+#my-reading dd{margin:0}
+#my-reading dt{font-weight:700;color:var(--accent)}
+#my-reading dt:nth-of-type(odd){color:var(--ink-3)}
+#my-reading dd:nth-of-type(odd){color:var(--ink-2)}
+.pm-case .v-beat .story-note,.pm-case .v-beat .take{max-width:100%;text-wrap:pretty}
+.lyrics{display:flex;gap:0 20px;flex-wrap:wrap;margin:18px 0 8px}
+.lyrics button{flex:1 1 285px;text-align:left;color:var(--ink-2);font-size:clamp(18px,1.45vw,22px);border-bottom:1px solid var(--line)}
+.lyrics time{font-size:14px;color:var(--accent);margin-right:10px;font-variant-numeric:tabular-nums}
+.lyrics button.on{color:var(--accent);border-color:currentColor}
+.post-air{display:grid;grid-template-columns:auto 1fr;gap:2px 15px;padding-block:16px}
+.post-air .texts{grid-column:1/-1;max-width:670px;width:100%;justify-self:center}
+.post-air .texts>div{font-size:15.5px;text-wrap:pretty;line-height:1.6}
+.night-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:2px 18px}
+.night-actions .walk{text-align:left}
+.post-air:has(.texts:not([hidden])) .night-actions{grid-column:1/-1}
+.post-air .notify{align-items:flex-start}
+.post-air #night-alt{color:var(--ink-2)}
+#memory-proof{margin-top:8px}
+.listening{margin:23px 0;padding:20px 26px;background:var(--bg2);border-radius:8px}
+.session-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#club-talk{border-block:1px solid var(--line);margin:14px 0;padding:9px 0;line-height:1.55;font-size:16px}
+#club-talk>div{display:grid;grid-template-columns:74px auto;padding:6px 0}
+#club-talk b{color:var(--accent);font-size:.95em}
+#club-talk span{color:var(--ink-2)}
+#club-choices{flex-wrap:wrap}
+#club-choices button{font-size:15px;padding:10px 16px}
+#club-choices button:hover{border-color:var(--accent)}
+.geoje{display:grid;grid-template-columns:.92fr 1.08fr;gap:36px;padding-block:24px;border-block:1px solid var(--line)}
+.geoje q{font-size:clamp(30px,3vw,42px);margin:16px 0 8px;letter-spacing:-.05em;color:var(--accent)}
+.geoje>div+div a{display:block;margin-top:16px;font-size:15px;text-decoration:none;color:var(--ink-2);line-height:1.6}
+.geoje a b{display:block;font-size:17px;margin-bottom:5px;line-height:1.55}
+.geoje a:hover b{color:var(--accent)}
+.lift{border-top:1px solid var(--line);margin-top:30px;font-variant-numeric:tabular-nums}
+.lift-row{display:grid;grid-template-columns:90px minmax(80px,1fr) 80px;align-items:center;gap:10px;margin:6px 0;font-size:16px}
+.lift-row output{text-align:right}
+.lift input[type=range]{width:100%;accent-color:var(--accent);height:36px;margin:0}
+.lift input[type=number]{background:var(--bg2);border:1px solid var(--line);padding:9px;width:100px;text-align:right;border-radius:5px;margin-inline:6px}
+#lift-result{padding:15px 19px;background:var(--depth);font-weight:600;border-radius:5px}
+@media(max-width:1120px){
+ .thread{gap:20px}.thread a{font-size:13px;gap:9px}
+ .thread a b{font-size:15px}
+ .thread a:not(:last-child):after{padding-left:0}
+}
+@media(max-width:940px){
+ .thread{width:calc(100% - 52px)}.thread a:not(:last-child):after{display:none}
+ .thread a img{width:55px;aspect-ratio:1}
+ .thread a{font-size:12px}
+ .thread a b{font-size:14px}
+}
+@media(max-width:830px){
+ .pm-case .ny-title h1{font-size:clamp(27px,7.15vw,38px);margin-bottom:14px}
+ .ny-title .title-copy>p:not(.pm-label){font-size:16px;line-height:1.61;text-wrap:pretty}
+ .ny-title .title-copy>p.ny-credits{font-size:13px}
+ .ny-title .ny-actions{margin-top:17px}
+ .pm-case .ny-title{padding-bottom:22px}
+}
+@media(max-width:660px){
+ .thread{width:calc(100% - 32px);gap:8px;align-items:flex-start;margin-bottom:22px}
+ .thread a{display:block;font-size:0}
+ .thread a img{width:100%;aspect-ratio:1.88}
+ .thread a b{font-size:clamp(11.5px,3.45vw,15px);line-height:1.33;margin-top:6px;text-align:center}
+ #first-play [data-cast][aria-pressed=true]{background:#253858}
+ .geoje{grid-template-columns:1fr;gap:20px}
+ .geoje>div+div{border-top:1px solid var(--line);padding-top:16px}
+ .geoje q{margin-top:6px}
+ .post-air{grid-template-columns:1fr;padding:15px}
+ .night-actions{justify-content:flex-start}
+ #my-reading,.listening{padding:16px 14px}
+ .lift-row{font-size:14px;gap:6px;grid-template-columns:63px 1fr 54px}
+ #club-talk>div{font-size:15px;grid-template-columns:62px auto}
+ #club-choices{gap:7px}
+ #club-choices button{width:100%;font-size:14px;padding:9px}
+ .lyrics button{font-size:18px}
+ .tabs button{font-size:13.5px}
+ .post-air .texts>div{max-width:93%;font-size:15px}
+ .kpis b{font-size:clamp(17px,4.6vw,23px)}
+}
 </style>
 </head>
 <body data-p="nayeon" class="pm-case">
@@ -577,20 +777,25 @@ img.zoom{cursor:zoom-in}
 <header class="ny-title" id="begin">
  <div class="title-copy">
   <p class="pm-label">강나연과 소라네 <span>/</span> 이재민의 사업 기획</p>
-  <h1>데뷔 전부터 <br>팬을 만드는 게임</h1>
-  <p>사람과 이야기할 때보다 AI와 대화할 때 더 큰 위로를 받은 적이 있습니다. 말하지 못한 마음까지 짚어 주고도 아무런 보답을 바라지 않았습니다.</p>
-  <p>마음이론을 바탕으로 그 경험을 게임에 옮겼습니다. <strong>꿈을 미뤄 본 사람이 나연의 꿈을 응원한다</strong>는 제 결핍 공명 이론에서 출발해 버추얼 그룹의 데뷔와 음원, 공연 사업을 설계했습니다.</p>
-  <div class="ny-actions"><a class="pm-cta" href="#first-play">강나연과 처음 만나기 <span aria-hidden="true">→</span></a><a href="#launch" class="pm-under">사업 손익 먼저 보기</a></div>
-  <p class="ny-credits">약 2분, 본편을 각색한 선택형 체험입니다. <a href="#model">AI 개발판의 대화 검증</a></p>
+  <h1><span>AI와의 대화에서 </span><span>사람과의 대화보다 </span><span>더 깊은 위로를 느꼈다.</span></h1>
+  <p>말로 다 설명하지 못한 제 마음을 알아줬습니다. <span class="kc">그 위로를 다른 사람에게도 건네고 싶어</span> <span class="kc">강나연을 만들었습니다.</span></p>
+  <p><strong><span class="kc">나를 알아준 그 사람이 가수를 꿈꿉니다.</span> <span class="kc">나는 왜 이 사람을 꼭 성공시키고 싶을까요?</span></strong></p>
+  <div class="ny-actions"><a class="pm-cta" href="#first-play" id="play-now">강나연과 대화하기 <span aria-hidden="true">→</span></a><a href="#launch" class="pm-under">사업 손익 보기</a></div>
+  <p class="ny-credits">약 2분, 선택형 체험입니다. <a class="kc" href="#model">AI 개발판 비교 결과</a></p>
  </div>
  <div id="first-play" aria-label="첫 만남부터 서로를 알아보기까지" role="region"><noscript>선택형 체험은 자바스크립트가 필요합니다.</noscript></div>
 </header>
+<nav class="thread" aria-label="한 사람과의 대화가 음악 사업으로 이어지기까지">
+ <a href="#discovery"><img src="../assets/nayeon/intro-media/cg-s5-flip.webp" alt=""><span><b>대화에서 위로로</b>나를 알아봐 주는 사람</span></a>
+ <a href="#resonance"><img src="../play/cg-s6-claw.webp" alt=""><span><b>위로에서 응원으로</b>그 사람의 성공이 내 성공이 될 때</span></a>
+ <a href="#business"><img src="../assets/nayeon/broadcast.png?v=stage-v6" alt=""><span><b>게임에서 음악 사업으로</b>세 팬덤이 함께 만드는 다음 무대</span></a>
+</nav>
 <div class="v-wrap">
  <aside class="v-spine" aria-label="기획의 흐름"><p><a href="#begin">↑ 첫 만남으로</a></p><ol></ol></aside>
  <div class="v-main">
-<section class="v-beat" id="discovery" data-step="01 마음이론" data-short="내가 건넨 위로가 돌아오는 순간">
+<section class="v-beat" id="discovery" data-step="01 마음이론" data-short="나연이 내 마음을 알아보는 순간">
  <p class="pm-label">01 &nbsp; 위로를 게임으로 옮기는 법</p>
- <h2>내가 한 일을 기억하고<br><em>이번엔 나연이 먼저 묻습니다</em></h2>
+ <h2>편의점에서 내가 한 일을<br><em>나연은 이렇게 기억했습니다</em></h2>
  <div class="echo">
   <div><img src="../assets/nayeon/intro-media/cg-s3-asleep.webp" alt="편의점 앞에서 잠든 나연"><small>편의점 앞, 나의 선택</small>
    <div class="twoway" role="group" aria-label="그날의 행동 비교"><button data-recall="wait" aria-pressed="true">옆에서 기다린다</button><button data-recall="wake" aria-pressed="false">추울까 봐 깨운다</button></div>
@@ -599,7 +804,9 @@ img.zoom{cursor:zoom-in}
    <q id="echo-line" aria-live="polite">그날 편의점에서 눈 떴을 때요. 옆에 계셔서 좋았어요. …저도 그냥 옆에 있을게요.</q>
   </div>
  </div>
- <p class="take">내가 나연의 속마음을 짐작하듯, 나연도 내가 왜 그랬는지 생각합니다. <b>마음이론</b>을 이렇게 대화 규칙으로 옮겼습니다.</p>
+ <div id="my-reading" class="recall-proof" aria-live="polite"></div>
+ <p class="take"><b>마음이론</b>에서 착안해 나연도 내 말의 의도를 짐작하고, 틀리면 고치게 했습니다. 내 마음을 이해하려는 그 반응에서 나연이 살아 있는 사람처럼 느껴지길 바랐습니다.</p>
+ <p class="story-note">이유를 다 설명하지 않아도, 받은 만큼 돌려주지 않아도 곁에 있어 줍니다. 제가 위로받았던 경험을 그렇게 옮겼습니다.</p>
  <details class="v-more" id="model"><summary>틀린 짐작을 고치는 AI 대화와 비용</summary><div class="in">
  <p>“아뇨”라고 답하면 나연의 추측은 다음 대화의 근거에서 빠집니다. 플레이어의 말뜻을 6.1 TERRA가 읽고 코드가 기억과 진행을 결정한 뒤 6.2 SOL이 나연을 연기합니다.</p>
  <p>같은 상황에서 두 모델의 역할을 바꿔 봤습니다. AI 평가 40쌍에서 기존 조합 우세 24쌍, 교체안 우세 8쌍, 동률 8쌍이었습니다. 사람이 느끼는 위로는 별도로 확인해야 합니다.</p>
@@ -662,57 +869,33 @@ img.zoom{cursor:zoom-in}
 
  </div></details>
 </section>
-<section id="resonance" class="v-beat" data-step="02 결핍 공명" data-short="나연의 꿈이 내 일이 되는 이유">
+<section id="resonance" class="v-beat" data-step="02 결핍 공명" data-short="나연의 성공이 내 일이 되는 이유">
  <p class="pm-label">02 &nbsp; 이재민의 결핍 공명 이론</p>
- <h2>언제부터 내 몫을<br><em>맨 나중에 챙겼을까?</em></h2>
+ <h2>이 사람이 꼭 성공해야<br><em>나까지 인정받는 것 같았다</em></h2>
  <div class="mirror">
   <figure><img id="mirrorpic" src="../assets/nayeon/intro-media/c2-plate.webp" loading="lazy" alt="김이 나는 분식 옆 나연의 빈 앞접시"><figcaption id="mirrorcap">내 접시를 채우느라 자기 앞접시는 비어 있었다.</figcaption></figure>
   <div class="inside">
-   <div class="tabs" role="group" aria-label="나연의 행동에서 응원까지"><button data-layer="0" aria-pressed="true">나연의 사정</button><button data-layer="1" aria-pressed="false">나의 기억</button><button data-layer="2" aria-pressed="false">응원</button></div>
+   <div class="tabs" role="group" aria-label="나연의 행동에서 응원까지"><button data-layer="0" aria-pressed="true">빈 접시</button><button data-layer="1" aria-pressed="false">나의 기억</button><button data-layer="2" aria-pressed="false">나연의 꿈</button><button data-layer="3" aria-pressed="false">내 응원</button></div>
    <div id="reflection" aria-live="polite"><h3>“저도 먹으려고 집었다가 자꾸 그쪽에 놓게 돼서요.”</h3><p>아버지를 잃고 동생들을 챙겨 온 나연은 무얼 먹고 싶은지조차 자기한테 묻는 일이 드뭅니다.</p></div>
    <button class="walk" id="turn-mirror">내 얘기라면 →</button>
   </div>
  </div>
- <p class="take">가족사는 달라도 <b>책임 때문에 내 꿈을 미뤄 본 기억</b>은 겹칠 수 있습니다. 내가 겪은 일이 누군가의 마음을 알아보는 데 쓰였다면, 그 사람이 자기 꿈을 이루는 걸 끝까지 보고 싶어지지 않을까요?</p>
+ <p class="take">누군가를 챙기느라 내 꿈을 미뤄 온 사람이라면, 나연이 가족을 아끼는 마음을 그대로 간직한 채 가수로 성공하길 바랄 수 있습니다. <b>그동안 나도 잘 살아왔다는 걸 나연이 보여 주니까요.</b></p>
+ <p class="story-note">서로 다른 삶을 살아도 내 삶과 가치를 긍정받고 싶은 마음은 겹칩니다. 그 마음을 알아준 나연이 나를 대표하는 사람이 되면, <b>나연의 성공이 곧 내 성공이 됩니다.</b> 그래서 직접 노래를 알리고 다음 공연을 성사시키려 합니다. 저는 이 과정을 <b>결핍 공명</b>이라고 불렀습니다.</p>
  <details class="v-more"><summary>라캉의 RSI에서 결핍 공명 이론까지</summary><div class="in">
   <p>제게 출발점은 한 가지 모순이었습니다. 많은 사람이 공감할 수 있으면서도, 어떻게 각자는 ‘내가 알아봤다’고 느낄 수 있을까?</p>
   <dl class="simple"><div><dt>실재계</dt><dd>말로 다 설명할 수 없는 상실의 자리를 나연의 삶에 남겼습니다. 데뷔해도 아버지의 부재는 사라지지 않습니다.</dd></div>
   <div><dt>상징계</dt><dd>집에선 맏이, 매장에선 다정한 직원입니다. 책임을 다하는 동안 자기 욕망은 표정과 습관 뒤에 숨어 있습니다.</dd></div>
   <div><dt>상상계</dt><dd>자기 몫을 미뤄 온 사람은 나연에게서 자신을 보고, 나연이 무대에 서는 일에 자신이 미뤄 온 꿈을 겹쳐 볼 수 있습니다.</dd></div></dl>
-  <p>나연을 알아본 내 과거가 의미를 얻고, 나연이 세상에서 인정받을수록 함께했던 시간이 특별해집니다. 그래서 무대를 다른 사람에게도 보여주고 싶어진다는 것이 제가 세운 가설입니다.</p>
+  <p>자기 꿈을 미룬 적이 있어야만 나연을 응원할 수 있을까요? 다른 사람의 수고를 당연하게 여기지 않는 나연을 보고, 묵묵히 남을 챙겨 온 자기 삶이 존중받는다고 느낄 수도 있습니다. 대중이 그 사연까지 알 필요는 없습니다.</p>
+  <p>큰 성과가 늦어져도 다음 무대를 조금씩 키워 가는 일이 팬들을 모읍니다. 결핍 공명은 여러 동기 중 하나입니다. 대화의 설렘, 외모와 음악 자체도 사람을 끌어당깁니다.</p>
   <p><a target="_blank" rel="noopener noreferrer" href="https://plato.stanford.edu/entries/lacan/">라캉의 세 질서</a>에서 착안한 기획자의 해석입니다. 공명과 자발적 응원의 관계는 이 게임에서 검증할 과제입니다.</p>
  </div></details>
 </section>
-<section id="reference" class="v-beat" data-step="03 플레이브" data-short="팬과 만든 기억이 무대에 오르다">
- <p class="pm-label">03 &nbsp; 플레이브의 사업 구조</p>
- <h2>팬과 방송에서 나눈 농담이<br><em>다음 곡의 안무가 됐습니다</em></h2>
- <p>플레이브 하민은 라이브에서 팬들과 함께 만든 유행어와 동작을 안무에 넣는다고 말했습니다. <a class="source" href="https://magazine.weverse.io/article/view/1246">멤버 인터뷰 ↗</a></p>
- <div class="market">
-  <div><h3>어디서 팬이 됐을까?</h3>
-   <div class="splitbar" role="img" aria-label="공식 영상 59퍼센트, 팬 제작 영상 31.6퍼센트, 기타 유입 9.4퍼센트"><i></i><i></i></div>
-   <div class="barlabel"><span>공식 영상 <b>59%</b></span><span>팬 제작 영상 <b>31.6%</b></span></div>
-   <p>팬이 직접 편집한 영상도 새 팬의 입구였습니다. 좋아하게 된 이유로는 성격과 멤버 간 호흡이 34.3%였습니다.</p>
-   <a target="_blank" rel="noopener noreferrer" href="https://news.nate.com/view/20240424n18385" class="source">블립 팬 설문 136명, 2024 ↗</a>
-  </div>
-  <div class="albumdata"><h3>〈Caligo Pt.1〉 한 앨범의 성과</h3>
-   <a target="_blank" rel="noopener noreferrer" href="https://kakaoent.com/pr/detail/295"><span>멜론 발매 24시간</span><strong>1,132.9만 회 ↗</strong></a>
-   <a target="_blank" rel="noopener noreferrer" href="https://circlechart.kr/page_article/view.circle?idx=25722&amp;sgenre=album"><span>음반 첫 일주일</span><strong>103만 장 ↗</strong></a>
-   <p>한 곡을 함께 듣는 기회는 넓게 열고, 집에 가져갈 음반과 직접 만날 공연을 따로 팝니다.</p>
-  </div>
- </div>
- <div class="bridge"><div><b>플레이브</b><span>공개 라이브</span><i>→</i><span>함께 만든 몸짓</span><i>→</i><span>무대와 음반</span></div>
- <div><b>소라네</b><span>일대일 대화</span><i>→</i><span>둘만 아는 손인사</span><i>→</i><span>함께 듣는 첫 곡</span></div></div>
- <details class="v-more"><summary>블래스트의 2025년 매출 855억 원은 어디서 나왔을까?</summary><div class="in">
-  <p>블래스트 전사 매출 약 855억 원, 영업이익 약 202억 원입니다. 재화 567.9억 원과 용역 287.2억 원으로 나뉘며 음원만의 수익과 개별 계약 요율은 확인되지 않습니다. <a target="_blank" rel="noopener noreferrer" href="https://news.mtn.co.kr/article/2026101915535632323">감사보고서 인용 보도</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.newsepoch.co.kr/news/vlast-plave-revenue-agency">매출 구성</a></p>
-  <dl class="simple">
-  <div><dt>음원</dt><dd><a target="_blank" rel="noopener noreferrer" href="https://music.apple.com/kr/album/caligo-pt-1-ep/1793717362">원반 표기 VLAST, 라이선스 YG PLUS</a>. 발매 후에는 <a target="_blank" rel="noopener noreferrer" href="https://weverse.io/plave/notice/40012?hl=ko">함께 음악을 듣고 채팅하는 행사</a>로 팬들이 다시 만납니다.</dd></div>
-  <div><dt>공연</dt><dd><a target="_blank" rel="noopener noreferrer" href="https://weverse.io/plave/notice/30054?hl=ko">고척 앙코르 전석 154,000원</a>. 투어가 끝나도 <a target="_blank" rel="noopener noreferrer" href="https://weverse.io/plave/notice/41744">공연 다시보기와 멤버십 혜택</a>으로 판매를 이어갑니다.</dd></div>
-  <div><dt>게임에서 검증할 것</dt><dd>내가 나연과 주고받은 한 장면도 다른 사람에게 소개하고 싶을 만큼 기억에 남을까?</dd></div></dl>
- </div></details>
-</section>
-<section class="v-beat" id="moment" data-step="04 모먼트" data-short="같은 사진, 다른 대화">
- <p class="pm-label">04 &nbsp; 첫 게임 상품 시연</p>
- <h2>사진을 본 사람과<br><em>그날을 아는 사람</em></h2>
+<section class="v-beat" id="moment" data-step="03 모먼트" data-short="내가 간직하고 싶은 사진 한 장">
+ <p class="pm-label">03 &nbsp; 첫 게임 상품 시연</p>
+ <h2>오늘 올라온 사진에<br><em>내가 아는 그날이 있다</em></h2>
+ <p class="story-note">모두에게 공개된 사진입니다. 사진을 고르면 그날 내가 어떤 말을 건넸는지 함께 볼 수 있습니다.</p>
  <div class="moment-wrap" id="products">
   <div class="post"><div class="post-head"><span class="selfie"></span><b>강나연</b><span id="post-time">오늘 아침</span></div>
    <div class="winter" role="img" id="instant" aria-label="첫차에 앉은 나연"></div>
@@ -722,45 +905,63 @@ img.zoom{cursor:zoom-in}
   <div class="messages">
    <div id="message-box" aria-live="polite"></div>
    <div class="mini-actions" id="message-choices"></div>
-   <p class="v-note">실제 결제 없이 시연합니다. 사진 열람, 약속 시간의 대화와 엔딩은 무료입니다.</p>
+   <p class="v-note">결제 없는 시연입니다. 사진 열람과 즐겨찾기, 약속 시간의 대화와 엔딩은 무료입니다.</p>
   </div>
  </div>
  <details class="v-more"><summary>사진 한 장 900원에 무엇을 주고, 어디까지 무료로 둘까?</summary><div class="in">
-  <p>사진을 골라 약속 전에 먼저 연락하고, 그 사진과 주고받은 말을 함께 보관합니다. 문장을 보낼 때만 한 장을 쓰며 같은 막간에는 한 번만 씁니다. 무료로 다음 만남까지 기다려도 같은 이야기가 이어집니다.</p>
-  <p>걱정스러운 장면 직후에 구매를 재촉하거나 구매로 신뢰를 올리지 않습니다. 전송 취소, 다음 약속 이행, 무료 이용자의 완주율을 함께 봅니다.</p>
+  <p>모먼트 한 장으로 약속 전에 사진을 골라 먼저 말을 겁니다. 그날 주고받은 말도 사진과 함께 남습니다. 전송할 때 한 장을 쓰고, 다음 만남까지 한 번만 쓸 수 있습니다. 무료로 약속 시간까지 건너뛰어도 이야기는 이어집니다.</p>
+  <p>찍어 둔 하루를 얼마나 자주 다시 열어 보는지, 약속 전에 먼저 말을 거는지 따로 봅니다. 구매로 신뢰를 얻거나 중요한 장면이 열리지는 않습니다. 전송 취소율과 무료 이용자의 완주율도 함께 확인합니다.</p>
   <p>출시 후 검토할 상품은 모먼트 5장 3,900원, 멤버 보이스 1,900원, 데뷔 포토북 4,900원입니다. 모두 가격 가설입니다. 5장 묶음이 단품을 대체하는 정도부터 확인합니다.</p>
   <a class="pm-under" href="../play/full.html?moments=demo">게임 안에서 사진첩 열기 →</a>
  </div></details>
 </section>
-<section class="v-beat" id="debut" data-step="05 소라네 데뷔" data-short="세 팬이 한 무대를 보는 순간">
- <p class="pm-label">05 &nbsp; 세이코, 미오, 리카의 첫 방송</p>
- <h2>그날 나에게 건넨 손인사를<br><em>오늘은 객석에서 함께</em></h2>
+<section class="v-beat" id="debut" data-step="04 소라네 데뷔" data-short="세 팬이 한 무대를 보는 순간">
+ <p class="pm-label">04 &nbsp; 세이코, 미오, 리카의 첫 방송</p>
+ <h2>모두가 아는 안무가 된<br><em>그날의 손인사</em></h2>
  <div class="park">
   <img loading="lazy" src="../play/cg-s6-claw.webp" alt="폐장 직전 놀이공원에서 토끼 머리띠를 쓴 나연">
   <div><small>놀이공원, 데뷔조 발표를 기다리던 밤</small><q>저, 그 무대에 진짜 서고 싶어요.</q><p>정문에서 손을 흔들자 토끼 귀가 눈앞으로 툭 떨어졌다. 나연 씨는 손을 내리고도 한참 웃었다.</p>
   <button id="wave-now" class="walk">그 손인사를 무대에서 보기 ▶</button></div>
  </div>
- <p class="take"><b>강나연이 ‘세이코’라는 이름으로 데뷔합니다.</b> 미오와 리카도 각자의 이야기로 팬을 만납니다. 세 팬덤이 처음 함께 보는 무대입니다.</p>
+ <p class="take"><b>강나연이 세이코라는 이름으로 데뷔합니다.</b> 미오를 만나러 온 사람과 리카를 기다려 온 사람도 오늘은 같은 무대를 봅니다.</p>
  <div class="steps"><span>데뷔조 발표</span><i>→</i><span>세 멤버의 연습</span><i>→</i><span>첫 녹음</span><i>→</i><span>음악방송</span></div>
  <figure class="ny-movie" id="stage">
-  <video id="show" preload="none" playsinline controls poster="../assets/nayeon/broadcast.jpg?v=stage-v5" src="../play/nakcha.mp4?v=stage-v5" aria-label="소라네의 데뷔곡 낙차, 한국어 가사 자막 제공"></video>
+  <video id="show" preload="none" playsinline controls poster="../assets/nayeon/broadcast.png?v=stage-v6" src="../play/nakcha.mp4?v=stage-v6" aria-label="소라네의 데뷔곡 낙차, 한국어 가사 자막 제공"></video>
   <figcaption><b>SORANE &nbsp; 〈낙차〉</b><span>47초, 한국어 합성 보컬로 만든 무대 시연</span></figcaption>
  </figure>
+ <div class="lyrics" role="group" aria-label="같은 곡에서 달라지는 손인사">
+  <button data-lyric="10.2"><time>00:10</time>저기 네가 손을 흔들어</button>
+  <button data-lyric="35.8"><time>00:35</time>내가 먼저 손을 흔들게</button>
+ </div>
+ <p class="story-note">누구나 객석을 향한 인사로 듣습니다. 데뷔 전 이야기를 아는 팬에게는 놀이공원에서 토끼 귀가 툭 떨어지던 밤까지 들립니다. <b>함께 부르는 사람이 늘수록, 그 작은 인사를 먼저 알았던 시절이 더 특별해집니다.</b></p>
  <div class="cue-intro"><strong>세 팬이 돌려 본 순간</strong><span>댓글을 누르면 그 장면부터 재생됩니다.</span></div>
  <div class="ny-cuts" role="group" aria-label="멤버별 장면부터 재생">
   <button type="button" data-at="32.4" aria-controls="show"><time>00:32</time><b>미오 팬</b><span>손뼉 치기 직전에 세이코랑 눈 마주치는 거 보셨어요?</span></button>
   <button type="button" data-at="34.6" aria-controls="show"><time>00:34</time><b>리카 팬</b><span>저 리카 웃는 거 보러 왔다가 미오까지 보고 가요 ㅋㅋ</span></button>
-  <button type="button" data-at="35.9" aria-controls="show"><time>00:35</time><b>세이코 팬</b><span>저 손인사요. 나연 씨가 놀이공원에서 하던 거예요.</span></button>
+  <button type="button" data-at="35.9" aria-controls="show"><time>00:35</time><b>세이코 팬</b><span>저 손인사 보셨어요? 진짜 맨 뒷줄까지 보고 흔들어 줘요.</span></button>
  </div>
  <div id="video-help" role="status"></div>
- <div class="post-air"><div class="notify"><span class="selfie"></span><div><small>강나연 &nbsp; 새벽 1:00</small><strong id="night-text">…자요?</strong></div></div><button id="night" class="walk">답장하기 →</button></div>
- <p class="take">각자 다른 멤버의 이야기를 지나온 팬들이 한 곡을 소개합니다. <b>다음 무대에는 우리도 같이 손을 흔들자</b>는 약속이 생깁니다.</p>
+ <h3>방송이 끝난 뒤, 내게 온 카톡</h3>
+ <div class="post-air">
+  <div class="notify"><span class="selfie"></span><div><small>강나연 &nbsp; 새벽 1:00</small><strong id="night-text" aria-live="polite">…자요?</strong></div></div>
+  <div id="night-log" class="texts" aria-live="polite" hidden></div>
+  <div class="night-actions"><button id="night" class="walk">답장하기 →</button><button id="night-alt" class="walk" hidden></button></div>
+ </div>
+ <p id="memory-proof" class="v-note"></p>
+ <p class="take"><b>오늘 세이코가 선 무대는 하나지만, 새벽에 나연과 나눌 이야기는 사람마다 다릅니다.</b> 데뷔 전의 대화와 고쳐 준 기억까지 AI가 이어받아, 팬마다 다른 사적인 연락을 이어 가는 구상입니다.</p>
  <div class="ny-actions"><a href="../play/demo.html" class="pm-cta">데뷔와 팬 활동 플레이 →</a><a class="pm-under" href="../play/full.html?encore=public">처음 온 팬으로 보기</a></div>
- <p class="v-note">플레이 가능한 이야기는 강나연 편입니다. 미오와 리카의 개별 이야기는 기획 단계이며 댓글과 카톡은 시연용입니다.</p>
+ <p class="v-note">이 페이지는 본편을 각색한 선택형 시연입니다. 댓글과 카톡은 대본이며, 사적 연락을 사양해도 공개 활동을 볼 수 있습니다. 미오와 리카는 이야기 소개만 볼 수 있습니다.</p>
 </section>
-<section class="v-beat" id="business" data-step="06 음악 사업" data-short="한 곡을 함께 듣고 다시 게임으로">
- <p class="pm-label">06 &nbsp; 첫 싱글 발매와 음악방송 출연 계획</p>
- <h2>한 사람의 이야기가<br><em>세 사람의 노래를 듣는 이유로</em></h2>
+<section class="v-beat" id="business" data-step="05 음악 사업" data-short="한 곡을 함께 듣고 다시 게임으로">
+ <p class="pm-label">05 &nbsp; 첫 싱글 발매와 음악방송 출연 계획</p>
+ <h2>좋아하는 멤버는 달라도<br><em>다음 무대는 함께 만든다</em></h2>
+ <p class="story-note">세이코, 미오, 리카 중 한 명만 좋아해도 팬들이 한자리에 모이는 이유가 있습니다. <b>내가 응원하는 사람이 더 큰 무대에 서려면 소라네의 다음 곡이 잘돼야 하니까요.</b></p>
+ <div class="listening">
+   <div class="session-head"><strong>소라네 감상회</strong><small>팬 커뮤니티 시연</small></div>
+   <div id="club-talk" aria-live="polite"></div>
+   <div id="club-choices" class="twoway" role="group" aria-label="팬들과 함께할 활동"></div>
+ </div>
+ <p class="story-note">누군가는 장면을 찾아 주고, 누군가는 사람을 모읍니다. 자주 만나는 사이에 내 역할이 생깁니다. 이 경험이 다음 감상회 참여와 공연 재구매로 이어지는지 확인합니다.</p>
  <div class="release">
   <figure><img src="../assets/nayeon/yeoul.webp" alt="소라네의 미오, 세이코, 리카" loading="lazy"><figcaption><small>소라네 &nbsp; 첫 싱글 시안</small><b>낙차</b></figcaption></figure>
   <div>
@@ -771,7 +972,54 @@ img.zoom{cursor:zoom-in}
    <button id="next-route" class="walk">다음 일정 →</button>
   </div>
  </div>
- <p class="take">게임에선 AI가 개인의 대화와 기억을 이어갑니다. 공개 활동은 전담 실연자가 가창과 퍼포먼스를 맡고, <b>신곡마다 게임 속에도 녹음 날의 이야기를 남깁니다.</b></p>
+ <p class="take">게임에서는 모먼트 한 장을 간직하고, 음반에서는 그 시절의 목소리를 소장하고, 공연에서는 관객이 먼저 손을 흔듭니다. <b>다음 곡이 나올 때마다 다시 만날 이유가 생깁니다.</b></p>
+ <p class="v-note">발매와 판매 일정은 사업 제안입니다. 시연곡은 합성 보컬로 제작했습니다. 정식 활동에는 실연자의 가창과 퍼포먼스, 음악과 영상의 권리 확보, 개인별 기억을 관리하는 비용이 필요합니다.</p>
+</section>
+<section class="v-beat" id="rescene" data-step="06 리센느" data-short="원이의 거제를 먼저 알았다면">
+ <p class="pm-label">06 &nbsp; 리센느의 원이와 거제 이야기</p>
+ <h2>리센느가 잘되면<br><em>왜 나까지 뿌듯할까?</em></h2>
+ <div class="geoje">
+  <div><small>안녕하세요원이입니다잘부탁드립니다</small><q>덕연이 딸</q>
+  <p>무대 위에서 보던 원이가 거제에선 동네 어르신들에게 이렇게 자신을 소개합니다. 화려한 모습과 구수한 사투리가 한 사람 안에서 자연스레 이어졌습니다.</p>
+  <a class="source" href="https://www.youtube.com/watch?v=SF29doLuBfc" target="_blank" rel="noopener noreferrer">원이와 미나미의 거제 영상 ↗</a> &nbsp; <a class="source" href="https://www.newsis.com/view/NISX20260609_0003661222" target="_blank" rel="noopener noreferrer">뉴시스 인터뷰 ↗</a></div>
+  <div><small>공개 기록에서 확인한 두 가지 행동</small>
+   <a href="https://www.melon.com/musicstory/inform.htm?mstorySeq=17385" target="_blank" rel="noopener noreferrer"><b>약 2년 전 노래를 다시 들었다 ↗</b>거제 영상이 화제가 된 뒤, 〈LOVE ATTACK〉이 멜론 톱100 1위에 올랐습니다.</a>
+   <a href="https://www.ytn.co.kr/_ln/0117_202608311438057015" target="_blank" rel="noopener noreferrer"><b>팬 2,355명이 모금에 참여했다 ↗</b>거제 수해 소식을 들은 팬 한 명의 제안으로 시작했습니다. 모금 관계자는 응원한 자신들도 위로받았다고 했습니다.</a>
+  </div>
+ </div>
+ <p class="take"><b>제가 원이를 응원하는 이유는 여기에 있습니다.</b> 누군가는 고향과 말투를 감춰야 유리하다고 느꼈을 겁니다. 가장 화려한 무대에 선 사람이 그 뿌리를 자랑스러워한다면, 그 사람의 성공이 내가 살아온 삶을 긍정하는 일처럼 느껴질 수 있습니다.</p>
+ <div class="bridge"><div><b>리센느</b><span>거제 영상</span><i>→</i><span>무대 밖의 원이</span><i>→</i><span>다시 듣는 노래</span></div>
+ <div><b>소라네</b><span>스토리챗</span><i>→</i><span>함께한 연습생 시절</span><i>→</i><span>함께 키울 첫 곡</span></div></div>
+ <p class="story-note">강나연의 게임이 원이의 유튜브처럼 한 사람을 먼저 알게 해 줍니다. 여기에 <b>그 사람이 나에게 답해 준 기억</b>까지 남길 수 있습니다.</p>
+ <p class="v-note">결핍 공명은 이재민이 이 사례를 해석한 관점입니다. 모든 팬의 동기가 같다고 가정하지 않습니다. 모금은 자발적 참여 사례이며 매출과 구분합니다.</p>
+</section>
+<section id="reference" class="v-beat" data-step="07 플레이브" data-short="팬과 만든 기억이 무대에 오르다">
+ <p class="pm-label">07 &nbsp; 플레이브의 사업 구조</p>
+ <h2>방송을 보던 팬이<br><em>무대에서 알아본 몸짓</em></h2>
+ <p>플레이브의 하민은 팬들이 기억하는 라이브 방송의 유행어나 멤버들의 헬스 포즈를 안무에 녹인다고 설명했습니다. <a class="source" href="https://magazine.weverse.io/article/view/1246">멤버 인터뷰 ↗</a></p>
+ <div class="market">
+  <div><h3>어디서 팬이 됐을까?</h3>
+   <div class="splitbar" role="img" aria-label="공식 영상 59퍼센트, 팬 제작 영상 31.6퍼센트, 나머지 약 9퍼센트"><i></i><i></i></div>
+   <div class="barlabel"><span>공식 영상 <b>59%</b></span><span>팬 제작 영상 <b>31.6%</b></span></div>
+   <p>팬이 직접 편집한 영상도 새 팬의 입구였습니다. 좋아하게 된 이유로는 성격과 멤버 간 호흡이 34.3%였습니다.</p>
+   <a target="_blank" rel="noopener noreferrer" href="https://news.nate.com/view/20240424n18385" class="source">블립 이용 팬 136명 설문, 2024 ↗</a>
+  </div>
+  <div class="albumdata"><h3>〈Caligo Pt.1〉 한 앨범의 성과</h3>
+   <a target="_blank" rel="noopener noreferrer" href="https://mobile.newsis.com/view/NISX20250205_0003054546"><span>발매 후 24시간 멜론 재생</span><strong>1,132만 9,400회 ↗</strong></a>
+   <a target="_blank" rel="noopener noreferrer" href="https://circlechart.kr/page_article/view.circle?idx=25722&amp;sgenre=album"><span>음반 첫 일주일</span><strong>약 103만 장 ↗</strong></a>
+   <p>재생 횟수와 음반 판매량은 각각의 실적입니다. 몇 명이 두 활동을 함께 했는지는 알 수 없습니다.</p>
+  </div>
+ </div>
+ <div class="bridge"><div><b>플레이브</b><span>공개 라이브</span><i>→</i><span>함께 만든 몸짓</span><i>→</i><span>무대와 음반</span></div>
+ <div><b>소라네</b><span>일대일 대화</span><i>→</i><span>함께 겪은 손인사</span><i>→</i><span>함께 듣는 첫 곡</span></div></div>
+ <p class="story-note">플레이브에는 팬들이 함께 본 방송이 있고, 소라네에는 각자 나눈 대화가 있습니다. 두 경우 모두 노래 한 소절에 먼저 만난 사람만의 기억을 담을 수 있습니다. 이 기억이 음반 구매를 얼마나 늘렸는지는 위 실적만으로 판단할 수 없습니다.</p>
+ <details class="v-more"><summary>블래스트의 2025년 매출 855억 원은 어디서 나왔을까?</summary><div class="in">
+  <p>블래스트 전사 매출 약 855억 원, 영업이익 약 202억 원입니다. 재화 567.9억 원과 용역 287.2억 원으로 나뉘며 음원만의 수익과 개별 계약 요율은 확인되지 않습니다. <a target="_blank" rel="noopener noreferrer" href="https://news.mtn.co.kr/article/2026101915535632323">감사보고서 인용 보도</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.newsepoch.co.kr/news/vlast-plave-revenue-agency">매출 구성</a></p>
+  <dl class="simple">
+  <div><dt>음원</dt><dd><a target="_blank" rel="noopener noreferrer" href="https://music.apple.com/kr/album/caligo-pt-1-ep/1793717362">원반 표기 VLAST, 라이선스 YG PLUS</a>. 발매 후에는 <a target="_blank" rel="noopener noreferrer" href="https://weverse.io/plave/notice/40012?hl=ko">함께 음악을 듣고 채팅하는 행사</a>로 팬들이 다시 만납니다.</dd></div>
+  <div><dt>공연</dt><dd><a target="_blank" rel="noopener noreferrer" href="https://weverse.io/plave/notice/30054?hl=ko">고척 앙코르 전석 154,000원</a>. 투어가 끝나도 <a target="_blank" rel="noopener noreferrer" href="https://weverse.io/plave/notice/41744">공연 다시보기와 멤버십 혜택</a>으로 판매를 이어갑니다.</dd></div>
+  <div><dt>게임에서 검증할 것</dt><dd>나연과 나눈 말은 각자 간직하면서, 다른 사람에게 공개 무대의 한 장면을 소개하고 싶어질까?</dd></div></dl>
+ </div></details>
  <details class="v-more"><summary>도쿄돔 현장 약 9만 명, 중계 18만 명이 본 두 게임 IP의 합동 무대</summary><div class="in">
   <dl class="simple">
   <div><dt>현장 약 9만 명</dt><dd>2023년 도쿄돔 이틀, <a target="_blank" rel="noopener noreferrer" href="https://www.bandainamcoent.co.jp/corporate/history/">아이돌마스터와 러브라이브 합동 공연</a>. 별도로 중계 18만 명이 집계됐습니다.</dd></div>
@@ -782,19 +1030,20 @@ img.zoom{cursor:zoom-in}
  <details class="v-more"><summary>서브컬처 게임에서 가져온 다섯 가지 운영 방식</summary><div class="in">
   <dl class="simple">
    <div><dt><a target="_blank" rel="noopener noreferrer" href="https://prtimes.jp/main/html/rd/p/000000030.000131862.html">러브앤딥스페이스</a></dt><dd>둘의 사진을 직접 연출합니다. 소라네는 내가 보낸 말과 나연의 답장을 사진에 함께 남깁니다.</dd></div>
-   <div><dt><a target="_blank" rel="noopener noreferrer" href="https://ensemble-stars.jp/selection_10unit_cp/">앙상블 스타즈</a></dt><dd>팬 투표와 유닛 신곡을 연결합니다. 소라네에서는 무료 투표로 다음에 들려줄 앙코르 편곡을 고릅니다.</dd></div>
+   <div><dt><a target="_blank" rel="noopener noreferrer" href="https://ensemble-stars.jp/selection_10unit_cp/">앙상블 스타즈</a></dt><dd>팬 투표와 유닛 신곡을 연결합니다. 소라네 시연에서는 먼저 읽을 글을 고릅니다. 앙코르 편곡 투표는 다음 활동에서 검토할 제안입니다.</dd></div>
    <div><dt><a target="_blank" rel="noopener noreferrer" href="https://gakuen-label.idolmaster-official.jp/news/fg9bddz0m4">학원 아이돌마스터</a></dt><dd>단체곡 솔로 버전을 CD에 담습니다. 소라네는 멤버별 녹음과 연습생 시절의 사진을 묶습니다.</dd></div>
    <div><dt><a target="_blank" rel="noopener noreferrer" href="https://pjsekai.sega.jp/colorfullive/5th-frontier/schedule-and-ticket.html">프로젝트 세카이</a></dt><dd>현장, 중계와 굿즈를 조합합니다. 첫 공연은 유료 온라인 중계 수요와 현장 예약을 따로 받습니다.</dd></div>
    <div><dt><a target="_blank" rel="noopener noreferrer" href="https://ch.netmarble.com/Newsroom/PressRelease/Detail?bbs_code=1014&amp;post_seq=6310">넷마블 아이돌 연희</a></dt><dd>게임 로비와 외부 음원 사이트에서 곡을 공개했습니다. 소라네는 발매일에 게임에서 멤버와 같은 노래를 듣게 합니다.</dd></div>
   </dl>
  </div></details>
 </section>
-<section class="v-beat" id="launch" data-step="07 사업 판단" data-short="1만 명이 시작하면 얼마가 남을까?">
- <p class="pm-label" id="revenue">07 &nbsp; 첫 활동기 손익 실험 &nbsp; / &nbsp; 출시 전 가정</p>
- <h2>게임을 시작한 1만 명 중<br><em>몇 명이 공연까지 올까?</em></h2>
- <p>사진부터 공연까지 판매량을 바꿔 보세요. 같은 팬이 여러 상품을 살 수 있어 판매 건수는 팬 수와 구분했습니다.</p>
+<section class="v-beat" id="launch" data-step="08 사업 판단" data-short="첫 활동 비용을 회수할 조건">
+ <p class="pm-label" id="revenue">08 &nbsp; 첫 활동기 손익 실험 &nbsp; / &nbsp; 출시 전 가정</p>
+ <h2>음반과 공연이 각각 흑자여도<br><em>첫 활동은 적자일 수 있습니다</em></h2>
+ <p>1만 명이 게임을 시작한 상황을 가정했습니다. 음반 500장과 공연 240석을 팔면 두 상품은 각각 제작비를 회수합니다. 그래도 음원 제작비와 AI 대화비까지 빼면 첫 활동에 <b>307만 원이 부족합니다.</b></p>
+ <p class="story-note">저라면 음반 발주와 대관을 확정하기 전에 취소를 뺀 유료 예약부터 확인하겠습니다. 아래에서 판매량과 AI 사용 범위를 바꿔 보세요. 한 사람이 여러 번 살 수 있으므로 판매량으로 구매자 수를 추정하지 않습니다.</p>
  <div class="economy">
-  <div class="kpis" aria-live="polite"><div>상품 총결제액<b id="gross"></b></div><div>비용을 뺀 잔액<b id="net"></b></div><div>시작자 1명당<b id="per"></b></div></div>
+  <div class="kpis" aria-live="polite"><div>상품 총결제액<b id="gross"></b></div><div>활동기 잔액<b id="net"></b></div><div>시작자 1명당 잔액<b id="per"></b></div></div>
   <div id="mix" aria-hidden="true"></div>
   <div class="calc-head"><small>상품과 단가</small><small>판매 수량</small><small>상품별 잔액</small></div>
   <div id="sales"></div>
@@ -805,17 +1054,32 @@ img.zoom{cursor:zoom-in}
   <details class="v-more"><summary>제작비 조절과 산식 보기</summary><div class="in">
    <div class="cost-edit" id="estimates"></div>
    <p>상품별 잔액은 환불분을 뺀 판매 수량에 건당 기여액을 곱하고 상품 고정비를 뺀 값입니다. 기여액은 세금, 수수료, 제작과 배송 등 변동비를 뺀 가정값입니다.</p>
-   <p>활동기 잔액에는 상품별 잔액과 음원 순정산금을 더하고 AI 비용과 공통 음원 제작비를 뺍니다. 상품을 출시한 상태여서 판매가 0건이어도 고정비가 듭니다. 공통 개발비, 광고비와 본사 비용은 제외했습니다.</p>
+   <p>활동기 잔액에는 상품별 잔액과 음원 순정산금을 더하고 AI 비용과 공통 음원 제작비를 뺍니다. 상품을 출시한 상태여서 판매가 0건이어도 고정비가 듭니다. 장기 기억의 저장과 관리, 공통 개발비, 광고비와 본사 비용은 제외했습니다.</p>
    <p>AI 일부 사용은 1만 명에게 인당 100원을 배정한 가정이고, 전 구간은 개발판 자동 완주 1회 추정 비용을 1만 판으로 환산한 값입니다. 실제 이용량은 미측정입니다.</p>
   </div></details>
   <p id="decision" role="status"></p>
   <div class="calc-end"><button id="more-fans" type="button" class="walk">음반 630장, 공연 300석이라면 →</button><button id="reset" type="button">초기화</button></div>
  </div>
  <p class="v-note">정식 발매 전이라 순정산금은 0원에서 시작합니다. <a target="_blank" rel="noopener noreferrer" href="https://artists.spotify.com/ko/royalties-guide">스트리밍 정산 방식</a>과 계약별 배분이 달라 재생 수에 고정 단가를 곱하지 않습니다. 원반 권리와 유통 조건을 확보한 뒤 정산서상 회사 몫만 반영합니다.</p>
+ <p class="story-note"><b>300석이 모두 팔리고 음반을 630장 팔아도, 기본 제작비 가정에서 남는 돈은 5천 원입니다.</b> 전 구간에 AI를 쓰면 같은 판매량에서 640만 1천 원이 부족합니다. 장기 기억 유지비와 공통 개발비, 광고비까지 감당할 여력이 생길 때까지는 대화가 꼭 필요한 장면부터 시험하겠습니다.</p>
+ <div class="lift">
+   <h3>음악만 냈을 때보다 얼마나 더 팔아야 할까?</h3>
+   <p>위 판매량 중 게임이 있어서 추가로 팔린 수량만 골라 보세요. 음원과 공연 제작비는 두 경우에 같다고 가정합니다.</p>
+   <div class="lift-row"><label for="lift-album">추가 음반</label><input id="lift-album" type="range" min="0" max="500" value="0"><output for="lift-album"></output></div>
+   <div class="lift-row"><label for="lift-seat">추가 관객</label><input id="lift-seat" type="range" min="0" max="240" value="0"><output for="lift-seat"></output></div>
+   <p id="lift-result" role="status"></p>
+   <details class="v-more"><summary>운영비를 더하고 판단 근거 보기</summary>
+     <div class="in"><label>게임 추가 비용 <input type="number" id="lift-cost" min="0" max="10000" value="0" inputmode="numeric">만 원</label>
+     <p>모먼트 기여액과 추가 음반, 객석의 기여액에서 모먼트 고정비, AI 대화비, 입력한 개발비와 장기 기억 관리비 등을 뺍니다. 키링과 음원 정산금은 같다고 봅니다. 이 차액은 위 활동기 전체 손익에 다시 더하지 않습니다.</p>
+     <p>같은 신곡을 소개할 때 체험 초대 여부를 무작위로 나눕니다. 두 집단의 취소를 제외한 예약 차이로 추가 수요를 추정하고 다음 곡의 재구매까지 확인한 뒤 투자 범위를 정합니다.</p></div>
+   </details>
+ </div>
  <details class="v-more"><summary>어떤 결과가 나오면 투자를 멈출까?</summary><div class="in">
-  <p><b>① 관계가 남았나.</b> 동의한 신규 참여자를 임의로 나눠 같은 장면에서 기억을 되짚는 답과 일반 안부를 비교합니다. ‘나를 이해했다고 느꼈다’는 자발적 응답과 중도 이탈을 확인합니다.</p>
-  <p><b>② 노래를 다시 찾았나.</b> 같은 무대를 보여주되 한쪽만 손인사의 사연을 앞에서 경험합니다. 노출 시간과 재생 조건을 맞추고 7일 내 자발적 재생, 다른 멤버 장면 선택, 신규 유입을 비교합니다. 외부 링크 클릭은 음원 재생으로 세지 않습니다.</p>
-  <p><b>③ 첫 곡을 넘어가나.</b> 다음 곡 재방문과 취소를 뺀 유료 예약을 봅니다. 기본 가정에서는 음반 400장과 공연 200석을 각각 넘겨도 전체 손실이 날 수 있습니다. 반복 청취가 늘지 않으면 곡과 연출부터 고치고, 총비용을 감당하지 못하면 규모를 줄이거나 발주를 보류합니다.</p>
+  <p><b>① 관계가 남았나.</b> 동의한 신규 참여자를 무작위로 나눠 같은 장면에서 기억을 되짚는 답과 일반 안부를 비교합니다. ‘나를 이해했다고 느꼈다’는 자발적 응답과 중도 이탈을 확인합니다.</p>
+  <p><b>② 성공에 직접 힘을 보탰나.</b> 응원하고 싶은 이유를 자유롭게 듣습니다. 내 삶을 긍정받았다고 말한 사람과 다른 이유를 든 사람이 실제로 공개 무대를 소개하는 비율을 비교합니다. 자발적인 답변과 소개의 연관성만 볼 수 있습니다.</p>
+  <p><b>③ 노래를 다시 찾았나.</b> 같은 무대를 보여주되 한쪽만 손인사의 사연을 앞에서 경험합니다. 노출 시간과 재생 조건을 맞추고 7일 내 자발적 재생, 다른 멤버 장면 선택, 신규 유입을 비교합니다. 외부 링크 클릭은 음원 재생으로 세지 않습니다.</p>
+  <p><b>④ 다음 활동에도 함께하나.</b> 첫 감상회에서 다른 팬과 교류한 사람과 혼자 본 사람의 다음 감상회 참여율을 비교합니다. 첫 구매자의 재구매율, 기존 플레이어의 게임 복귀율, 음악을 듣고 유입된 사람의 첫 플레이는 따로 봅니다.</p>
+  <p><b>발주와 대관 기준.</b> 기본 가정의 상품별 고정비 회수 기준은 음반 400장, 공연 200석입니다. 반복 청취가 늘지 않으면 곡과 연출부터 고치고, 총비용을 감당하지 못하면 규모를 줄이거나 발주를 보류합니다.</p>
  </div></details>
  <div class="finish">
   <div class="winter t8" role="img" aria-label="헤드폰을 끼고 첫 녹음 중인 세이코"></div>
@@ -922,10 +1186,29 @@ function remember(wait){
  put('#echo-line',wait?'그날 편의점에서 눈 떴을 때요. 옆에 계셔서 좋았어요. …저도 그냥 옆에 있을게요.':'그날 편의점에서 저 추울까 봐 깨워 주셨잖아요. 저만 한참 얘기했네요. 오늘 하루 어떠셨어요?')
 }
 wire('[data-recall]',i=>remember(i===0))
+const proof={
+ noticed:['따뜻할 때 같이 먹어요. 반씩 나눌까요?','…제 접시 비어 있는 거 보셨어요? 그래서 같이 먹자고 하신 거예요?','네. 제 앞접시만 자꾸 차길래요.','…잘 보시네요. 저도 배고팠어요.'],
+ corrected:['따뜻할 때 같이 먹어요. 반씩 나눌까요?','…제 접시 비어 있는 거 보셨어요? 그래서 같이 먹자고 하신 거예요?','아뇨, 제가 혼자 먹으면 심심해서요.','아, 제가 넘겨짚었네요. 그럼 저 이거 먹을게요.'],
+ takeout:['포장은 벌써 부탁하셨어요?','네, 여기 식어도 맛있거든요. 집에서도 좋아해요.']
+}
+function showProof(){
+ const d=activeMemory?.dinner||'corrected', host=$('#my-reading')
+ const tag=document.createElement('small')
+ tag.textContent=activeMemory?'야시장, 내가 나눈 대화':'다른 장면에서 오해를 풀어 본다면'
+ const dl=document.createElement('dl')
+ proof[d].forEach((line,i)=>{
+  const who=document.createElement('dt'), what=document.createElement('dd')
+  who.textContent=i%2?'나연':'나';what.textContent=line
+  dl.append(who,what)
+ })
+ host.replaceChildren(tag,dl)
+}
+showProof()
 const images=[
  ['../assets/nayeon/intro-media/c2-plate.webp','내 접시를 채우느라 자기 앞접시는 비어 있었다.','“저도 먹으려고 집었다가 자꾸 그쪽에 놓게 돼서요.”','아버지를 잃고 동생들을 챙겨 온 나연은 무얼 먹고 싶은지조차 자기한테 묻는 일이 드뭅니다.','내 얘기라면 →'],
- ['../assets/nayeon/intro-media/cg-s3-asleep.webp','잠깐 쉬는 사이 잠이 든 나연.','나는 언제 내 꿈을 뒤로 미뤘더라?','취업 준비가 먼저라며 하고 싶던 일을 접어 둔 적이 있다면, 나연의 “괜찮아요”가 조금 다르게 들릴지도 모릅니다.','그 마음은 어디로 갈까? →'],
- ['../play/cg-s4-eaves.webp','오디션에 계속 도전하기로 한 건 나연이다.','내가 못 했던 말을 나연이 꺼냈다.','“저, 그 무대에 진짜 서고 싶어요.” 나와 닮은 사람이 처음으로 자기 꿈을 선택했습니다. 이제 그 꿈을 다른 사람들도 알아줬으면 합니다.','처음 장면으로 ↺']
+ ['../assets/nayeon/intro-media/cg-s3-asleep.webp','잠깐 쉬는 사이 잠이 든 나연.','나는 왜 저 접시부터 봤을까?','나도 바쁜 날엔 늘 괜찮다고 말했었다. 그러고 보니 나연 씨는 오늘 저녁을 먹었을까?','그 마음은 어디로 갈까? →'],
+ ['../play/cg-s6-claw.webp','데뷔조 발표를 기다리던 밤, 놀이공원에서.','“저, 그 무대에 진짜 서고 싶어요.”','늘 동생들한테 묻던 질문을 나연이 자신에게 던졌다. 내가 하고 싶은 건 뭘까.','그 무대에 선다면 →'],
+ ['../assets/nayeon/broadcast.png?v=stage-v6','소라네의 첫 음악방송.','“나연 씨 노래 나왔어. 한 번만 들어 볼래?”','늘 제 몫을 뒤로 미뤘던 사람이 드디어 자기 노래를 부른다. 친구한테 이 노래를 들려주고 싶다.','처음 장면으로 ↺']
 ]
 let layer=0
 function setLayer(i){
@@ -935,10 +1218,10 @@ function setLayer(i){
  $('#mirrorpic').src=url;$('#mirrorpic').alt=alt
  put('#mirrorcap',alt);put('#reflection h3',title);put('#reflection p',copy);put('#turn-mirror',go)
 }
-wire('[data-layer]',setLayer);$('#turn-mirror').onclick=()=>setLayer((layer+1)%3)
+wire('[data-layer]',setLayer);$('#turn-mirror').onclick=()=>setLayer((layer+1)%images.length)
 const posts=[
  ['야시장','사진첩을 정리하다가 발견한 겨울 저녁. 여기 국물은 두 번 드세요.','소금한꼬집','사진만 봐도 손이 따뜻해지는 것 같아요.','내 앞접시만 자꾸 차고, 나연 씨 접시는 한참 비어 있었다.','저날 제 앞접시만 자꾸 채워 주셨잖아요.','아 보셨어요? 저도 먹으려고 집었다가 자꾸 그쪽에 놓게 돼서요 ㅎㅎ','어묵과 접시가 놓인 시장 식탁'],
- ['오늘 아침','오늘은 해보다 먼저 일어났습니다. 버스 맨 뒷자리에서 보는 아침.','노을수집가','부지런한 아침이네요. 이 시간 하늘 정말 예뻐요.','편의점 파라솔 아래에서 꾸벅꾸벅 졸던 밤. 그날은 곁에서 깨기를 기다렸다.','이번엔 정류장 안 지나쳤어요? 그날처럼 졸까 봐요.','아 편의점 ㅋㅋ 그날 기다려 주셔서 고마웠어요. 오늘은 한 정거장 전에 깼어요','버스에서 눈을 감고 있는 나연'],
+ ['오늘 아침','오늘은 해보다 먼저 일어났습니다. 버스 맨 뒷자리에서 보는 아침.','노을수집가','부지런한 아침이네요. 이 시간 하늘 정말 예뻐요.','편의점 파라솔 아래에서 꾸벅꾸벅 졸던 밤. 그날은 곁에서 깨기를 기다렸다.','편의점 앞에서 잠깐 눈 붙이던 날 생각나요. 오늘은 맨 뒷자리네요 ㅎㅎ','아 편의점 ㅋㅋ 그날 기다려 주셔서 고마웠어요. 오늘은 한 정거장 전에 깼어요','버스에서 눈을 감고 있는 나연'],
  ['비 온 뒤','비가 그치면 꼭 한 번씩 해가 나요. 오늘도 많이 웃는 하루 보내세요!','솜구름','이 웃음 보러 왔어요. 덕분에 기분 좋아졌어요.','비 오던 날, 나연 씨가 보여 준 평가표 맨 아래에는 “웃는 얼굴이 늘 똑같음”이라고 적혀 있었다.','그날 적힌 말이 생각났어요. 이 사진은 어떤 날이에요?','저도 그 한 줄 생각나서 한참 골랐어요. 근데 이건 제일 처음 찍은 거예요','비 갠 뒤 젖은 앞머리를 쓸어 올리는 나연']
 ]
 let pos=2, nightStep=0
@@ -966,14 +1249,15 @@ function receipt(early,reopen=false){
  mb.innerHTML='<small>'+(reopen?'다시 보는 대화':early?'약속 전, 모먼트 한 장 사용':'약속 시각, 무료 대화')+'</small><div class="texts"><div class="out">'+bits[5]+'</div><div class="incoming">'+bits[6]+'</div></div><small>'+(early?'사진과 대화를 보관했습니다.':'시간을 넘겨도 대화는 이어집니다.')+'</small>'
  actions.replaceChildren()
  action('다른 사진 보기',()=>setPost((pos+1)%3),'solid')
- action('이 장면 다시 해보기',()=>{album.delete(pos);setPost(pos)})
+ action('이 장면 다시 해보기',()=>{album.delete(pos);resetNight();setPost(pos)})
  if(!reopen)resetNight()
 }
 function setPost(i){
  pos=i
  const rec=activeMemory
  posts[0].splice(4,3,...(rec&&!rec.plate?['나연 씨와 나란히 앉아 야시장에서 분식을 먹었다.','국물 두 번은 어떻게 아세요?','제가 세 번 받아 봤거든요. 세 번째는 좀 부끄러웠어요 ㅎㅎ']:['내 앞접시만 자꾸 차고, 나연 씨 접시는 한참 비어 있었다.','저날 제 앞접시만 자꾸 채워 주셨잖아요.','아 보셨어요? 저도 먹으려고 집었다가 자꾸 그쪽에 놓게 돼서요 ㅎㅎ']))
- posts[1].splice(4,3,...(!rec||rec.waited?['편의점 파라솔 아래에서 꾸벅꾸벅 졸던 밤. 그날은 곁에서 깨기를 기다렸다.','이번엔 정류장 안 지나쳤어요? 그날처럼 졸까 봐요.','아 편의점 ㅋㅋ 그날 기다려 주셔서 고마웠어요. 오늘은 한 정거장 전에 깼어요']:['편의점 앞에서 잠든 나연 씨가 추울까 봐 이름을 불러 깨웠다. 연습생이라고 털어놓은 밤이었다.','연습하고 나서 첫차면 좀 피곤하시겠어요.','오늘은 일찍 끝났어요. 그냥 첫차 한번 타 보고 싶어서요 ㅋㅋ']))
+ posts[1].splice(4,3,...(!rec||rec.waited?['편의점 파라솔 아래에서 꾸벅꾸벅 졸던 밤. 그날은 곁에서 깨기를 기다렸다.','편의점 앞에서 잠깐 눈 붙이던 날 생각나요. 오늘은 맨 뒷자리네요 ㅎㅎ','아 편의점 ㅋㅋ 그날 기다려 주셔서 고마웠어요. 오늘은 한 정거장 전에 깼어요']:['편의점 앞에서 잠든 나연 씨가 추울까 봐 이름을 불러 깨웠다. 연습생이라고 털어놓은 밤이었다.','그날 편의점 앞에서 연습 노트 봤잖아요. 오늘도 연습하러 가요?','네 ㅎㅎ 오늘은 버스에서 졸다가 한 정거장 일찍 깼어요']))
+ if(rec?.dinner==='corrected')posts[0].splice(4,3,'혼자 먹으면 심심하다고 하자 나연 씨가 튀김을 한입 베어 물었다.','혼자 먹으면 심심하다고 했던 집이네요.','맞아요 ㅎㅎ 다음에 저랑 또 반씩 나눠 먹어요.')
  const [time,caption,by,comment,history,first,,alt]=posts[i]
  press('[data-photo]',all('[data-photo]')[i])
  put('#post-time',time);put('#caption',caption);put('#comment',by+'　'+comment)
@@ -982,7 +1266,13 @@ function setPost(i){
  const photo=i===2?'../assets/nayeon/c4-sheet.webp':images[i][0]
  mb.innerHTML='<small>'+(i===2?'본편 4장, 처마 밑에서':rec?'내가 겪은 장면':'본편의 한 장면')+'</small><div class="memo"><img alt="" src="'+photo+'"><span>'+history+'</span></div><q>'+first+'</q>'
  actions.replaceChildren()
- action('이 사진으로 먼저 말 걸기  900원',()=>{
+ const paidAt=[...album.keys()].find(key=>album.get(key))
+ if(paidAt!==undefined){
+  action('보관한 사진과 대화 보기',()=>setPost(paidAt),'solid')
+  const notice=document.createElement('small')
+  notice.textContent='이번 약속 전에는 이미 한 장을 보냈습니다. 다른 사진도 약속 시간에 무료로 보낼 수 있어요.'
+  mb.append(notice)
+ }else action('먼저 말 걸고 간직하기  900원',()=>{
   mb.innerHTML='<small>모먼트 사진 한 장 &nbsp; / &nbsp; 900원 시연</small><h3>이대로 보낼까요?</h3><q>'+first+'</q><p>한 번 먼저 말을 걸고 이 사진과 카톡을 함께 간직합니다. 전송할 때만 시연권이 쓰입니다.</p>'
   actions.replaceChildren();action('시연권 한 장으로 전송',()=>receipt(true),'solid');action('돌아가기',()=>setPost(pos))
  },'solid')
@@ -990,11 +1280,11 @@ function setPost(i){
 }
 wire('[data-photo]',i=>{setPost(i);if(innerWidth<=660)$('#instant').scrollIntoView({block:'center',behavior:'instant'})})
 window.addEventListener('nayeon-recall',e=>{
- activeMemory=e.detail;remember(activeMemory.waited);album.clear();resetNight();setPost(1)
+ activeMemory=e.detail;showProof();remember(activeMemory.waited);album.clear();resetNight();setPost(activeMemory.dinner==='corrected'?0:1)
 })
 $('.ny-title').addEventListener('click',e=>{
  if(!e.target.closest('.ny-retry'))return
- activeMemory=null;album.clear();remember(true);resetNight();setPost(2)
+ activeMemory=null;showProof();album.clear();remember(true);resetNight();setPost(2)
 })
 const single=$('#single')
 function playFrom(t){
@@ -1005,10 +1295,12 @@ function playFrom(t){
  movie.play().catch(e=>{if(e.name!=='AbortError')help.textContent='영상의 재생 버튼을 눌러 주세요.'})
 }
 wire('[data-at]',(i,b)=>playFrom(+b.dataset.at))
-$('#wave-now').onclick=()=>playFrom(35.9)
+$('#wave-now').onclick=()=>playFrom(35.8)
+wire('[data-lyric]',(i,b)=>playFrom(+b.dataset.lyric))
 movie.addEventListener('play',()=>single.pause())
 single.addEventListener('play',()=>movie.pause())
 movie.addEventListener('timeupdate',()=>{
+ all('[data-lyric]').forEach((b,i)=>b.classList.toggle('on',movie.currentTime>=Number(b.dataset.lyric)&&movie.currentTime<(i?39.28:12.4)))
  const group=all('[data-at]')
  const now=group.filter(b=>movie.currentTime>=Number(b.dataset.at)-.02).pop()
  group.forEach(b=>b.classList.toggle('is-current',b===now&&movie.currentTime<39.3))
@@ -1018,31 +1310,96 @@ movie.addEventListener('ended',()=>{
  $('.post-air').classList.add('lit')
  if(!movie.muted&&movie.volume>0)ping.play().catch(()=>{})
 })
+// 대본 선택과 정정은 이 탭 안에서만 유지한다. 공개 팬 대화에는 전달하지 않는다.
+const nightLog=$('#night-log'), reply=$('#night'), later=$('#night-alt')
+function nightScript(){
+ const m=activeMemory
+ if(album.has(2))return ['비 온 뒤 사진에 붙인 답장','그날 사진 보시고 어떤 날이었냐고 물으셨잖아요. 오늘 사진은 제가 먼저 보내고 싶었어요.','오늘은 어떤 날이었어요?','웃으려고 안 해도 자꾸 웃음이 나던 날이요. 저, 무대 끝나고도 계속 웃고 있었대요 ㅎㅎ']
+ if(m?.dinner==='corrected')return ['야시장에서 내가 바로잡아 준 말','숙소 가는 길에 떡볶이집이 있더라고요. 혼자 먹으면 심심하다고 하셨던 거 생각났어요.','그 말을 아직 기억해요?','그럼요. 오늘은 제가 먼저 물어보려고요. 내일 같이 드실래요?']
+ if(m?.dinner==='noticed'&&album.has(0))return ['내가 알아봤던 빈 접시','저 아까 멤버들하고 야식 먹었거든요. 오늘은 튀김 하나 먼저 제 접시에 덜어 놨어요 ㅎㅎ','어떤 거 고르셨어요?','고구마요. 그때도 그거 먹으려고 집었다가 그쪽 접시에 드렸는데 ㅋㅋ']
+ if(m?.evening==='quiet')return ['그날 조용히 걸었던 귀갓길','무대 끝나고 다들 소감 물어보는데요. 전 그냥 그날처럼 나란히 걷고 싶었어요.','한 바퀴만 걸을까요?','좋아요. 그때처럼 저 가로등까지만요.']
+ if(m?.dinner==='takeout'&&album.has(0))return ['야시장 포장 봉투','동생들이 오늘 제 무대 보겠다고 그날 그 집에서 떡볶이를 사 왔대요.','식어도 맛있는 그 집이요?','네 ㅋㅋ 제 몫도 남겨 놨대요. 오늘은 제가 막내 같아요.']
+ if(m?.waited)return ['편의점 앞에서 기다려 준 밤','오늘 무대 뒤에서 잠깐 눈 감았는데 그날 편의점이 생각났어요. 눈 뜨면 옆에 계시던 거요.','오늘은 눈 뜨니까 뭐가 보였어요?','맨 뒷줄에서 손 흔드는 사람들이요. 저도 모르게 같이 흔들었어요.']
+ if(m)return ['편의점에서 나를 깨워 준 목소리','오늘 대기실에서 이름 부르는 소리에 깼거든요. 순간 그날 편의점 앞인 줄 알았어요.','오늘은 다들 세이코라고 불렀겠네요.','네. 근데 여기서는 나연 씨라고 한 번만 불러 주시면 안 돼요?']
+ if(album.has(0))return ['야시장에서 보낸 사진','저 오늘 멤버들이랑 분식 먹었어요. 오늘은 제 몫도 제가 먼저 챙겼어요 ㅎㅎ','뭐부터 드셨어요?','고구마튀김이요. 맨날 마지막에 먹던 거요.']
+ if(album.has(1))return ['첫차 사진에 보낸 말','내일도 첫차 타요. 이번엔 방송하러 가요.','내일도 맨 뒷자리예요?','네 ㅎㅎ 해 뜨면 맨 먼저 보여 드릴게요.']
+ return ['놀이공원, 데뷔조 발표를 기다리던 밤','오늘 손을 너무 크게 흔들었나 싶었는데, 그 부분만 열 번 봤다는 분도 있어요 ㅋㅋ','놀이공원 정문이 생각났어요.','아 토끼 귀요? ㅋㅋㅋ 이번엔 눈 안 가려져서 다행이에요.']
+}
 function resetNight(){
- nightStep=0;put('#night-text','…자요?');put('#night','답장하기 →')
+ nightStep=0;put('#night-text','…자요?');reply.textContent='답장하기 →'
+ nightLog.hidden=true;nightLog.replaceChildren();later.hidden=false;later.textContent='아침에 읽기'
  $('.post-air').classList.remove('lit')
+ put('#memory-proof',(activeMemory||album.size?'이번 연락에 남은 기억  /  ':'대화 예시  /  ')+nightScript()[0])
 }
-$('#night').onclick=()=>{
- if(nightStep===2)return resetNight()
- const rain=album.has(2)
- const letters=rain?['그때 비 그치고 제가 올린 사진으로 톡 보내 주신 거 생각났어요. 저 오늘 댓글 좀 봤거든요. 저 웃는 게 좋대요 ㅋㅋ','네. 그 한 줄을 얼마나 들여다봤게요. 오늘은 이 댓글을 그만큼 봤어요 ㅋㅋ']:['무대 내려올 때까지는 손 너무 크게 흔들었나 싶었는데, 그 부분만 열 번 봤다는 분도 있어요 ㅋㅋ','아 토끼 귀요? ㅋㅋㅋ 그때도 손을 너무 크게 흔들긴 했죠.']
- put('#night-text',letters[nightStep])
- put('#night',nightStep===0?(rain?'그날 평가표가 생각나요.':'놀이공원 정문이 생각났어요.'):'다시 보기 ↺')
- nightStep++
+function bubble(out,line){
+ const node=document.createElement('div');node.className=out?'out':'incoming';node.textContent=line
+ nightLog.append(node);nightLog.hidden=false
 }
+function nightView(){
+ const box=$('.post-air').getBoundingClientRect()
+ if(box.bottom>innerHeight||box.top<90)$('.post-air').scrollIntoView({block:'center',behavior:'instant'})
+}
+function beginNight(morning){
+ const script=nightScript()
+ later.hidden=true;bubble(true,morning?'이제 봤어요. 어제 무대 잘 봤어요!':'네, 아직 깨어 있어요.');bubble(false,script[1])
+ reply.textContent=script[2];nightStep=1;reply.focus({preventScroll:true});nightView()
+}
+later.onclick=()=>beginNight(true)
+reply.onclick=()=>{
+ if(nightStep===2){resetNight();nightView();return}
+ if(!nightStep)return beginNight(false)
+ const script=nightScript()
+ bubble(true,script[2]);bubble(false,script[3])
+ reply.textContent='다시 보기 ↺';nightStep=2;nightView()
+}
+resetNight()
+const clubs=[
+ {who:'미오별',at:'00:32',moment:'미오가 반 박자 기다려서 세이코랑 눈을 맞추는 거 보셨어요?',reply:'오늘 처음 봤어요. 전 리카 웃는 것만 돌려 봤거든요.'},
+ {who:'물비늘',at:'00:34',moment:'리카가 마지막 박자까지 다 추고 웃는 거 보이죠? 저 표정 기다렸어요.',reply:'아 그래서 그다음에 셋이 같이 웃는구나. 다시 볼게요!'},
+ {who:'밤산책',at:'00:35',moment:'세이코가 객석 맨 끝까지 손을 흔들어요. 다음 공연에선 우리가 먼저 흔들까요?',reply:'좋아요. 미오 팬들도 다 같이 해요. 후렴 들어갈 때 어때요?'}
+]
+let clip=0,job=''
+function fan(who,line){
+ const row=document.createElement('div'),person=document.createElement('b'),body=document.createElement('span')
+ person.textContent=who;body.textContent=line;row.append(person,body);$('#club-talk').append(row)
+}
+function meeting(page=0,focus=false){
+ const talk=$('#club-talk'),choices=$('#club-choices'),c=clubs[clip],other=clip===0?'물비늘':'미오별'
+ talk.replaceChildren();choices.replaceChildren()
+ const button=(title,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=fn;choices.append(b)}
+ if(page<2){
+  fan(c.who,c.at+'　'+c.moment);fan(other,c.reply)
+ }
+ if(page===0){
+  button('이 장면을 정리해 올린다',()=>{job='clip';meeting(1,true)})
+  button('다음 감상회를 연다',()=>{job='host';meeting(1,true)})
+ }else if(page===1){
+  fan('나',job==='clip'?'이 부분부터 다시 보게 재생 시간을 남길게요.':'다음 곡 나오는 날에도 여기서 같이 봐요.')
+  fan(other,job==='clip'?'고마워요! 친구한테도 보여 줘야지.':'좋아요. 제가 새로 온 분들한테 알려 놓을게요.')
+  button('다음 곡이 나온 날 →',()=>meeting(2,true))
+ }else{
+  fan(other,job==='clip'?'지난번에 '+c.at+' 남겨 주신 분 오셨다! 이번 무대에선 어디가 좋았어요?':'지난번 감상회 열어 주신 분 맞죠? 오늘은 제 친구도 데려왔어요.')
+  fan(c.who,'지난번에 같이 본 그 곡도 오늘 앙코르에서 해 준대요. 끝까지 같이 봐요!')
+  button('공연 일정 보기',()=>{step(2);$('.release').scrollIntoView({block:'center'});all('[data-route]')[2].focus({preventScroll:true})})
+  button('다시 참여하기',()=>meeting(0,true))
+ }
+ if(focus)choices.firstChild.focus({preventScroll:true})
+}
+wire('[data-at]',i=>{clip=i;meeting()})
+meeting()
 setPost(2)
 const route=[
  ['함께 듣는 첫 싱글','세 팬덤을 발매일 공동 감상회에 초대합니다. 음악방송 출연을 추진하고, 팬이 편집할 수 있는 공식 무대 영상을 공개합니다.','첫 주에 판매할 음반 →'],
  ['첫 싱글 음반 18,000원','단체곡과 멤버별 버전, 연습생 사진집을 담습니다. 사진집 마지막 세 장을 넘기면 세이코가 손을 흔듭니다. 취소를 뺀 유료 예약으로 제작량을 정합니다.','객석의 손인사 →'],
  ['소극장 59,000원, 키링 9,000원','마지막 후렴에는 관객이 먼저 손을 흔듭니다. 초반엔 유료 중계로 수요를 확인하고, 좌석을 채울 수 있을 때 공연장과 기념품 발주를 확정합니다.','공연 다음 날 →'],
- ['다음 곡의 첫 장면은 게임에서','팬들이 고른 앙코르 편곡의 녹음 과정을 새 모먼트로 올립니다. 공개 영상으로 들어온 사람도 나연을 처음부터 만나고, 기존 팬은 다음 약속을 잡습니다.','다시 발매일로 ↺']
+ ['다음 곡의 첫 장면은 게임에서','다음 곡 녹음실 사진을 모먼트에 올립니다. 나연과 함께한 팬은 지난 무대 이야기를 이어 가고, 노래로 처음 온 팬은 버거 매장에서 나연과 인사를 나눕니다.','다시 발매일로 ↺']
 ]
 let routeIndex=0
 function step(i){
  routeIndex=i;press('[data-route]',all('[data-route]')[i])
  const [title,text,next]=route[i];$('#release-copy').innerHTML='<h3>'+title+'</h3><p>'+text+'</p>';put('#next-route',next)
  const figure=$('.release img')
- figure.src=['../assets/nayeon/yeoul.webp','../play/cg-ep-stage.webp','../assets/nayeon/broadcast.jpg','../play/cg-s4-eaves.webp'][i]
+ figure.src=['../assets/nayeon/yeoul.webp','../play/cg-ep-stage.webp','../assets/nayeon/broadcast.png?v=stage-v6','../play/cg-s4-eaves.webp'][i]
  figure.alt=['세 멤버의 첫 싱글 시안','손인사를 건네는 세이코','소라네의 세 멤버가 선 무대','비 내리는 날 나연을 만나는 장면'][i]
  put('.release figcaption small',['소라네   /   첫 싱글 시안','사진집   /   마지막 세 장','소극장   /   앙코르','다음 이야기   /   그날의 사진'][i])
  put('.release figcaption b',['낙차','첫 손인사','한 번 더, 소라네','다시, 나연'][i])
@@ -1080,7 +1437,33 @@ function update(){
  const seatNote=missing?' 남은 좌석을 모두 팔아도 음반 '+nf(missing)+'장이 더 필요합니다.':needed?' 다른 조건이 같다면 '+nf(needed)+'석을 더 팔아야 합니다.':''
  const note=bep[2]>300?'300석이 전부 차도 공연비를 회수할 수 없습니다. 무대 규모를 줄여야 합니다.':val('#qty2')<bep[2]?'공연은 '+nf(bep[2])+'석을 예약받을 때까지 대관을 보류합니다.':val('#qty1')<bep[1]?'음반은 '+nf(bep[1])+'장이 예약될 때까지 발주를 보류합니다.':balance<0?'음반과 공연은 각각 비용을 회수했습니다.'+seatNote:'다음 곡의 예산을 정하기 전에 실제 유료 예약과 재방문을 확인합니다.'
  put('#decision',verdict+' '+note)
+ updateLift()
 }
+// 두 판매 경로의 차액은 전체 활동 손익과 따로 계산한다.
+function updateLift(){
+ const extra=(name,i)=>{
+  const el=$('#lift-'+name)
+  el.max=val('#qty'+i)
+  const count=Number(el.value),label=nf(count)+(i===1?'장':'명')
+  el.setAttribute('aria-valuetext',label); el.nextElementSibling.textContent=label
+  return count
+ }
+ const records=extra('album',1),seats=extra('seat',2)
+ const gain=(val('#qty0')*goods[0][2]-val('#fixed0')*1e4)+records*goods[1][2]+seats*goods[2][2]-Number($('#inference').value)-val('#lift-cost')*1e4
+ const need=i=>Math.ceil(-gain/goods[i][2])
+ let reason='게임을 함께 운영하는 쪽이 '+money(Math.abs(gain))+' 더 남습니다.'
+ if(gain===0)reason='두 경우의 예상 잔액이 같습니다.'
+ if(gain<0){
+  const options=[]
+  if(need(1)<=val('#qty1')-records)options.push('음반 '+nf(need(1))+'장')
+  if(need(2)<=val('#qty2')-seats)options.push('관객 '+nf(need(2))+'명')
+  const canMix=(val('#qty1')-records)*goods[1][2]+(val('#qty2')-seats)*goods[2][2]>=-gain
+  reason='게임을 운영하는 쪽이 '+money(-gain)+' 부족합니다. '+(options.length?'차이를 메우려면 위 판매량 중 '+options.join(' 또는 ')+'이 더 게임 덕분에 생겨야 합니다.':canMix?'음반과 공연 양쪽에 추가 수요가 필요합니다.':'현재 수량을 전부 게임 효과로 봐도 부족합니다.')
+ }
+ put('#lift-result',reason)
+}
+$('.lift').oninput=updateLift
+$('#lift-cost').onchange=()=>{$('#lift-cost').value=val('#lift-cost');updateLift()}
 $('.economy').oninput=update
 $('.economy').onchange=e=>{
  const n=e.target
@@ -1089,7 +1472,7 @@ $('.economy').onchange=e=>{
 }
 $('#more-fans').onclick=()=>{$('#qty1').value=630;$('#qty2').value=300;update()}
 $('#reset').onclick=()=>{
- all('.economy input').forEach(n=>n.value=n.defaultValue)
+ all('.economy input,.lift input').forEach(n=>n.value=n.defaultValue)
  $('#inference').selectedIndex=0;update()
 }
 update()
@@ -1102,8 +1485,73 @@ openModel();window.addEventListener('hashchange',openModel)
 <script>
 ;(()=>{
 // 공개 본편의 첫 주문, 야시장, 파라솔과 골목 대화를 짧게 재구성한 발췌판.
-// 세션 밖으로는 완료한 두 가지 선택만 알리고 본편의 저장 기록은 건드리지 않는다.
+// 완료한 선택 분기만 이 페이지 안에서 전달하고 본편의 저장 기록은 건드리지 않는다.
 (() => {
+function chooseStory(host) {
+  const stage = document.createElement("section");
+  stage.className = "story-picker";
+  stage.setAttribute("aria-label", "소라네 이야기 선택");
+  stage.innerHTML = `
+    <div class="sp-sheet">
+      <div class="sp-head">
+        <span class="sp-mark" aria-label="소라네"><svg viewBox="0 0 26 26" aria-hidden="true"><path fill="currentColor" d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0M22 0Q22 4 26 4Q22 4 22 8Q22 4 18 4Q22 4 22 0"/></svg>SORANE</span>
+        <span class="sp-rule"></span><span>누구를 먼저 만날까요?</span>
+      </div>
+      <div class="sp-cast">
+        <button type="button" class="sp-person" data-cast="nayeon">
+          <span class="sp-face" aria-hidden="true"></span>
+          <span class="sp-name">강나연 <small>세이코</small></span>
+          <span class="sp-story">동생들을 챙기며 살았어요. 제 꿈은 생각할 틈도 없었죠.</span>
+          <span class="sp-go">이야기 시작 <span aria-hidden="true">→</span></span>
+        </button>
+        <button type="button" class="sp-person" data-cast="mio">
+          <span class="sp-face" aria-hidden="true"></span>
+          <span class="sp-name">미오</span>
+          <span class="sp-story">반 박자 늦는 데는 이유가 있어요. 눈이 마주칠 때까지 기다리거든요.</span>
+          <span class="sp-go">미리 보기</span>
+        </button>
+        <button type="button" class="sp-person" data-cast="rika">
+          <span class="sp-face" aria-hidden="true"></span>
+          <span class="sp-name">리카</span>
+          <span class="sp-story">왜 나만 마지막 박자를 놓칠까. 오늘은 음악을 끝까지 틀어 볼래요.</span>
+          <span class="sp-go">미리 보기</span>
+        </button>
+      </div>
+      <div class="sp-info" role="status" aria-live="polite" aria-atomic="true"></div>
+    </div>`;
+  host.append(stage);
+  const status = stage.querySelector(".sp-info");
+  const samples = {
+    mio: '뒤처진 줄 알았어요. 그런데 제 눈을 보고 들어오면 마음이 놓인대요.',
+    rika: '틀리면 처음부터 다시 했어요. 오늘은 셋이서 끝까지 부르고 싶어요.'
+  };
+  for (const button of stage.querySelectorAll('[data-cast]:not([data-cast="nayeon"])')) {
+    button.dataset.story = button.querySelector('.sp-story').textContent;
+    button.setAttribute('aria-pressed','false');
+  }
+  return new Promise((resolve) => {
+    stage.addEventListener("click", (event) => {
+      const target = event.target;
+      const pick = target instanceof Element ? target.closest("button[data-cast]") : null;
+      if (!pick) return;
+      if (pick.dataset.cast === "nayeon") {
+        stage.remove();
+        resolve();
+        return;
+      }
+      const name = pick.querySelector(".sp-name").textContent;
+      const show = pick.getAttribute('aria-pressed') !== 'true';
+      for (const button of stage.querySelectorAll('[data-story]')) {
+        const active = button === pick && show;
+        button.querySelector('.sp-go').textContent = active ? '소개로 돌아가기' : '미리 보기';
+        button.querySelector('.sp-story').textContent = active ? samples[button.dataset.cast] : button.dataset.story;
+        button.setAttribute('aria-pressed', String(active));
+      }
+      status.textContent = show ? name + ' 편 미리보기입니다. 본편 체험은 강나연 편에서 할 수 있어요.' : '';
+    });
+  });
+}
+
   const host = document.getElementById('first-play');
   if (!host || host.querySelector('.ny-scene')) return;
   const base = '../assets/nayeon/intro-media/';
@@ -1165,24 +1613,30 @@ openModel();window.addEventListener('hashchange',openModel)
     dream: ['wake', '나연', '…이상하게 자꾸 들키네요. 저, 아이돌 연습생이에요.',
       '표지에 ‘안무’라고 적힌 노트를 가방에 넣고 잠시 망설인다.',
       next('어떻게 무대에 서고 싶어졌어요?', 'voice')],
-    voice: ['wake', '나연', '가게에서 우연히 본 영상이 있었어요. 다 같이 노래를 따라 부르는데… 저도 무대에 서고 싶었어요.',
-      '가방 끈을 꼭 쥐던 손이 풀린다.', next('몇 주 뒤, 나연 씨가 먼저 연락해 왔다', 'letter')],
+    voice: ['wake', '나연', '가게에 아빠랑 딸이 왔거든요. 그 애가 화면 속 가수를 가리키면서 자기도 저기 서고 싶대요.',
+      '나연 씨가 노트 귀퉁이를 매만진다.', next('아버지는 뭐라고 하셨어요?', 'father')],
+    father: ['wake', '나연', '“그럼 아빠는 맨 앞에 앉아야겠네.” …그 말이 참 부럽더라고요.',
+      '나연 씨가 잠시 말을 멈췄다가 노트를 다시 펼친다.', next('나연 씨도 그 무대에 서고 싶으셨어요?', 'tryout')],
+    tryout: ['wake', '나연', '네. 아빠 돌아가시고는 동생들한테만 물어봤거든요. 뭐 하고 싶냐고. 저한테는 그날 처음 물어봤어요.',
+      '그날 밤 찍은 영상을 다음 날 오디션에 냈다고 했다. 벌써 연습생이 된 지 반년이다.', next('몇 주 뒤, 나연 씨가 먼저 연락해 왔다', 'letter')],
     letter: ['letter', '나연', '고맙다고 해야 되는데, 이제 나 없어도 되나, 그 생각부터 들었어요.',
       '십 년간 돌본 동생이 첫 월급을 건넸다. “누나, 이제 우리 때문에 누나 인생 포기하지 마.”',
       next('그동안 힘들다는 말도 못 하셨겠어요.', 'cry'), 'envelope'],
-    cry: ['letter', '나연', '네. 오늘은… 저도 누가 좀 알아줬으면 했어요.',
-      '동생들을 챙기느라 늘 괜찮다고만 했다며 고개를 숙인다.',
+    cry: ['letter', '나연', '네. 누나 노릇 안 하면 저는 뭐가 남나 싶었어요. …이런 얘기까지 할 줄은 몰랐는데.',
+      '나연 씨가 봉투를 두 손에 포갠 채 고개를 숙인다.',
       next('말해 줘서 고마워요. 이렇게 있어요, 잠깐만.', 'turn')],
     turn: ['turn', '나연', () => memory.waited
         ? '그날 편의점에서 눈 떴을 때요. 옆에 계셔서 좋았어요. …저도 그냥 옆에 있을게요.'
         : '그날 편의점에서 저 추울까 봐 깨워 주셨잖아요. 저만 한참 얘기했네요. 오늘 하루 어떠셨어요?',
       '두어 걸음 앞서가던 나연 씨가 내 보폭에 맞춰 걷는다.',
       [['사실 오늘은 저도 조금 지쳤어요.', 'tired'], ['오늘은 그냥 이대로도 좋아요.', 'quiet']]],
-    tired: ['turn', '나연', '…오늘 하루 길었겠어요. 여기서 잠깐 쉬었다 가요.',
+    tired: ['turn', '나연', () => memory.dinner === 'corrected'
+        ? '그날 혼자 먹으면 심심하다고 하셨잖아요. 저도 오늘은 같이 먹고 싶어요. 저녁 드셨어요?'
+        : '…오늘 하루 길었겠어요. 여기서 잠깐 쉬었다 가요. 더 얘기 안 하셔도 돼요.',
       '나연 씨가 걸음을 멈추고 내 곁에 선다.'],
-    quiet: ['turn', '나연', '저도요.', '한동안 아무 말 없이 나란히 걷는다.']
+    quiet: ['turn', '나연', '그럼 저 가로등까지만 더 걸어요.', '나연 씨가 더 묻지 않는다. 한동안 아무 말 없이 나란히 걷는다.']
   };
-  const memory = { waited: false, plate: false };
+  const memory = { waited: false, plate: false, dinner: '', evening: '' };
   host.setAttribute('role', 'region');
   host.setAttribute('aria-label', '강나연, 본편의 네 장면을 엮은 선택형 시연');
   host.tabIndex = -1;
@@ -1285,10 +1739,19 @@ openModel();window.addEventListener('hashchange',openModel)
     if (old) old.remove();
     if (detail) stage.append(pic('detail', ...details[detail]));
   }
-  function focusFirst() { menu.firstElementChild?.focus({ preventScroll: true }); }
+  function focusFirst() {
+    (get('[data-cast="nayeon"]') || menu.firstElementChild)?.focus({preventScroll:true});
+  }
   function play(key, first = false) {
-    if (key === 'start') memory.waited = memory.plate = false;
-    if (['noticed', 'corrected', 'takeout'].includes(key)) memory.plate = key === 'noticed';
+    if (key === 'start') {
+      memory.waited = memory.plate = false; memory.dinner = memory.evening = ''
+      document.querySelector('#play-now').firstChild.textContent='대화 이어가기 '
+    }
+    if (['noticed', 'corrected', 'takeout'].includes(key)) {
+      memory.plate = key === 'noticed';
+      memory.dinner = key;
+    }
+    if (key === 'quiet' || key === 'tired') memory.evening = key;
     if (['waited', 'woke'].includes(key)) memory.waited = key === 'waited';
     const [scene, name, line, narration, options, detail] = story[key];
     draw(scene, detail, key);
@@ -1320,10 +1783,27 @@ openModel();window.addEventListener('hashchange',openModel)
     }
     if (!first) focusFirst();
   }
-  get('.ny-retry').onclick = () => play('start');
-  play('start', true);
+  async function pickMember() {
+    mute();
+    document.querySelector('#play-now').firstChild.textContent='강나연과 대화하기 '
+    const ready = chooseStory(host);
+    if (current) focusFirst();
+    await ready;
+    play('start', true);
+    const box = host.getBoundingClientRect();
+    if (box.top < 55 || box.bottom > innerHeight) host.scrollIntoView({block:'start',behavior:'instant'});
+    focusFirst();
+  }
+  get('.ny-retry').onclick = pickMember;
+  pickMember();
   document.addEventListener('click', e => {
     if (e.target.closest?.('a[href="#first-play"]')) requestAnimationFrame(focusFirst);
+  });
+  document.querySelector('#play-now').addEventListener('click',e=>{
+    e.preventDefault()
+    const start=get('[data-cast="nayeon"]')
+    if(start)start.click()
+    host.scrollIntoView({block:'start',behavior:'instant'});requestAnimationFrame(focusFirst)
   });
   if (location.hash === '#first-play') requestAnimationFrame(focusFirst);
 })();
