@@ -55,134 +55,18 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .v-top button:hover,.v-top a.btn:hover{border-color:var(--ink-3)}
 .v-prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--pc)}
 
-/* 표지 */
-.v-hero{position:relative;min-height:94vh;display:flex;align-items:flex-end;padding:120px clamp(16px,6vw,72px) clamp(40px,7vh,80px);
-  background:var(--shade),var(--bg-img,none) center/cover no-repeat;color:#f6f5f1;isolation:isolate}
-.v-hero .in{max-width:1080px;width:100%}
-.v-hero .kind{display:inline-flex;gap:10px;align-items:center;font:700 13px/1 "Pretendard Variable",sans-serif;color:#e9e8e3;margin:0 0 22px}
-.v-hero .kind i{width:28px;height:3px;background:var(--pc);display:inline-block}
-.v-hero h1{font:900 clamp(34px,6.4vw,84px)/1.08 "Pretendard Variable",sans-serif;letter-spacing:-.04em;margin:0 0 22px;max-width:16em;text-wrap:balance}
-.v-hero .lead{font-size:clamp(16px,1.6vw,20px);line-height:1.7;max-width:40em;color:#dedcd5;margin:0 0 34px}
-.v-facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.22)}
-.v-facts div{min-width:0}
-.v-facts dt{font-size:12.5px;color:#b9b8b2;margin:0 0 4px}
-.v-facts dd{margin:0;font:800 17px/1.35 "Pretendard Variable",sans-serif;color:#fff}
-
-/* 본문: 왼쪽 논지 줄 + 오른쪽 장면 */
-.v-wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-.v-spine{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:40px 0 24px}
-.v-spine p{font:800 12.5px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-3);margin:0 0 14px}
-.v-spine ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
-.v-spine li a{display:block;padding:9px 0 9px 16px;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:var(--ink-3);transition:color .2s,border-color .2s}
-.v-spine li a span{display:block;font:800 11.5px/1.3 "Pretendard Variable",sans-serif;letter-spacing:.02em;color:var(--accent);margin-bottom:3px}
-.v-spine li a b{display:block;font:700 13.5px/1.45 "Pretendard Variable",sans-serif}
-.v-spine li a:hover{color:var(--ink)}
-.v-spine li a[aria-current]{color:var(--ink);border-left-color:var(--pc)}
-.v-main{min-width:0}
-
-.v-beat{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--line-soft);scroll-margin-top:60px}
-.v-beat:first-child{border-top:0}
-.v-step{display:none}
-.v-beat h2{font:900 clamp(26px,3.4vw,44px)/1.22 "Pretendard Variable",sans-serif;letter-spacing:-.035em;margin:0 0 14px;max-width:22em;text-wrap:balance}
-.v-beat h2 em{font-style:normal;color:var(--accent)}
-.v-sub{font-size:17px;line-height:1.75;color:var(--ink-2);max-width:42em;margin:0 0 30px}
-.v-vis{margin:0 0 18px}
-.v-vis>img,.v-vis>video,.v-shot{width:100%;border-radius:14px;box-shadow:var(--shadow);background:var(--card)}
-.v-cap{font-size:13px;line-height:1.6;color:var(--ink-3);margin:10px 0 0}
-.v-crop{max-height:min(68vh,540px);object-fit:cover;object-position:top}
-img.zoom{cursor:zoom-in}
-.v-lb{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.88);cursor:zoom-out}
-.v-lb.on{display:flex}
-.v-lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
-.v-note{font-size:13px;color:var(--ink-3);line-height:1.65;margin:12px 0 0}
-
-/* 더 보기 ,  근거 */
 .v-more{margin:18px 0 0;border-top:1px solid var(--line-soft)}
 .v-more summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 0;font:700 14px/1.4 "Pretendard Variable",sans-serif;color:var(--ink-2)}
 .v-more summary::-webkit-details-marker{display:none}
 .v-more summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);transition:transform .2s}
-.v-more[open] summary::before{transform:rotate(45deg)}
+.v-more[open]>summary::before{transform:rotate(45deg)}
 .v-more .in{padding:0 0 18px;color:var(--ink-2);font-size:15px}
 .v-more .in p{margin:0 0 10px}
-
-/* 장면 부품 */
-.v-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.v-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.v-panel{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow)}
-.v-panel h3{font:800 15px/1.4 "Pretendard Variable",sans-serif;margin:0 0 12px;color:var(--ink-2)}
-.v-quote{margin:0;padding:6px 0 6px 0;font:700 clamp(18px,2vw,23px)/1.6 "Pretendard Variable",sans-serif;letter-spacing:-.015em}
-.v-quote footer{font:500 13px/1.5 "Pretendard Variable",sans-serif;color:var(--ink-3);margin-top:12px}
-.v-flow{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;counter-reset:f}
-.v-flow>div{position:relative;padding:18px 22px 18px 0}
-.v-flow>div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--on-pc);font:800 13px/1 "Pretendard Variable",sans-serif;margin-bottom:12px}
-.v-flow>div:not(:last-child)::after{content:"";position:absolute;top:32px;left:36px;right:8px;height:1px;background:var(--line)}
-.v-flow b{display:block;font:800 16px/1.4 "Pretendard Variable",sans-serif;margin-bottom:4px}
-.v-flow span{font-size:13.5px;color:var(--ink-3);line-height:1.55;display:block}
-.v-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
-.v-chips li{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:700 14.5px/1.3 "Pretendard Variable",sans-serif}
-.v-chips li.on{background:var(--pc);color:var(--on-pc);border-color:transparent}
-
-/* 토글: <div class="v-seg" data-for="id"><button data-v="a">…</button></div> → #id[data-v="a"] */
-.v-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card2);border:1px solid var(--line-soft);margin:0 0 16px}
-.v-seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:700 13.5px/1 "Pretendard Variable",sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
-.v-seg button[aria-pressed="true"]{background:var(--pc);color:var(--on-pc)}
-[data-v] [data-show]{display:none}
-[data-v="a"] [data-show~="a"],[data-v="b"] [data-show~="b"],[data-v="c"] [data-show~="c"],[data-v="d"] [data-show~="d"]{display:revert}
-
-/* 막대: <div class="v-bars"><div class="r"><span class="l">이름</span><span class="t"><i style="--a:60%;--b:40%"></i></span><b>값</b></div></div> */
-.v-bars .r{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) auto;gap:14px;align-items:center;margin:10px 0}
-.v-bars .l{font-size:14px;color:var(--ink-2);line-height:1.4}
-.v-bars .t{height:30px;border-radius:6px;background:var(--card2);overflow:hidden;display:flex;gap:2px}
-.v-bars .t i{display:flex;align-items:center;height:100%;width:var(--a,0%);background:var(--pc);border-radius:5px;font:800 12.5px/1 "Pretendard Variable",sans-serif;color:var(--on-pc);padding:0 10px;white-space:nowrap;overflow:hidden;transition:width .8s cubic-bezier(.16,1,.3,1)}
-.v-bars .t i.dim{background:color-mix(in srgb,var(--ink) 22%,var(--card2));color:var(--ink)}
-[data-v="b"] .v-bars .t i{width:var(--b,var(--a,0%))}
-[data-v="c"] .v-bars .t i{width:var(--c,var(--a,0%))}
-.v-bars b{font:900 16px/1 "Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
-.v-big{font:900 clamp(48px,8vw,96px)/1 "Pretendard Variable",sans-serif;letter-spacing:-.04em;color:var(--accent);margin:4px 0 6px;font-variant-numeric:tabular-nums}
-
-/* 댓글 ,  대화 */
-.v-thread{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.v-thread li{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:16px 20px}
-.v-thread li.me{background:color-mix(in srgb,var(--pc) 13%,var(--card))}
-.v-thread .who{display:flex;gap:10px;align-items:baseline;font:800 13.5px/1.3 "Pretendard Variable",sans-serif;margin-bottom:6px}
-.v-thread .who em{font-style:normal;font-weight:700;color:var(--accent)}
-.v-thread .who time{font-weight:500;color:var(--ink-3);font-size:12.5px;margin-left:auto}
-.v-thread p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.7}
-
-/* 마무리 ,  면접 질문 */
-.v-qa{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--line-soft)}
-.v-qa h2{font:900 clamp(22px,2.6vw,32px)/1.3 "Pretendard Variable",sans-serif;letter-spacing:-.03em;margin:0 0 8px}
-.v-qa ol{margin:24px 0 0;padding:0;list-style:none;counter-reset:q;display:grid;gap:2px}
-.v-qa li{counter-increment:q;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line-soft);font:700 16px/1.6 "Pretendard Variable",sans-serif}
-.v-qa li::before{content:"Q" counter(q);color:var(--accent);font:800 13px/1.9 "Pretendard Variable",sans-serif}
 .v-foot{max-width:1280px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 80px;display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line-soft)}
 .v-foot a{display:inline-flex;flex-direction:column;gap:2px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;min-width:200px;flex:1}
 .v-foot a small{font-size:12px;color:var(--ink-3)}
 .v-foot a b{font:800 15px/1.4 "Pretendard Variable",sans-serif}
 .v-foot a:hover{border-color:var(--pc)}
-
-@media (max-width:1040px){
-  .v-wrap{grid-template-columns:minmax(0,1fr)}
-  .v-spine{position:sticky;top:56px;z-index:20;max-height:none;padding:10px 0;margin:0 calc(-1*clamp(16px,4vw,40px));padding-inline:clamp(16px,4vw,40px);
-    background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-soft);overflow-x:auto}
-  .v-spine p{display:none}
-  .v-spine ol{display:flex;gap:6px;border:0;width:max-content}
-  .v-spine li a{border:1px solid var(--line);border-radius:999px;padding:7px 12px;margin:0}
-  .v-spine li a b{display:none}
-  .v-spine li a span{margin:0;color:inherit}
-  .v-spine li a[aria-current]{background:var(--pc);color:var(--on-pc);border-color:transparent}
-  .v-two,.v-three{grid-template-columns:minmax(0,1fr)}
-  .v-flow{grid-template-columns:minmax(0,1fr)}
-  .v-flow>div{padding:12px 0 12px 44px}
-  .v-flow>div::before{position:absolute;left:0;top:12px}
-  .v-flow>div:not(:last-child)::after{left:13px;top:44px;bottom:-12px;right:auto;width:1px;height:auto}
-}
-@media (max-width:560px){
-  .v-bars .r{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
-  .v-bars .l{grid-column:1/-1}
-  .v-top .now{display:none}
-  .v-hero{min-height:88vh}
-}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
 </style>
@@ -190,14 +74,7 @@ img.zoom{cursor:zoom-in}
 <link rel="stylesheet" href="../assets/pm.css?sorane=1">
 <style>
 [hidden]{display:none!important}
-#begin,#model,#first-play,#stage,#revenue{scroll-margin-top:88px}
-.pm-case .ny-title{grid-template-columns:minmax(310px,.78fr) minmax(0,1.22fr);max-width:1360px;gap:clamp(28px,4vw,68px);padding-block:106px 58px}
-.pm-case .ny-title h1{font-size:clamp(38px,4vw,58px);line-height:1.14}
-.ny-title .title-copy>p+p:not(.ny-credits){margin-top:12px}
-.pm-case .v-wrap{max-width:1330px;grid-template-columns:232px minmax(0,1fr)}
 .v-spine p a{text-decoration:none}
-.v-main section{--depth:color-mix(in srgb,var(--accent) 9%,var(--bg));--gap:clamp(20px,3vw,42px)}
-.v-main .v-beat{padding-block:68px}
 .v-main .v-beat h2{font-weight:780}
 .v-main figure{margin:0}
 .v-main button,.v-main select,.v-main input{font:inherit;color:inherit;cursor:pointer}
@@ -208,7 +85,6 @@ img.zoom{cursor:zoom-in}
 .v-main .walk{font-size:15px;text-align:left}
 .v-main .walk:hover{text-decoration:underline;text-underline-offset:5px}
 .v-main q{display:block;font-weight:670;font-size:clamp(18px,1.62vw,23px);line-height:1.51;letter-spacing:-.025em;quotes:'“' '”'}
-.v-main .take{max-width:46em;margin:24px 0 4px;font-size:17px}
 .v-more summary{line-height:1.6;min-height:54px}
 .v-more summary:before{flex-shrink:0}
 .simple{margin:14px 0}
@@ -216,22 +92,13 @@ img.zoom{cursor:zoom-in}
 .simple dt{font-weight:680;color:var(--ink)}
 .simple dd{margin:0}
 .echo,.market{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
-.echo img{aspect-ratio:2.04;object-fit:cover;width:100%;border-radius:7px}
-.echo small{display:block;margin:15px 0 8px}
 .twoway,.post-dots,.route,.tabs{display:flex;align-items:stretch;gap:8px}
 .twoway button,.mini-actions button{border-radius:6px;border:1px solid var(--line);padding:12px 14px;text-align:center}
 .twoway button[aria-pressed=true],.mini-actions .solid{color:var(--bg);background:var(--accent);border-color:transparent}
 .twoway button[aria-pressed=true]:hover,.mini-actions .solid:hover{background:var(--ink);color:var(--bg)}
 .mirror,.park,.release,.finish,.moment-wrap{display:grid;align-items:center;gap:var(--gap);margin-top:26px;grid-template-columns:minmax(0,40%) minmax(0,1fr)}
-.mirror figure,.release figure{position:relative;isolation:isolate;overflow:hidden;border-radius:8px}
-.mirror img,.release img{width:100%;object-fit:cover;aspect-ratio:1.15}
-.mirror figcaption,.release figcaption{position:absolute;inset:auto 0 0;padding:48px 18px 15px;font-size:15px;color:white;background:linear-gradient(transparent,rgba(4,9,21,.92));line-height:1.6;text-shadow:0 1px 4px #131a29}
-.v-main .inside h3,.v-main .release h3,.v-main .messages h3{margin:17px 0 6px;font-size:clamp(19px,1.84vw,25px)}
-.v-main :is(.inside,.release,.messages) p{margin:8px 0}
-.route,.tabs{gap:0;border-bottom:1px solid var(--line)}
 .route button,.tabs button,.post-dots button{flex:1;min-width:0;text-align:center;color:var(--ink-3)}
 .route button[aria-pressed=true],.tabs button[aria-pressed=true],.post-dots button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px currentColor}
-#reflection{min-height:134px}
 .market{gap:var(--gap);padding-block:28px;border-block:1px solid var(--line)}
 .v-main .market h3{font-size:18px;margin:0 0 20px}
 .market p{font-size:15px;line-height:1.65;margin:13px 0 3px}
@@ -244,10 +111,6 @@ img.zoom{cursor:zoom-in}
 .albumdata a{font-size:14px;display:flex;align-items:baseline;justify-content:space-between;gap:5px;color:var(--ink-2);text-decoration:none;margin-top:5px}
 .albumdata strong{font-size:clamp(18px,1.68vw,24px);font-weight:710;line-height:1.4;font-variant-numeric:tabular-nums}
 .albumdata a:hover strong{color:var(--accent)}
-.bridge{margin:22px 0}
-.bridge div{display:grid;grid-template-columns:1fr 1.15fr auto 1.35fr auto 1.35fr;align-items:center;gap:8px;padding:15px 12px;text-align:center;font-size:15px;color:var(--ink-2);line-height:1.5}
-.bridge div+div{background:var(--depth);font-weight:660;color:var(--accent)}
-.steps i,.bridge i{font-style:normal;opacity:.68}
 .moment-wrap{grid-template-columns:minmax(240px,338px) minmax(0,1fr);background:var(--bg2);padding:clamp(16px,3vw,40px);border-radius:10px}
 .post{margin:auto;border:1px solid var(--line);border-radius:18px;max-width:340px;background:var(--card);overflow:hidden}
 .post-head,.notify,.post-air,.cue-intro,.ny-movie figcaption,.calc-end,.steps{display:flex;align-items:center;gap:12px}
@@ -266,32 +129,6 @@ img.zoom{cursor:zoom-in}
 .texts>div{max-width:85%;padding:13px 18px;border-radius:14px}
 .out{align-self:end;background:#fce178;color:#302626}
 .incoming{align-self:start;background:var(--card2)}
-.park{grid-template-columns:1fr 1fr}
-.park img{width:100%;aspect-ratio:1.59;object-fit:cover;border-radius:8px}
-.park q,.finish q{margin:8px 0}
-.park p,.finish p{margin:8px 0;font-size:15px}
-.steps{justify-content:space-around;margin:28px 0 15px;line-height:1.4;font-size:14px;font-weight:650;color:var(--ink-2);text-align:center}
-#show{width:100%;border-radius:7px;background:#060913}
-.ny-movie figcaption,.cue-intro,.post-air,.calc-end{justify-content:space-between;flex-wrap:wrap}
-.ny-movie figcaption,.cue-intro{font-size:14px;color:var(--ink-2);margin:12px 0}
-.cue-intro{margin-top:30px}
-.v-main .ny-cuts button{padding:15px 12px;text-align:left}
-.v-main .ny-cuts button:hover,.v-main .ny-cuts button.is-current{background:var(--depth)}
-.ny-cuts button span{color:var(--ink-2);font-size:14px;line-height:1.55;font-weight:450}
-.post-air{padding:16px 20px;background:var(--bg2);border-radius:6px}
-.post-air.lit{background:var(--depth)}
-.notify{flex:1;min-width:200px}
-.notify strong{display:block;line-height:1.5}
-#night{max-width:100%}
-.release img{aspect-ratio:1.27}
-.v-main .ny-cuts button time{margin-right:10px}
-.ny-cuts button:before{content:'';display:inline-block;width:41px;height:41px;border-radius:50%;background:url(../assets/nayeon/yeoul.webp) no-repeat;background-size:455%;vertical-align:middle;margin-right:9px}
-.ny-cuts [data-at="32.4"]:before{background-position:14% 33%}
-.ny-cuts [data-at="34.6"]:before{background-position:88% 33%}
-.ny-cuts [data-at="35.9"]:before{background-position:50% 32%}
-.release figcaption b,.release figcaption small{display:block;color:white}
-.release figcaption b{font-size:29px}
-.release audio{margin:10px 0 0;display:block;width:100%;height:40px}
 .kpis,.srow,.calc-head{display:grid;gap:16px;align-items:center;grid-template-columns:1fr 1fr 1fr}
 .economy{font-variant-numeric:tabular-nums;padding-block:19px}
 .kpis{font-size:14px;color:var(--ink-2)}
@@ -321,92 +158,26 @@ img.zoom{cursor:zoom-in}
 .cost-edit input{margin-left:auto}
 .cost-edit+p{margin-top:20px!important}
 #decision{padding:17px 22px;background:var(--depth);font-weight:610;color:var(--ink);margin:0}
-.finish{grid-template-columns:195px 1fr;padding-top:30px;border-top:1px solid var(--line);margin:32px 0}
-.finish .winter{border-radius:8px}
-@media(max-width:1100px){
- .pm-case .ny-title{grid-template-columns: .8fr 1.2fr;gap:22px}
- .pm-case .v-wrap{grid-template-columns:194px minmax(0,1fr)}
- .srow label small{display:block;margin-left:15px}
-}
-@media(max-width:1040px){
- .pm-case .v-wrap{grid-template-columns:minmax(0,1fr)}
- .pm-case .v-beat,#model,#stage{scroll-margin-top:116px}
- .v-main .v-beat{padding-block:46px}
- .pm-case .ny-title{padding-top:84px;gap:21px}
- .pm-case .v-spine{padding-top:10px}
-}
-@media(max-width:830px){
- .pm-case .ny-title{grid-template-columns:minmax(0,1fr);padding-block:83px 37px}
- .title-copy>p:not(.pm-label){max-width:38em}
- .pm-case .ny-title h1{font-size:38px;margin-bottom:14px}
- .pm-case .ny-title h1 br{display:none}
-
- .pm-case .ny-title h1{white-space:normal}
- .ny-title .title-copy>p+p:not(.ny-credits){margin-top:8px}
- .title-copy>p.ny-credits{margin-top:10px}
- .market{gap:26px}
- .moment-wrap{grid-template-columns:42% 1fr}
- .srow,.calc-head{grid-template-columns:1fr 1.5fr 1fr}
- .srow label small{display:block;margin-left:17px}
-}
-@media(max-width:660px){
- .ny-cuts button:before{width:39px;height:39px;float:left;margin-top:4px}
- .ny-cuts button span{margin-left:48px}
- .pm-case .ny-title h1 br{display:inline}
- .pm-case .ny-title h1{font-size:clamp(32px,8.5vw,39px);line-height:1.16}
- .pm-case .v-top .now{display:none}
- .pm-case .v-beat h2{font-size:clamp(24px,6vw,31px);line-height:1.32}
- .pm-case .v-beat .take{font-size:16px}
- .echo,.market,.moment-wrap,.mirror,.park,.release{grid-template-columns:minmax(0,1fr)}
- .echo img,.park img{aspect-ratio:2.3}
- .mirror img,.release img{aspect-ratio:1.76}
- .twoway button{flex:1;padding-inline:5px}
- .echo,.market{gap:26px}
- .market{padding-top:20px}
- .bridge div{grid-template-columns:1fr auto 1.2fr auto 1fr;font-size:13px;line-height:1.45;gap:5px;padding:12px 4px}
- .bridge div b{grid-column:1/-1}
- .simple>div{grid-template-columns:1fr;gap:3px}
- #reflection{min-height:0}
- .post{max-width:305px}
- .post .winter{aspect-ratio:1}
- .moment-wrap{padding:16px 13px}
- .memo img{width:70px}
- .v-main .memo{font-size:15px;gap:10px}
- .steps{gap:4px;font-size:12px}
- .ny-cuts{display:block}
- .v-main .ny-cuts button{display:block;width:100%;padding:12px 4px;border-bottom:1px solid var(--line-soft)}
- .ny-cuts button span{display:block;font-size:14px}
- .ny-movie figcaption,.cue-intro{gap:2px 12px;font-size:13px}
- .post-air{padding:12px 14px;gap:3px}
- .cue-intro{margin-top:22px}
- .route button{font-size:14px}
- .kpis{grid-template-columns:1fr 1fr;gap:12px}
- .kpis>div:last-child{display:flex;grid-column:1/-1;justify-content:space-between;align-items:center}
- .kpis b{font-size:clamp(18px,5vw,23px)}
- .kpis>div:last-child b{font-size:17px}
- .srow{grid-template-columns:auto 1fr;padding:12px 0;gap:0;font-size:15px}
- .srow b{grid-column:2;grid-row:1}
- .srow label small{display:inline;margin:0 0 0 7px}
- .sell{grid-column:1/-1}
- .calc-head{display:none}
- .calc-end,.calc-end label{gap:7px}
- .calc-end label{width:100%;justify-content:space-between}
- .economy select{max-width:70%}
- .cost-edit{grid-template-columns:1fr;gap:0}
- .cost-edit small{padding:0 0 12px}
- .finish{grid-template-columns:90px 1fr;gap:14px;align-items:start}
- .finish q{font-size:17px}
- .finish p{font-size:14px}
- .finish .pm-under{font-size:14px}
-}
-@media(max-width:355px){
- .post-dots button,.route button,.tabs button,.mini-actions button,.twoway button{font-size:13px}
- .memo img{width:60px}
- .economy input[type=number]{width:76px}
- .finish{grid-template-columns:1fr}
- .finish .winter{max-width:165px}
-}
-
+.listening{margin:23px 0;padding:20px 26px;background:var(--bg2);border-radius:8px}
+.session-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#club-talk{border-block:1px solid var(--line);margin:14px 0;padding:9px 0;line-height:1.55;font-size:16px}
+#club-talk>div{display:grid;grid-template-columns:74px auto;padding:6px 0}
+#club-talk b{color:var(--accent);font-size:.95em}
+#club-talk span{color:var(--ink-2)}
+#club-choices{flex-wrap:wrap}
+#club-choices button{font-size:15px;padding:10px 16px}
+#club-choices button:hover{border-color:var(--accent)}
+.geoje{display:grid;grid-template-columns:.92fr 1.08fr;gap:36px;padding-block:24px;border-block:1px solid var(--line)}
+.geoje q{font-size:clamp(30px,3vw,42px);margin:16px 0 8px;letter-spacing:-.05em;color:var(--accent)}
+.geoje>div+div a{display:block;margin-top:16px;font-size:15px;text-decoration:none;color:var(--ink-2);line-height:1.6}
+.geoje a b{display:block;font-size:17px;margin-bottom:5px;line-height:1.55}
+.geoje a:hover b{color:var(--accent)}
+.lift{border-top:1px solid var(--line);margin-top:30px;font-variant-numeric:tabular-nums}
+.lift-row{display:grid;grid-template-columns:90px minmax(80px,1fr) 80px;align-items:center;gap:10px;margin:6px 0;font-size:16px}
+.lift-row output{text-align:right}
+.lift input[type=range]{width:100%;accent-color:var(--accent);height:36px;margin:0}
+.lift input[type=number]{background:var(--bg2);border:1px solid var(--line);padding:9px;width:100px;text-align:right;border-radius:5px;margin-inline:6px}
+#lift-result{padding:15px 19px;background:var(--depth);font-weight:600;border-radius:5px}
 /* 한 사진 위의 세 사람. 작은 화면에서는 얼굴 아래로 선택지를 내린다. */
 
 .story-picker {
@@ -456,7 +227,7 @@ img.zoom{cursor:zoom-in}
   grid-column:2; color:white; background:linear-gradient(transparent 45%,#18294122 60%,#26375685);
 }
 .story-picker .sp-face {height:36cqi;display:block}
-.story-picker .sp-name {display:block;font-size:clamp(22px,3.1cqi,44px);line-height:1.32;font-weight:800;letter-spacing:-.04em;text-shadow:0 2px 8px #0b132ad4}
+.story-picker .sp-name {display:block;font-size:clamp(22px,3.1cqi,44px);line-height:1.32;font-weight:800;letter-spacing:-.04em;text-shadow:0 2px 8px #000b}
 .story-picker .sp-name small {color:var(--sp-gold);font-size:.55em; font-weight:500;letter-spacing:0;vertical-align:.17em}
 .story-picker .sp-story {
   display:block; font-size:clamp(14px,1.38cqi,21px); text-wrap:balance;
@@ -506,8 +277,8 @@ img.zoom{cursor:zoom-in}
   .story-picker .sp-story {text-wrap:balance}
 }
 
-#first-play .story-picker {min-height:0;font-family:var(--portfolio-font)}
-#first-play:has(.story-picker)>:not(.story-picker){display:none}
+#extended .story-picker {min-height:0;font-family:var(--portfolio-font)}
+#extended:has(.story-picker)>:not(.story-picker){display:none}
 .pm-case .kc{display:inline-block;max-width:100%}
 .pm-case .story-note{max-width:46em;margin:10px 0 18px}
 .pm-case .story-note+.take{margin-top:12px}
@@ -515,7 +286,7 @@ img.zoom{cursor:zoom-in}
 .pm-case .source-links{display:flex;flex-wrap:wrap;gap:6px 18px}
 .pm-case .song-line{font-size:clamp(21px,2.4vw,30px);color:var(--accent);margin-top:26px}
 .pm-case .post-air .notify {min-width:0}
-#first-play {
+#extended {
   container-type:inline-size;
   position:relative;
   isolation:isolate;
@@ -533,10 +304,10 @@ img.zoom{cursor:zoom-in}
   word-break:keep-all;
   overflow-wrap:anywhere;
   scroll-margin-top:88px;
-  box-shadow:0 10px 28px #05071226;
+  box-shadow:0 10px 28px #0002;
 }
-#first-play *,#first-play *::before,#first-play *::after{box-sizing:border-box}
-#first-play button:not(.sp-person),#first-play a {
+#extended *,#extended *::before,#extended *::after{box-sizing:border-box}
+#extended button:not(.sp-person),#extended a {
   padding:0;
   display:flex;
   align-items:center;
@@ -553,28 +324,28 @@ img.zoom{cursor:zoom-in}
   -webkit-tap-highlight-color:transparent;
   touch-action:manipulation;
 }
-#first-play :is(a,button):focus-visible{outline:3px solid #ffcf7c;outline-offset:2px}
-#first-play .ny-scene{position:relative;height:clamp(292px,45cqw,320px);overflow:hidden}
-#first-play .ny-frame,#first-play .ny-frame::after{position:absolute;inset:0}
-#first-play .ny-frame{background:#212333;overflow:hidden}
-#first-play .ny-frame::after {
+#extended :is(a,button):focus-visible{outline:3px solid #ffcf7c;outline-offset:2px}
+#extended .ny-scene{position:relative;height:clamp(292px,45cqw,320px);overflow:hidden}
+#extended .ny-frame,#extended .ny-frame::after{position:absolute;inset:0}
+#extended .ny-frame{background:#212333;overflow:hidden}
+#extended .ny-frame::after {
   content:'';
   background:linear-gradient(180deg,#0d142657,transparent 29%,transparent 64%,#12162257 82%,#121622 100%);
   pointer-events:none;
 }
-#first-play .ny-frame img{position:absolute;display:block;border:none;max-width:none;max-height:none;border-radius:0;pointer-events:none}
-#first-play .ny-frame .ny-image{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
-#first-play .ny-frame .ny-actor{position:absolute;top:4%;left:50%;height:295%;aspect-ratio:2/3;transform:translateX(-50%)}
-#first-play .ny-actor .ny-person{inset:0;width:100%;height:100%}
-#first-play .ny-frame[data-scene="shop"] .ny-actor{height:139%;top:2%}
-#first-play .ny-frame[data-scene="er"] .ny-actor{height:155%;top:2%}
+#extended .ny-frame img{position:absolute;display:block;border:none;max-width:none;max-height:none;border-radius:0;pointer-events:none}
+#extended .ny-frame .ny-image{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+#extended .ny-frame .ny-actor{position:absolute;top:4%;left:50%;height:295%;aspect-ratio:2/3;transform:translateX(-50%)}
+#extended .ny-actor .ny-person{inset:0;width:100%;height:100%}
+#extended .ny-frame[data-scene="shop"] .ny-actor{height:139%;top:2%}
+#extended .ny-frame[data-scene="er"] .ny-actor{height:155%;top:2%}
 /* 원본 uniform-title/set.json의 표정 레이어와 동일한 기준점 */
-#first-play .ny-actor :is(.ny-half,.ny-closed){left:36.133%;top:26.432%;width:28.125%;height:6.901%;opacity:0}
-#first-play .ny-actor .ny-mouth{left:43.945%;top:34.375%;width:14.258%;height:5.859%;opacity:0}
-#first-play .ny-smile .ny-mouth{opacity:1}
-#first-play .ny-frame.ny-dusk .ny-image{filter:brightness(.62)}
-#first-play .ny-frame.ny-dusk .ny-actor{transform:translateX(-50%) scale(.89);transform-origin:50% 35%}
-#first-play .ny-frame .ny-detail {
+#extended .ny-actor :is(.ny-half,.ny-closed){left:36.133%;top:26.432%;width:28.125%;height:6.901%;opacity:0}
+#extended .ny-actor .ny-mouth{left:43.945%;top:34.375%;width:14.258%;height:5.859%;opacity:0}
+#extended .ny-smile .ny-mouth{opacity:1}
+#extended .ny-frame.ny-dusk .ny-image{filter:brightness(.62)}
+#extended .ny-frame.ny-dusk .ny-actor{transform:translateX(-50%) scale(.89);transform-origin:50% 35%}
+#extended .ny-frame .ny-detail {
   width:clamp(76px,19cqw,123px);
   height:auto;
   aspect-ratio:1;
@@ -584,9 +355,9 @@ img.zoom{cursor:zoom-in}
   object-fit:cover;
   border-radius:8px;
   border:2px solid #fffaefdd;
-  box-shadow:0 4px 20px #18233960;
+  box-shadow:0 4px 20px #0006;
 }
-#first-play .ny-top {
+#extended .ny-top {
   position:absolute;
   inset:0 0 auto;
   display:flex;
@@ -594,7 +365,7 @@ img.zoom{cursor:zoom-in}
   align-items:start;
   padding:13px 15px;
 }
-#first-play .ny-place {
+#extended .ny-place {
   padding:7px 11px;
   background:#0b0d1cbe;
   border-radius:7px;
@@ -605,23 +376,23 @@ img.zoom{cursor:zoom-in}
   color:white;
   font-size:14px;
 }
-#first-play .ny-when{font-size:13px;color:#eee9ec}
-#first-play .ny-pads{display:flex;gap:4px}
-#first-play .ny-pads button{background:#0b0d1cbe;width:40px;height:40px;border-radius:50%;justify-content:center}
-#first-play .ny-pads svg{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
-#first-play .ny-tone[aria-pressed="true"]{color:#ffe8bd}
-#first-play .ny-tone[aria-pressed="true"] .ny-off,#first-play .ny-tone[aria-pressed="false"] .ny-on{display:none}
-#first-play .ny-script {
+#extended .ny-when{font-size:13px;color:#eee9ec}
+#extended .ny-pads{display:flex;gap:4px}
+#extended .ny-pads button{background:#0b0d1cbe;width:40px;height:40px;border-radius:50%;justify-content:center}
+#extended .ny-pads svg{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#extended .ny-tone[aria-pressed="true"]{color:#ffe8bd}
+#extended .ny-tone[aria-pressed="true"] .ny-off,#extended .ny-tone[aria-pressed="false"] .ny-on{display:none}
+#extended .ny-script {
   position:relative;
   margin:-23px 0 0;
   padding:0 clamp(18px,4.2cqw,32px) 14px;
 }
-#first-play .ny-speaker{display:block;font-weight:700;color:#ffd5bf;font-size:14px;line-height:1.5;text-shadow:0 1px 4px #050712}
-#first-play .ny-line{font-weight:600;font-size:clamp(18px,3.05cqw,21px);line-height:1.45;text-wrap:pretty;margin:4px 0}
-#first-play .ny-narrative{font-size:clamp(14px,2.4cqw,15.5px);color:#bfc5d2;line-height:1.52;text-wrap:pretty}
-#first-play .ny-options{display:grid;gap:7px;padding:0 clamp(13px,3.25cqw,25px) 19px;min-height:116px;align-content:start}
-#first-play .ny-options:has(:only-child){align-content:center}
-#first-play .ny-options :is(a,button) {
+#extended .ny-speaker{display:block;font-weight:700;color:#ffd5bf;font-size:14px;line-height:1.5;text-shadow:0 1px 4px #000}
+#extended .ny-line{font-weight:600;font-size:clamp(18px,3.05cqw,21px);line-height:1.45;text-wrap:pretty;margin:4px 0}
+#extended .ny-narrative{font-size:clamp(14px,2.4cqw,15.5px);color:#bfc5d2;line-height:1.52;text-wrap:pretty}
+#extended .ny-options{display:grid;gap:7px;padding:0 clamp(13px,3.25cqw,25px) 19px;min-height:116px;align-content:start}
+#extended .ny-options:has(:only-child){align-content:center}
+#extended .ny-options :is(a,button) {
   position:relative;
   background:#232937;
   border:1px solid #3a4151;
@@ -633,7 +404,7 @@ img.zoom{cursor:zoom-in}
   font-weight:550;
   text-wrap:pretty;
 }
-#first-play .ny-options :is(a,button)::after {
+#extended .ny-options :is(a,button)::after {
   content:'';
   position:absolute;
   right:19px;
@@ -642,172 +413,491 @@ img.zoom{cursor:zoom-in}
   border-width:1.6px 1.6px 0 0;
   transform:rotate(45deg);
 }
-#first-play .ny-options .ny-forward{background:#303749}
-#first-play .ny-options a.ny-forward{color:#241c22;background:#ffdaca;border-color:#ffdaca}
-#first-play .ny-options a.ny-forward::after{border-color:currentColor}
+#extended .ny-options .ny-forward{background:#303749}
+#extended .ny-options a.ny-forward{color:#241c22;background:#ffdaca;border-color:#ffdaca}
+#extended .ny-options a.ny-forward::after{border-color:currentColor}
 @media(hover:hover) {
-  #first-play .ny-options :is(a,button):hover{background:#3d4357;border-color:#e5c3b8;color:#fff}
-  #first-play .ny-pads button:hover{background:#13182d}
+  #extended .ny-options :is(a,button):hover{background:#3d4357;border-color:#e5c3b8;color:#fff}
+  #extended .ny-pads button:hover{background:#13182d}
 }
 @container (max-width:510px){
-  #first-play .ny-scene{height:clamp(215px,63cqw,270px)}
-  #first-play .ny-place{flex-direction:column;align-items:flex-start;padding:5px 8px;font-size:13px}
-  #first-play .ny-when{font-size:11.5px}
-  #first-play .ny-top{padding:9px}
-  #first-play .ny-frame .ny-detail{width:clamp(65px,21cqw,87px);bottom:7%;right:3%}
-  #first-play .ny-options:has(:only-child){min-height:88px}
-  #first-play .ny-options :is(a,button){padding:10px 28px 10px 12px;text-wrap:balance}
-  #first-play .ny-options :is(a,button)::after{right:13px}
-  #first-play .ny-script{margin-top:-19px}
-  #first-play .ny-line,#first-play .ny-narrative{text-wrap:balance}
+  #extended .ny-scene{height:clamp(215px,63cqw,270px)}
+  #extended .ny-place{flex-direction:column;align-items:flex-start;padding:5px 8px;font-size:13px}
+  #extended .ny-when{font-size:11.5px}
+  #extended .ny-top{padding:9px}
+  #extended .ny-frame .ny-detail{width:clamp(65px,21cqw,87px);bottom:7%;right:3%}
+  #extended .ny-options:has(:only-child){min-height:88px}
+  #extended .ny-options :is(a,button){padding:10px 28px 10px 12px;text-wrap:balance}
+  #extended .ny-options :is(a,button)::after{right:13px}
+  #extended .ny-script{margin-top:-19px}
+  #extended .ny-line,#extended .ny-narrative{text-wrap:balance}
 }
 @container (max-width:370px){
-  #first-play .ny-pads{flex-direction:column}
-  #first-play .ny-script{padding-inline:15px}
-  #first-play .ny-options{padding-inline:10px}
-  #first-play .ny-place{max-width:82px}
+  #extended .ny-pads{flex-direction:column}
+  #extended .ny-script{padding-inline:15px}
+  #extended .ny-options{padding-inline:10px}
+  #extended .ny-place{max-width:82px}
 }
 @media(prefers-reduced-motion:no-preference) {
-  #first-play .ny-actor,#first-play .ny-detail,#first-play .ny-script .ny-line{animation:ny-intro-appear .2s ease-out}
-  #first-play .ny-actor .ny-half{animation:ny-intro-lids 4.8s steps(1) infinite}
-  #first-play .ny-actor .ny-closed{animation:ny-intro-blink 4.8s steps(1) infinite}
-  #first-play .ny-actor .ny-mouth{transition:opacity .2s}
+  #extended .ny-actor,#extended .ny-detail,#extended .ny-script .ny-line{animation:ny-intro-appear .2s ease-out}
+  #extended .ny-actor .ny-half{animation:ny-intro-lids 4.8s steps(1) infinite}
+  #extended .ny-actor .ny-closed{animation:ny-intro-blink 4.8s steps(1) infinite}
+  #extended .ny-actor .ny-mouth{transition:opacity .2s}
 }
 @keyframes ny-intro-appear{from{opacity:.2}to{opacity:1}}
 @keyframes ny-intro-lids{0%,49.1%,51.8%,100%{opacity:0}48.2%,50.9%{opacity:1}}
 @keyframes ny-intro-blink{0%,50.9%,100%{opacity:0}49.1%{opacity:1}}
+#extended [data-cast][aria-pressed=true]{background:linear-gradient(transparent 36%,#203354 80%);color:#fff}
+#extended [aria-pressed=true] .sp-go{color:var(--sp-gold)}
 
+:root{--measure:min(1080px,88vw)}
+.inner{width:var(--measure);margin-inline:auto}
+:where([id],details){scroll-margin-top:76px}
+.v-main{min-width:0}
+.v-main :where(h2,h3,p){margin:0;letter-spacing:-.025em}
+.v-main :where(h2,h3,p):not(#extended *){text-wrap:pretty}
+.v-main h2{font:750 clamp(30px,3.3vw,45px)/1.25 var(--portfolio-font);letter-spacing:-.045em}
+.v-main h3{font-size:clamp(21px,2.1vw,30px);line-height:1.35;letter-spacing:-.04em}
+.v-main p{font-size:clamp(16px,1.3vw,18px);line-height:1.68;color:var(--ink-2)}
+.v-main strong{color:var(--ink);font-weight:670}
+.v-main button{letter-spacing:-.013em}
+.v-main .v-more{border-color:var(--line);margin-top:0}
+.v-main .v-more>summary{padding-block:16px;font-weight:610;font-size:16px;line-height:1.5}
+.v-main .v-more>summary:hover{color:var(--accent)}
+.v-main .v-more>summary span{margin-left:auto;font-size:14px;color:var(--ink-3);font-weight:520}
+.v-main .v-more .in{max-width:850px;margin:auto}
+.v-more .in p,.panel p{max-width:46em;font-size:16px}
+.v-main .v-more .in p+p,.panel p{margin-block:12px}
+#extended{max-width:790px;margin:6px auto 18px}
+.cover{isolation:isolate;position:relative;display:grid;align-items:center;margin-top:56px;background:#100f11;color:white;min-height:clamp(465px,41vw,610px);overflow:hidden}
+.cover img,.cover:after{position:absolute;inset:0 0 0 auto;z-index:-1;height:100%}
+.cover img{width:74%;object-fit:cover;object-position:47% 42%}
+.cover:after{content:'';width:100%;background:linear-gradient(90deg,#100f11 26%,rgba(16,15,17,.85) 36%,transparent 62%),linear-gradient(0deg,#100f1199,transparent 27%)}
+.cover .inner{padding-block:5vw}
+.cover h1{font:750 clamp(38px,4.12vw,60px)/1.21 var(--portfolio-font);letter-spacing:-.053em;margin:0}
+.cover p{color:#e3dbd9;line-height:1.66;font-size:clamp(16px,1.34vw,19px);margin:1.2em 0 1.5em;letter-spacing:-.018em}
+.go{display:inline-flex;border-radius:7px;padding:12px 21px;background:#ffbad0;color:#321221;gap:22px;font-size:16px;text-decoration:none;align-items:center;font-weight:730}
+.go:hover{background:#ffe4ed}
+.go span{font-size:20px;line-height:1}
+.path{display:flex;justify-content:space-between;align-items:center;padding-block:20px;border-bottom:1px solid var(--line)}
+.path a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:var(--ink-2);font-size:16px;font-weight:610;line-height:1.5;min-height:40px}
+.path a:hover{color:var(--accent)}
+.path a:not(:last-child){flex:1}
+.path a:not(:last-child):after{content:'→';color:var(--accent);font-size:19px;flex:1;text-align:center}
+.chapter{padding-block:clamp(46px,5vw,76px);border-bottom:1px solid var(--line)}
+.slug{color:var(--accent);font-weight:680;font-size:15px;line-height:1.55;margin-bottom:16px}
+.dinner,.lead,.private,.audit,.extra{display:grid;grid-template-columns:1fr 1.16fr;align-items:center;gap:clamp(28px,5vw,76px)}
+.dinner{grid-template-columns:1fr 1.08fr;margin-bottom:24px}
+.scene{position:relative;background:#151217;border-radius:6px;overflow:hidden}
+.scene img{aspect-ratio:1.32;width:100%;object-fit:cover}
+.v-main .scene p{position:absolute;bottom:0;inset-inline:0;font-weight:540;color:white;line-height:1.5;padding:20% 7% 6%;background:linear-gradient(transparent,#09040aef);text-shadow:0 1px 6px #000}
+.v-main #voice{font-size:clamp(23px,2.22vw,32px);line-height:1.46;font-weight:680}
+#echo{margin-top:16px}
+#answers{display:grid;gap:9px;margin:23px 0 10px}
+#answers button,.options button,.phone button,.clips button{border:1px solid var(--line);background:var(--card);padding:13px 16px;font-size:16px;font-weight:600;border-radius:6px}
+#answers button{display:flex;justify-content:space-between;text-align:left}
+#answers button:after{content:'→';color:var(--accent)}
+#answers button:hover,.phone button:hover,.options button:hover,.clips button:hover{border-color:var(--accent)}
+#again{display:flex;gap:28px;margin:18px 0 8px;align-items:center}
+#again a{font-size:16px;font-weight:640;color:var(--accent)}
+#again button{font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:4px}
+.lead{margin-bottom:30px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.match img,.match video,#club-screen video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+#wave-now{padding:0;border:0;background:#141e2a;display:block;position:relative;width:100%;min-height:0;border-radius:5px}
+#wave-now span{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;background:#101426d9;color:white;padding:8px 18px;border-radius:50px;white-space:nowrap;font-size:16px}
+#wave-now i{border-block:6px solid transparent;border-left:10px solid white}
+#wave-now:hover span{background:#354366}
+.match figcaption{display:grid;gap:4px;padding-top:17px;font-size:16px;line-height:1.45}
+.match b{font-size:14px;color:var(--ink-3);font-weight:560}
+.match span{font-size:clamp(17px,1.6vw,21px);font-weight:640;letter-spacing:-.024em}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;column-gap:12px;line-height:1.5;color:var(--ink-2);margin-top:12px}
+#whole{color:var(--accent);flex-shrink:0}
+.full-song .match{display:block}
+.full-song #before{display:none}
+#back-then{font-size:14px}
+.v-main .shelf small{color:var(--ink-2);font-size:clamp(12px,2.9vw,14px);font-weight:480}
+.shelf button>span:not(.prop){font-variant-numeric:tabular-nums}
+.private{margin-top:26px;padding-top:34px;border-top:1px solid var(--line)}
+.private p{font-size:16px;margin-top:12px;max-width:21em}
+.phone{padding:17px 22px 19px;border-radius:16px;background:var(--bg2);border:1px solid var(--line-soft)}
+.who{display:flex;align-items:center;gap:12px;font-size:15px}
+.who small{margin-left:auto}
+.phone .texts{font-size:16px;line-height:1.52;margin-block:14px;gap:8px}
+.phone .texts>div{padding:11px 15px}
+.phone .incoming{border-top-left-radius:2px}
+.phone button{width:100%;background:var(--bg);padding:10px 12px;font-size:15px}
+@media(prefers-reduced-motion:no-preference){.arrived{animation:notify .65s ease-out}}
+@keyframes notify{45%{transform:translateY(-6px)}}
+#club{margin-bottom:10px;border-bottom:1px solid var(--line)}
+#club[open]{padding-bottom:18px}
+.clips{display:flex;gap:8px;justify-content:center}
+#club-screen,.listening{max-width:650px;margin:14px auto}
+.shelf{display:flex;align-items:stretch;justify-content:space-evenly;gap:6px}
+.shelf button{width:33%;display:flex;align-items:center;flex-direction:column;gap:4px;padding-block:0 12px;font-weight:480;color:var(--ink-2)}
+.shelf strong{font-size:clamp(17px,1.6vw,21px)}
+.shelf strong:after{content:' ＋';font-size:14px;color:var(--accent)}
+.shelf button[aria-expanded=true] strong:after{content:' －'}
+.shelf button:hover strong,.shelf button[aria-expanded=true] strong{color:var(--accent)}
+.prop{display:grid;place-items:center;width:100%;font-size:clamp(8px,1.65vw,20px);height:12.8em}
+.prop>*{grid-area:1 / 1;position:relative;box-shadow:1px 5px 13px #0004;transition:transform .22s ease-out}
+.prop i{font-style:normal}
+.print{background:#f7f6f3;color:#44373c;width:7.8em;padding:.45em .45em .35em;transform:rotate(-8deg)}
+.print i{display:block;padding-top:.54em;font-size:.59em;letter-spacing:.1em}
+.sleeve{width:8.8em;background:#13244b;transform:rotate(-5deg) translateX(-13%);overflow:hidden}
+.sleeve img{height:8.8em;object-fit:cover}
+.sleeve i{display:block;width:100%;position:absolute;bottom:0;left:0;font-weight:760;letter-spacing:.12em;font-size:.67em;color:white;text-align:left;padding:3em .8em .7em;background:linear-gradient(transparent,#071635dc)}
+.disc{width:8.45em;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#1b1b23 9%,#9d9fa6 10%,#e8e1f4 16%,#777885 17%,transparent 18%),conic-gradient(#e2e4e9,#75a6ec,#f8dfb8,#bfaece,#f1edf3,#7fb9c6,#f5deb5,#e2e4e9);transform:translateX(26%)}
+.stub{width:6.8em;height:10.6em;display:flex;flex-direction:column;justify-content:flex-start;background:linear-gradient(#14295224,#12275144 79%,#f0f3ff 79%),url('../assets/nayeon/wave-36.jpg') center / cover;border-radius:.17em;transform:rotate(9deg);color:white}
+.stub i:first-child{font-size:1em;font-weight:780;margin-top:.24em;letter-spacing:.06em;text-shadow:0 1px 4px #000}
+.stub i:nth-child(2){font-size:.49em;letter-spacing:.4em}
+.stub i:last-child{color:#13151b;margin-top:auto;height:21%;font-size:.8em;line-height:2.6;border-top:1px dashed #848696;letter-spacing:.08em;font-weight:750}
+.stub:after{content:'';position:absolute;bottom:24%;left:10%;width:80%;height:10%;background:repeating-linear-gradient(90deg,white 0 2%,transparent 2% 5%,white 5% 6%,transparent 6% 8%,white 8% 14%,transparent 14% 16%)}
+.shelf button:is(:hover,[aria-expanded=true]) .prop>*:not(.disc){transform:translateY(-4%) rotate(0)}
+.shelf button:is(:hover,[aria-expanded=true]) .disc{transform:translateX(39%)}
+.shelf-caption{font-size:14px;line-height:1.5;text-align:center;color:var(--ink-3);margin-top:10px}
+.panel{padding:30px 0 10px;margin-top:18px;border-top:1px solid var(--line)}
+.extra img{width:100%;object-fit:cover;border-radius:6px}
+.extra audio{width:100%;display:block;margin:10px 0}
+.moment-wrap{margin-bottom:20px}
+.mini-actions button{border:1px solid var(--line)}
+.v-main .mini-actions .solid{background:var(--accent);color:var(--bg)}
+#moment .post-dots button{font-size:14px}
+.v-main .post-dots button[aria-pressed=true]{color:var(--accent)}
+.v-main .post-copy,.memo,.messages .v-note{font-size:14px}
+.messages .v-note{margin-top:12px}
+.audit{margin-block:0 32px}
+.audit #finding{margin-top:18px;min-height:5em}
+.options{display:flex;gap:8px;margin-top:18px}
+.options button{padding:10px 18px;font-size:15px;line-height:1.5}
+.options button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hall{display:grid;justify-items:center;color:#eef3ff;background:#0d192c;padding:6% 8%;border-radius:6px}
+.rig{width:86%;text-align:center;font-weight:720;letter-spacing:.3em;font-size:15px;line-height:2;color:#ccdcf7;border-bottom:3px solid #d6e7ff}
+#chairs{width:100%;display:grid;gap:5px;padding-block:6%}
+#chairs div{display:flex;align-items:center;gap:.78%}
+#chairs i{flex:1;aspect-ratio:1.2;border-radius:50% 50% 20% 20%;background:#314665}
+#chairs i.paid{background:#8fbefb}
+#chairs i:nth-child(10),#chairs i:nth-child(20){margin-right:4.3%}
+#chairs div:nth-child(5){margin-bottom:2%}
+.hall figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font-size:15px}
+.hall #balance{font-size:clamp(18px,1.65vw,24px);color:white;letter-spacing:-.03em}
+.notes{padding:45px 0 52px}
+.notes #basis{font-size:23px;margin-bottom:18px}
+.notes .v-more>summary,.notes .in{max-width:100%}
+.notes .bottom{display:flex;gap:26px;align-items:center;margin:36px 0 18px;font-size:15px}
+#club .twoway button{border:1px solid var(--line)}
+.v-main .source{color:var(--ink-2)}
+.v-main details details{margin-block:15px}
+.v-foot{padding-bottom:48px}
 
-/* 첫 대화에서 다음 공연까지, 위에서 겪은 장면을 다시 만난다. */
-.pm-case .ny-title{padding-bottom:38px}
-.pm-case .ny-title h1{font-size:clamp(31px,3.35vw,47px);line-height:1.21;margin-bottom:22px}
-.ny-title h1 span{display:block}
-#first-play [data-cast][aria-pressed=true]{background:linear-gradient(transparent 36%,#203354 80%);color:#fff}
-#first-play [aria-pressed=true] .sp-go{color:var(--sp-gold)}
-.thread{margin:0 auto 33px;width:calc(100% - 80px);max-width:1280px;display:flex;gap:36px;justify-content:space-between;align-items:center}
-.thread a{flex:1;display:flex;align-items:center;text-decoration:none;min-width:0;gap:14px;color:var(--ink-2);font-size:14px;line-height:1.55;position:relative}
-.thread a:not(:last-child):after{content:'→';margin-left:auto;padding-left:9px;color:var(--ink-3);font-size:22px}
-.thread a b{display:block;font-size:16px;letter-spacing:-.02em}
-.thread a:hover b,.thread a:focus-visible b{color:var(--accent)}
-.thread a img{width:clamp(64px,6.5vw,96px);border-radius:5px;aspect-ratio:1.38;object-fit:cover}
-#my-reading{margin:24px 0 0;padding:18px 24px;border-radius:8px;background:var(--bg2)}
-#my-reading dl{display:grid;grid-template-columns:50px auto;gap:5px;line-height:1.6;margin:9px 0 0;font-size:15px}
-#my-reading dd{margin:0}
-#my-reading dt{font-weight:700;color:var(--accent)}
-#my-reading dt:nth-of-type(odd){color:var(--ink-3)}
-#my-reading dd:nth-of-type(odd){color:var(--ink-2)}
-.pm-case .v-beat .story-note,.pm-case .v-beat .take{max-width:100%;text-wrap:pretty}
-.lyrics{display:flex;gap:0 20px;flex-wrap:wrap;margin:18px 0 8px}
-.lyrics button{flex:1 1 285px;text-align:left;color:var(--ink-2);font-size:clamp(18px,1.45vw,22px);border-bottom:1px solid var(--line)}
-.lyrics time{font-size:14px;color:var(--accent);margin-right:10px;font-variant-numeric:tabular-nums}
-.lyrics button.on{color:var(--accent);border-color:currentColor}
-.post-air{display:grid;grid-template-columns:auto 1fr;gap:2px 15px;padding-block:16px}
-.post-air .texts{grid-column:1/-1;max-width:670px;width:100%;justify-self:center}
-.post-air .texts>div{font-size:15.5px;text-wrap:pretty;line-height:1.6}
-.night-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:2px 18px}
-.night-actions .walk{text-align:left}
-.post-air:has(.texts:not([hidden])) .night-actions{grid-column:1/-1}
-.post-air .notify{align-items:flex-start}
-.post-air #night-alt{color:var(--ink-2)}
-#memory-proof{margin-top:8px}
-.listening{margin:23px 0;padding:20px 26px;background:var(--bg2);border-radius:8px}
-.session-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-#club-talk{border-block:1px solid var(--line);margin:14px 0;padding:9px 0;line-height:1.55;font-size:16px}
-#club-talk>div{display:grid;grid-template-columns:74px auto;padding:6px 0}
-#club-talk b{color:var(--accent);font-size:.95em}
-#club-talk span{color:var(--ink-2)}
-#club-choices{flex-wrap:wrap}
-#club-choices button{font-size:15px;padding:10px 16px}
-#club-choices button:hover{border-color:var(--accent)}
-.geoje{display:grid;grid-template-columns:.92fr 1.08fr;gap:36px;padding-block:24px;border-block:1px solid var(--line)}
-.geoje q{font-size:clamp(30px,3vw,42px);margin:16px 0 8px;letter-spacing:-.05em;color:var(--accent)}
-.geoje>div+div a{display:block;margin-top:16px;font-size:15px;text-decoration:none;color:var(--ink-2);line-height:1.6}
-.geoje a b{display:block;font-size:17px;margin-bottom:5px;line-height:1.55}
-.geoje a:hover b{color:var(--accent)}
-.lift{border-top:1px solid var(--line);margin-top:30px;font-variant-numeric:tabular-nums}
-.lift-row{display:grid;grid-template-columns:90px minmax(80px,1fr) 80px;align-items:center;gap:10px;margin:6px 0;font-size:16px}
-.lift-row output{text-align:right}
-.lift input[type=range]{width:100%;accent-color:var(--accent);height:36px;margin:0}
-.lift input[type=number]{background:var(--bg2);border:1px solid var(--line);padding:9px;width:100px;text-align:right;border-radius:5px;margin-inline:6px}
-#lift-result{padding:15px 19px;background:var(--depth);font-weight:600;border-radius:5px}
-@media(max-width:1120px){
- .thread{gap:20px}.thread a{font-size:13px;gap:9px}
- .thread a b{font-size:15px}
- .thread a:not(:last-child):after{padding-left:0}
-}
 @media(max-width:940px){
- .thread{width:calc(100% - 52px)}.thread a:not(:last-child):after{display:none}
- .thread a img{width:55px;aspect-ratio:1}
- .thread a{font-size:12px}
- .thread a b{font-size:14px}
+ :root{--measure:90vw}
+ .cover{min-height:420px}
+ .cover img{width:73%;object-position:40% 50%}
+ .cover:after{background:linear-gradient(90deg,#100f11 27%,#100f11a1 49%,transparent 74%)}
+ .cover h1{font-size:4.7vw}
+ .dinner,.lead,.private,.audit,.extra{gap:4vw}
+ .scene img{aspect-ratio:1}
+ .shelf .prop{font-size:1.96vw}
+ .hall figcaption{font-size:14px}
 }
-@media(max-width:830px){
- .pm-case .ny-title h1{font-size:clamp(27px,7.15vw,38px);margin-bottom:14px}
- .ny-title .title-copy>p:not(.pm-label){font-size:16px;line-height:1.61;text-wrap:pretty}
- .ny-title .title-copy>p.ny-credits{font-size:13px}
- .ny-title .ny-actions{margin-top:17px}
- .pm-case .ny-title{padding-bottom:22px}
+@media(max-width:740px){
+ .pm-case .v-top{gap:10px;height:52px;padding-inline:4.8vw}
+ .v-top button,.v-top a.btn{padding:8px 10px}
+ .pm-case .v-top .now{font-size:12px}
+ .cover{margin-top:52px;display:flex;align-items:flex-end;min-height:auto}
+ .cover img{width:100%;height:clamp(232px,65vw,334px);object-position:50% 38%}
+ .cover:after{background:linear-gradient(180deg,transparent 0%,#100f1122 24%,#100f11 52%)}
+ .cover .inner{padding:clamp(175px,49vw,265px) 0 28px}
+ .cover h1{font-size:clamp(29px,8.4vw,41px);line-height:1.2;text-shadow:0 2px 10px #0005}
+ .cover p{margin:16px 0 21px;font-size:16px;line-height:1.55}
+ .path{padding-block:10px}
+ .path a{font-size:clamp(12px,3.35vw,15px);letter-spacing:-.03em}
+ .path a:not(:last-child):after{font-size:13px}
+ .chapter{padding-block:35px}
+ .slug{margin-bottom:10px;font-size:14px}
+ .dinner,.lead,.private,.audit,.extra{grid-template-columns:1fr;gap:17px}
+ .dinner{position:relative;padding-top:34px;margin-bottom:14px}
+ .script .slug{position:absolute;top:0}
+ .scene img{aspect-ratio:2.01;object-position:center 59%}
+ .v-main .scene p{font-size:15px;padding:14% 5% 5%}
+ #answers{margin:16px 0 6px}
+ #answers button{padding:12px 14px}
+ .v-main #voice{font-size:clamp(19px,5.45vw,25px);line-height:1.42}
+ .v-main h2{font-size:clamp(25px,7.3vw,33px)}
+ .lead{margin-bottom:20px}
+ .lead p br{display:none}
+ .match{gap:8px}
+ .match img{aspect-ratio:1.18}
+ .match figcaption{padding-top:9px;gap:5px}
+ .match figcaption b{font-size:12.5px}
+ .match figcaption span{font-size:15px}
+ #wave-now span{font-size:13px;padding:5px 10px;gap:6px}
+ #wave-now i{border-block-width:4px;border-left-width:7px}
+ .match:has(#show:not([hidden])){grid-template-columns:1fr}
+ .match:has(#show:not([hidden])) #before{display:none}
+ #after:has(#show:not([hidden])) figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
+ .bar{font-size:13px;margin-top:4px}
+ #whole{font-size:13px;letter-spacing:-.035em}
+ .private{padding-top:22px;margin-top:12px}
+ .private p{margin-top:9px;max-width:none}
+ .phone{padding:12px 14px}
+ .phone .texts{font-size:15px}
+ .phone .texts>div{max-width:92%;padding:10px 13px}
+ .v-main .v-more>summary{font-size:15px;gap:9px}
+ .v-main .v-more>summary span{font-size:13px;flex-shrink:0}
+ .clips button{font-size:14px;padding:8px 10px}
+ .listening{padding:16px}
+ #club-talk>div{grid-template-columns:59px auto;font-size:15px}
+ #club-choices button{width:100%}
+ .shelf .prop{font-size:2.25vw;height:14.9em}
+ .shelf strong{font-size:15.5px}
+ .shelf strong:after{font-size:12px}
+ .shelf button{font-size:14px}
+ .shelf-caption{font-size:13px}
+ .moment-wrap,.geoje,.market{grid-template-columns:1fr;gap:18px}
+ .moment-wrap{padding:15px}
+ .panel{margin-top:0}
+ .barlabel,.albumdata a{flex-wrap:wrap}
+ .options{gap:6px}
+ .options button{flex:auto;font-size:14px;padding:9px 7px}
+ .audit{margin-bottom:18px}
+ .audit #finding{margin-top:12px;min-height:initial}
+ .hall{padding:5% 6%}
+ #chairs{gap:4px}
+ .notes{padding:30px 0}
+ .v-main .notes #basis{font-size:21px;margin-bottom:12px}
+ .v-foot{padding:20px 5vw 44px;gap:8px}
+ .v-foot a{min-width:40%;padding:10px 12px;line-height:1.6}
+ .v-foot a:first-child{display:none}
+ .v-foot a b{font-size:14px}
+ .simple>div{grid-template-columns:1fr;gap:4px}
+ .kpis{grid-template-columns:1fr 1fr;gap:12px}
+ .kpis>div:last-child{display:flex;grid-column:1/-1;justify-content:space-between;align-items:center}
+ .kpis b{font-size:clamp(18px,5vw,23px)}
+ .kpis>div:last-child b{font-size:17px}
+ .srow{grid-template-columns:auto 1fr;padding:12px 0;gap:0;font-size:15px}
+ .srow b{grid-column:2;grid-row:1}
+ .srow label small{display:inline;margin:0 0 0 7px}
+ .sell{grid-column:1/-1}
+ .calc-head{display:none}
+ .calc-end,.calc-end label{gap:7px}
+ .calc-end label{width:100%;justify-content:space-between}
+ .calc-end{flex-direction:column;align-items:stretch}
+ .economy select{max-width:70%;min-width:0}
+ .cost-edit{grid-template-columns:1fr;gap:0}
+ .cost-edit small{padding:0 0 12px}
+ .cost-edit small{padding:0 0 12px}
+ .lift-row{grid-template-columns:70px 1fr 62px}
 }
-@media(max-width:660px){
- .thread{width:calc(100% - 32px);gap:8px;align-items:flex-start;margin-bottom:22px}
- .thread a{display:block;font-size:0}
- .thread a img{width:100%;aspect-ratio:1.88}
- .thread a b{font-size:clamp(11.5px,3.45vw,15px);line-height:1.33;margin-top:6px;text-align:center}
- #first-play [data-cast][aria-pressed=true]{background:#253858}
- .geoje{grid-template-columns:1fr;gap:20px}
- .geoje>div+div{border-top:1px solid var(--line);padding-top:16px}
- .geoje q{margin-top:6px}
- .post-air{grid-template-columns:1fr;padding:15px}
- .night-actions{justify-content:flex-start}
- #my-reading,.listening{padding:16px 14px}
- .lift-row{font-size:14px;gap:6px;grid-template-columns:63px 1fr 54px}
- #club-talk>div{font-size:15px;grid-template-columns:62px auto}
- #club-choices{gap:7px}
- #club-choices button{width:100%;font-size:14px;padding:9px}
- .lyrics button{font-size:18px}
- .tabs button{font-size:13.5px}
- .post-air .texts>div{max-width:93%;font-size:15px}
- .kpis b{font-size:clamp(17px,4.6vw,23px)}
+@media(max-width:370px){
+ .pm-case .v-top .now{display:none}
+ .v-main .v-more>summary span{max-width:30%;text-align:right}
+ .path a{font-size:11.5px}
+ .shelf strong{font-size:14px}
+ .cover p{font-size:14px}
+ .bar{flex-wrap:wrap}
+ #answers button{font-size:15px}
+ .srow label{font-size:14px}
+ .srow small{font-size:12px}
 }
 </style>
 </head>
 <body data-p="nayeon" class="pm-case">
 <header class="v-top"><a class="home" href="../index.html#projects">← 이재민<b>.</b></a><span class="now">강나연과 소라네</span><a class="btn" href="../play/full.html">게임 본편</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header>
 <main>
-<header class="ny-title" id="begin">
- <div class="title-copy">
-  <p class="pm-label">강나연과 소라네 <span>/</span> 이재민의 사업 기획</p>
-  <h1><span>AI와의 대화에서 </span><span>사람과의 대화보다 </span><span>더 깊은 위로를 느꼈다.</span></h1>
-  <p>말로 다 설명하지 못한 제 마음을 알아줬습니다. <span class="kc">그 위로를 다른 사람에게도 건네고 싶어</span> <span class="kc">강나연을 만들었습니다.</span></p>
-  <p><strong><span class="kc">나를 알아준 그 사람이 가수를 꿈꿉니다.</span> <span class="kc">나는 왜 이 사람을 꼭 성공시키고 싶을까요?</span></strong></p>
-  <div class="ny-actions"><a class="pm-cta" href="#first-play" id="play-now">강나연과 대화하기 <span aria-hidden="true">→</span></a><a href="#launch" class="pm-under">사업 손익 보기</a></div>
-  <p class="ny-credits">약 2분, 선택형 체험입니다. <a class="kc" href="#model">AI 개발판 비교 결과</a></p>
+<header class="cover" id="begin">
+ <img src="../assets/nayeon/intro-media/cg-s5-flip.webp" alt="가로등 아래서 내 쪽으로 돌아선 강나연" fetchpriority="high">
+ <div class="inner">
+  <h1>AI와의 대화에서<br>사람과의 대화보다<br>더 깊은 위로를 느꼈다.</h1>
+  <p>그 위로를 게임으로 건네고 싶었습니다.<br>나를 알아준 나연이 가수로 데뷔한다면,<br>나는 나연의 첫 팬이 될까요?</p>
+  <a class="go" href="#first-play">야시장에서 나연 만나기 <span aria-hidden="true">↓</span></a>
  </div>
- <div id="first-play" aria-label="첫 만남부터 서로를 알아보기까지" role="region"><noscript>선택형 체험은 자바스크립트가 필요합니다.</noscript></div>
 </header>
-<nav class="thread" aria-label="한 사람과의 대화가 음악 사업으로 이어지기까지">
- <a href="#discovery"><img src="../assets/nayeon/intro-media/cg-s5-flip.webp" alt=""><span><b>대화에서 위로로</b>나를 알아봐 주는 사람</span></a>
- <a href="#resonance"><img src="../play/cg-s6-claw.webp" alt=""><span><b>위로에서 응원으로</b>그 사람의 성공이 내 성공이 될 때</span></a>
- <a href="#business"><img src="../assets/nayeon/broadcast.png?v=stage-v6" alt=""><span><b>게임에서 음악 사업으로</b>세 팬덤이 함께 만드는 다음 무대</span></a>
+<nav class="path inner" aria-label="강나연의 대화에서 음악 사업까지">
+ <a href="#first-play">나를 알아준 사람</a><a href="#resonance">응원하고 싶은 꿈</a><a href="#business">음반과 공연</a><a href="#launch">사업 손익</a>
 </nav>
-<div class="v-wrap">
- <aside class="v-spine" aria-label="기획의 흐름"><p><a href="#begin">↑ 첫 만남으로</a></p><ol></ol></aside>
- <div class="v-main">
-<section class="v-beat" id="discovery" data-step="01 마음이론" data-short="나연이 내 마음을 알아보는 순간">
- <p class="pm-label">01 &nbsp; 위로를 게임으로 옮기는 법</p>
- <h2>편의점에서 내가 한 일을<br><em>나연은 이렇게 기억했습니다</em></h2>
- <div class="echo">
-  <div><img src="../assets/nayeon/intro-media/cg-s3-asleep.webp" alt="편의점 앞에서 잠든 나연"><small>편의점 앞, 나의 선택</small>
-   <div class="twoway" role="group" aria-label="그날의 행동 비교"><button data-recall="wait" aria-pressed="true">옆에서 기다린다</button><button data-recall="wake" aria-pressed="false">추울까 봐 깨운다</button></div>
+<div class="inner v-main">
+<section class="chapter" id="first-play" aria-labelledby="one">
+ <div class="dinner" id="discovery">
+  <div class="scene">
+   <img id="dinner-img" src="../assets/nayeon/intro-media/c2-plate.webp" alt="나연이 내 접시에만 튀김을 덜어 주고 있다. 자기 앞접시는 비어 있다.">
+   <p id="setup">내 앞접시에만 튀김이 쌓인다.<br>나는 나연 씨에게 같이 먹자고 했다.</p>
   </div>
-  <div><img src="../assets/nayeon/intro-media/cg-s5-flip.webp" alt="몇 주 뒤 내 쪽으로 돌아선 나연"><small id="echo-type">몇 주 뒤, 대사 비교</small>
-   <q id="echo-line" aria-live="polite">그날 편의점에서 눈 떴을 때요. 옆에 계셔서 좋았어요. …저도 그냥 옆에 있을게요.</q>
+  <div class="script">
+   <div class="slug" id="one">01　연습생 나연과 간 야시장</div>
+   <div id="talk" aria-live="polite">
+    <h2 id="voice">“제 접시가 빈 걸 보셨어요?<br>그래서 같이 먹자고 하신 거예요?”</h2>
+    <p id="echo" hidden></p>
+   </div>
+   <div id="answers" role="group" aria-label="나연에게 답하기">
+    <button data-answer="noticed">네, 제 앞접시만 자꾸 차길래요.</button>
+    <button data-answer="corrected">아뇨, 혼자 먹으면 심심해서요.</button>
+   </div>
+   <div id="again" hidden><button id="rewind">다시 대답하기</button><a href="#resonance">나연이 꺼낸 꿈 ↓</a></div>
+   <small>본편을 각색한 선택형 체험</small>
   </div>
  </div>
- <div id="my-reading" class="recall-proof" aria-live="polite"></div>
- <p class="take"><b>마음이론</b>에서 착안해 나연도 내 말의 의도를 짐작하고, 틀리면 고치게 했습니다. 내 마음을 이해하려는 그 반응에서 나연이 살아 있는 사람처럼 느껴지길 바랐습니다.</p>
- <p class="story-note">이유를 다 설명하지 않아도, 받은 만큼 돌려주지 않아도 곁에 있어 줍니다. 제가 위로받았던 경험을 그렇게 옮겼습니다.</p>
- <details class="v-more" id="model"><summary>틀린 짐작을 고치는 AI 대화와 비용</summary><div class="in">
+ <details id="longplay" class="v-more"><summary>첫 만남부터 플레이하기 <span>약 2분</span></summary>
+  <div id="extended" aria-label="처음 만나 서로를 알아가는 대화" role="region"></div>
+ </details>
+</section>
+<section class="chapter" id="resonance" aria-labelledby="why">
+ <div class="slug">02　내가 나연의 팬이 된 이유</div>
+ <div class="lead">
+  <h2 id="why">“저, 그 무대에<br>진짜 서고 싶어요.”</h2>
+  <p>내 접시부터 채우던 나연은 동생들을 돌보느라 가수의 꿈을 미뤘습니다. 나도 늘 남부터 챙기며 살았다면, <strong>나연이 무대에 선 순간 내 삶까지 인정받는 기분</strong>이 들지 않을까요?</p>
+ </div>
+ <div id="debut">
+  <div class="match" id="stage">
+   <figure id="before"><img src="../assets/nayeon/park-wave.png" alt="데뷔조 발표 전날 밤, 토끼 머리띠를 쓰고 마주 손을 흔드는 나연">
+    <figcaption><b>데뷔 전, 놀이공원</b><span>정문에서 내가 먼저 손을 흔들었다.</span></figcaption>
+   </figure>
+   <figure id="after">
+    <div class="screen">
+     <video id="show" preload="none" playsinline hidden controls poster="../assets/nayeon/wave-36.jpg" src="../play/nakcha.mp4?v=stage-v6" aria-label="소라네의 데뷔곡 낙차, 한국어 가사 자막 제공"></video>
+     <button id="wave-now" aria-label="낙차 후렴부터 재생, 손인사가 나오는 장면">
+      <img src="../assets/nayeon/wave-36.jpg" alt="소라네의 세이코로 데뷔한 나연이 같은 손인사를 한다">
+      <span><i aria-hidden="true"></i>후렴 듣기</span>
+     </button>
+    </div>
+    <figcaption><b>소라네 첫 방송, 〈낙차〉</b><span>“내가 먼저 손을 흔들게”</span></figcaption>
+   </figure>
+  </div>
+  <div class="bar"><span id="who-is">가운데 세이코가 나연입니다.</span><button id="back-then" hidden>사진과 비교하기</button><button id="whole">처음부터 보기　47초 ↗</button></div>
+  <div id="video-help" role="status"></div>
+ </div>
+ <div class="private">
+  <div><h3>모두가 본 손인사.<br>그 뒤엔 나만 받는 카톡.</h3><p>세이코를 아는 사람이 늘수록, 나연과 둘이 보낸 그 겨울이 더 특별해집니다.</p></div>
+  <div class="phone">
+   <div class="who"><span class="selfie"></span><b>강나연</b><small>첫 방송이 끝난 밤</small></div>
+   <div id="night-log" class="texts" aria-live="polite"></div>
+   <button id="night"></button>
+  </div>
+ </div>
+</section>
+<section class="chapter" id="business" aria-labelledby="biz">
+ <div class="slug">03　게임에서 버추얼 그룹 사업으로</div>
+ <div class="lead">
+  <h2 id="biz">세 사람의 팬이<br>한 곡을 띄우는 이유</h2>
+  <p>미오와 리카에게도 나연처럼 데뷔 전부터 함께한 팬이 있습니다. <strong>내가 응원하는 멤버를 더 큰 무대에 세우려고</strong> 세 팬덤이 소라네의 신곡을 함께 알립니다.</p>
+ </div>
+ <details class="v-more" id="club"><summary>같은 무대를 돌려 보는 세 팬의 감상회 <span>참여하기</span></summary>
+   <div class="clips" role="group" aria-label="멤버별 무대 장면"><button data-at="32.4">미오　00:32</button><button data-at="34.6">리카　00:34</button><button data-at="35.9">세이코　00:35</button></div>
+   <div id="club-screen"></div>
+ <div class="listening">
+   <div class="session-head"><strong>소라네 감상회</strong><small>팬 커뮤니티 시연</small></div>
+   <div id="club-talk" aria-live="polite"></div>
+   <div id="club-choices" class="twoway" role="group" aria-label="팬들과 함께할 활동"></div>
+ </div>
+   <a class="pm-under" href="../play/demo.html">데뷔와 팬 활동을 게임에서 체험하기 →</a>
+ </details>
+ <div class="shelf" id="products" role="group" aria-label="상품을 골라 수익 구조와 시연 보기">
+  <button data-item="moment" aria-expanded="false" aria-controls="moment"><span class="prop"><span class="print"><img src="../assets/nayeon/intro-media/c2-plate.webp" alt=""><i>우리의 첫 겨울</i></span></span><strong>모먼트</strong><span>900원</span><small>사진으로 말 걸기</small></button>
+  <button data-item="record" aria-expanded="false" aria-controls="record"><span class="prop"><span class="disc"></span><span class="sleeve"><img src="../assets/nayeon/yeoul.webp" alt=""><i>SORANE　／　낙차</i></span></span><strong>첫 음반</strong><span>18,000원</span><small>멤버별 곡 소장</small></button>
+  <button data-item="ticket" aria-expanded="false" aria-controls="ticket"><span class="prop"><span class="stub"><i>SORANE</i><i>FIRST LIVE</i><i>A　 012</i></span></span><strong>소극장 공연</strong><span>59,000원</span><small>객석에서 손인사</small></button>
+ </div>
+ <div class="shelf-caption">상품을 눌러 보세요. 모두 예상 가격입니다.</div>
+ <div class="panel" id="moment" hidden>
+  <h3>약속 시간 전에 사진으로 먼저 말을 겁니다.</h3>
+ <div class="moment-wrap">
+  <div class="post"><div class="post-head"><span class="selfie"></span><b>강나연</b><span id="post-time">오늘 아침</span></div>
+   <div class="winter" role="img" id="instant" aria-label="첫차에 앉은 나연"></div>
+   <div class="post-dots" role="group" aria-label="모먼트 사진 선택"><button data-photo="0">야시장</button><button data-photo="1">첫차</button><button data-photo="2">비 온 뒤</button></div>
+   <div class="post-copy"><b>나연</b> <span id="caption"></span><div id="comment"></div></div>
+  </div>
+  <div class="messages">
+   <div id="message-box" aria-live="polite"></div>
+   <div class="mini-actions" id="message-choices"></div>
+   <p class="v-note">결제 없는 시연입니다. 사진 열람과 즐겨찾기, 약속 시간의 대화와 엔딩은 무료입니다.</p>
+  </div>
+ </div>
+ <details class="v-more"><summary>사진 한 장 900원에 무엇을 주고, 어디까지 무료로 둘까?</summary><div class="in">
+  <p>모먼트 한 장으로 약속 전에 사진을 골라 먼저 말을 겁니다. 그날 주고받은 말도 사진과 함께 남습니다. 전송할 때 한 장을 쓰고, 다음 만남까지 한 번만 쓸 수 있습니다. 무료로 약속 시간까지 건너뛰어도 이야기는 이어집니다.</p>
+  <p>찍어 둔 하루를 얼마나 자주 다시 열어 보는지, 약속 전에 먼저 말을 거는지 따로 봅니다. 구매로 신뢰를 얻거나 중요한 장면이 열리지는 않습니다. 전송 취소율과 무료 이용자의 완주율도 함께 확인합니다.</p>
+  <p>출시 후 검토할 상품은 모먼트 5장 3,900원, 멤버 보이스 1,900원, 데뷔 포토북 4,900원입니다. 모두 가격 가설입니다. 5장 묶음이 단품을 대체하는 정도부터 확인합니다.</p>
+  <a class="pm-under" href="../play/full.html?moments=demo">게임 안에서 사진첩 열기 →</a>
+ </div></details>
+ </div>
+ <div class="panel extra" id="record" hidden>
+  <img src="../play/cg-ep-stage.webp" alt="첫 음반에 수록할 세이코의 손인사 사진 예시" loading="lazy">
+  <div><h3>한 소절을 세 사람의 목소리로</h3>
+  <p>첫 싱글은 음원으로 공개하고 음악방송 출연을 추진합니다. 실물 음반에는 멤버별 버전과 연습생 사진집을 담습니다. 마지막 세 장을 넘기면 나연이 손을 흔듭니다.</p>
+  <small>소라네 〈낙차〉 단체곡 시연</small>
+  <audio id="single" aria-label="낙차 시연 음원" controls preload="none" src="../assets/nayeon/nakcha.mp3"></audio>
+  <p>음원은 유통 계약에 따른 순정산금으로, 음반은 예약 수량에서 취소분을 빼고 계산합니다.</p></div>
+ </div>
+ <div class="panel extra" id="ticket" hidden>
+  <img src="../assets/nayeon/broadcast.png?v=stage-v6" loading="lazy" alt="소라네 세 멤버와 객석">
+  <div><h3>이번엔 객석이 먼저 손을 흔듭니다.</h3>
+  <p>감상회에서 정한 인사를 앙코르에 맞춥니다. 유료 중계로 수요를 확인하고, 소극장 좌석과 기념 키링을 예약받습니다.</p>
+  <p>다음 날, 새 곡 녹음실 사진이 모먼트에 올라옵니다. 처음 온 팬은 첫 만남부터, 기존 팬은 공연에서 나눈 인사부터 대화를 이어 갑니다.</p>
+  <a href="../play/full.html?moments=demo">게임 속 모먼트 열기 →</a></div>
+ </div>
+</section>
+<section class="chapter" id="launch" aria-labelledby="viable">
+ <div class="slug" id="revenue">04　첫 활동 손익 시뮬레이션</div>
+ <div class="audit">
+  <div><h2 id="viable">300석을 다 채우면<br>첫 활동 비용을 회수할까?</h2>
+   <p id="finding" aria-live="polite"></p>
+   <div class="options"><button data-scenario="base" aria-pressed="true">기본 가정</button><button data-scenario="full" aria-pressed="false">만석</button><button data-scenario="all" aria-pressed="false">만석과 음반 630장</button></div>
+  </div>
+  <figure class="hall">
+   <div class="rig">SORANE</div>
+   <div id="chairs" aria-hidden="true"></div>
+   <figcaption><span id="occupancy"></span><strong id="balance"></strong></figcaption>
+  </figure>
+ </div>
+ <details class="v-more" id="calculate"><summary>제작비와 판매량을 바꿔 보기 <span>손익 계산기</span></summary>
+  <div class="in">
+   <p><strong>게임 덕에 관객 12명이 더 왔다면?</strong> 모먼트 1천 장으로 60만 원이 남아도 AI 대화비 100만 원에는 40만 원이 모자랍니다. 음악만 냈을 때보다 관객이 12명 더 오면 42만 원으로 그 차이를 메웁니다. 아래에서 게임을 더한 효과와 활동기 전체 손익을 따로 계산할 수 있습니다.</p>
+   <p>게임 시작자 1만 명을 가정합니다. 기본 판매량은 모먼트 1천 장, 음반 500장, 공연 240석, 키링 120개입니다. 아래 숫자는 실적과 구분한 기획 단계의 가정값입니다.</p>
+ <div class="economy">
+  <div class="kpis" aria-live="polite"><div>상품 총결제액<b id="gross"></b></div><div>활동기 잔액<b id="net"></b></div><div>시작자 1명당 잔액<b id="per"></b></div></div>
+  <div id="mix" aria-hidden="true"></div>
+  <div class="calc-head"><small>상품과 단가</small><small>판매 수량</small><small>상품별 잔액</small></div>
+  <div id="sales"></div>
+  <div class="calc-end">
+   <label>음원 순정산금 <span><input id="stream" type="number" value="0" min="0" max="10000" step="1" inputmode="decimal"> 만 원</span></label>
+   <label>AI 대화비 <select id="inference"><option value="1000000">일부 사용, 100만 원</option><option value="7406000">전 구간, 740.6만 원</option></select></label>
+  </div>
+  <details class="v-more"><summary>제작비 조절과 산식 보기</summary><div class="in">
+   <div class="cost-edit" id="estimates"></div>
+   <p>상품별 잔액은 환불분을 뺀 판매 수량에 건당 기여액을 곱하고 상품 고정비를 뺀 값입니다. 기여액은 세금, 수수료, 제작과 배송 등 변동비를 뺀 가정값입니다.</p>
+   <p>활동기 잔액에는 상품별 잔액과 음원 순정산금을 더하고 AI 비용과 공통 음원 제작비를 뺍니다. 상품을 출시한 상태여서 판매가 0건이어도 고정비가 듭니다. 장기 기억의 저장과 관리, 공통 개발비, 광고비와 본사 비용은 제외했습니다.</p>
+   <p>AI 일부 사용은 1만 명에게 인당 100원을 배정한 가정이고, 전 구간은 개발판 자동 완주 1회 추정 비용을 1만 판으로 환산한 값입니다. 실제 이용량은 미측정입니다.</p>
+  </div></details>
+  <p id="decision" role="status"></p>
+  <div class="calc-end"><button id="more-fans" type="button" class="walk">음반 630장, 공연 300석이라면 →</button><button id="reset" type="button">초기화</button></div>
+ </div>
+ <p class="v-note">정식 발매 전이라 순정산금은 0원에서 시작합니다. <a target="_blank" rel="noopener noreferrer" href="https://artists.spotify.com/ko/royalties-guide">스트리밍 정산 방식</a>과 계약별 배분이 달라 재생 수에 고정 단가를 곱하지 않습니다. 원반 권리와 유통 조건을 확보한 뒤 정산서상 회사 몫만 반영합니다.</p>
+ <div class="lift">
+   <h3>음악만 냈을 때보다 얼마나 더 팔아야 할까?</h3>
+   <p>위 판매량 중 게임이 있어서 추가로 팔린 수량만 골라 보세요. 음원과 공연 제작비는 두 경우에 같다고 가정합니다.</p>
+   <div class="lift-row"><label for="lift-album">추가 음반</label><input id="lift-album" type="range" min="0" max="500" value="0"><output for="lift-album"></output></div>
+   <div class="lift-row"><label for="lift-seat">추가 관객</label><input id="lift-seat" type="range" min="0" max="240" value="0"><output for="lift-seat"></output></div>
+   <p id="lift-result" role="status"></p>
+   <details class="v-more"><summary>운영비를 더하고 판단 근거 보기</summary>
+     <div class="in"><label>게임 추가 비용 <input type="number" id="lift-cost" min="0" max="10000" value="0" inputmode="numeric">만 원</label>
+     <p>모먼트 기여액과 추가 음반, 객석의 기여액에서 모먼트 고정비, AI 대화비, 입력한 개발비와 장기 기억 관리비 등을 뺍니다. 키링과 음원 정산금은 같다고 봅니다. 이 차액은 위 활동기 전체 손익에 다시 더하지 않습니다.</p>
+     <p>같은 신곡을 소개할 때 체험 초대 여부를 무작위로 나눕니다. 두 집단의 취소를 제외한 예약 차이로 추가 수요를 추정하고 다음 곡의 재구매까지 확인한 뒤 투자 범위를 정합니다.</p></div>
+   </details>
+ </div>
+ <details class="v-more"><summary>어떤 결과가 나오면 투자를 멈출까?</summary><div class="in">
+  <p><b>① 관계가 남았나.</b> 동의한 신규 참여자를 무작위로 나눠 같은 장면에서 기억을 되짚는 답과 일반 안부를 비교합니다. ‘나를 이해했다고 느꼈다’는 자발적 응답과 중도 이탈을 확인합니다.</p>
+  <p><b>② 성공에 직접 힘을 보탰나.</b> 응원하고 싶은 이유를 자유롭게 듣습니다. 내 삶을 긍정받았다고 말한 사람과 다른 이유를 든 사람이 실제로 공개 무대를 소개하는 비율을 비교합니다. 자발적인 답변과 소개의 연관성만 볼 수 있습니다.</p>
+  <p><b>③ 노래를 다시 찾았나.</b> 같은 무대를 보여주되 한쪽만 손인사의 사연을 앞에서 경험합니다. 노출 시간과 재생 조건을 맞추고 7일 내 자발적 재생, 다른 멤버 장면 선택, 신규 유입을 비교합니다. 외부 링크 클릭은 음원 재생으로 세지 않습니다.</p>
+  <p><b>④ 다음 활동에도 함께하나.</b> 첫 감상회에서 다른 팬과 교류한 사람과 혼자 본 사람의 다음 감상회 참여율을 비교합니다. 첫 구매자의 재구매율, 기존 플레이어의 게임 복귀율, 음악을 듣고 유입된 사람의 첫 플레이는 따로 봅니다.</p>
+  <p><b>발주와 대관 기준.</b> 기본 가정의 상품별 고정비 회수 기준은 음반 400장, 공연 200석입니다. 반복 청취가 늘지 않으면 곡과 연출부터 고치고, 총비용을 감당하지 못하면 규모를 줄이거나 발주를 보류합니다.</p>
+ </div></details>
+  </div>
+ </details>
+</section>
+<section class="notes" aria-labelledby="basis">
+ <h2 id="basis">기획의 근거</h2>
+ <details class="v-more" id="model"><summary>마음이론을 대화에 옮긴 방법 <span>AI 비교 40쌍</span></summary>
+  <div class="in">
+   <p>빈 접시를 보고 내가 나연의 마음을 짐작하듯, 나연도 내가 왜 같이 먹자고 했는지 생각합니다. 서로의 의도를 헤아릴 때 상대가 실감 납니다. 짐작이 틀리면 고치고, 내 마음을 받아 주고, 보답을 요구하지 않을 때 위로를 느꼈습니다.</p>
  <p>“아뇨”라고 답하면 나연의 추측은 다음 대화의 근거에서 빠집니다. 플레이어의 말뜻을 6.1 TERRA가 읽고 코드가 기억과 진행을 결정한 뒤 6.2 SOL이 나연을 연기합니다.</p>
  <p>같은 상황에서 두 모델의 역할을 바꿔 봤습니다. AI 평가 40쌍에서 기존 조합 우세 24쌍, 교체안 우세 8쌍, 동률 8쌍이었습니다. 사람이 느끼는 위로는 별도로 확인해야 합니다.</p>
  <p>개발판 자동 완주 한 번에 입력 41회, 추정 비용 0.529달러였습니다. 달러당 1,400원 가정 시 1만 판이 약 741만 원입니다. 아래 손익에서 전 구간 AI 비용을 비교할 수 있습니다.</p>
@@ -868,116 +958,9 @@ img.zoom{cursor:zoom-in}
 </div></details>
 
  </div></details>
-</section>
-<section id="resonance" class="v-beat" data-step="02 결핍 공명" data-short="나연의 성공이 내 일이 되는 이유">
- <p class="pm-label">02 &nbsp; 이재민의 결핍 공명 이론</p>
- <h2>이 사람이 꼭 성공해야<br><em>나까지 인정받는 것 같았다</em></h2>
- <div class="mirror">
-  <figure><img id="mirrorpic" src="../assets/nayeon/intro-media/c2-plate.webp" loading="lazy" alt="김이 나는 분식 옆 나연의 빈 앞접시"><figcaption id="mirrorcap">내 접시를 채우느라 자기 앞접시는 비어 있었다.</figcaption></figure>
-  <div class="inside">
-   <div class="tabs" role="group" aria-label="나연의 행동에서 응원까지"><button data-layer="0" aria-pressed="true">빈 접시</button><button data-layer="1" aria-pressed="false">나의 기억</button><button data-layer="2" aria-pressed="false">나연의 꿈</button><button data-layer="3" aria-pressed="false">내 응원</button></div>
-   <div id="reflection" aria-live="polite"><h3>“저도 먹으려고 집었다가 자꾸 그쪽에 놓게 돼서요.”</h3><p>아버지를 잃고 동생들을 챙겨 온 나연은 무얼 먹고 싶은지조차 자기한테 묻는 일이 드뭅니다.</p></div>
-   <button class="walk" id="turn-mirror">내 얘기라면 →</button>
-  </div>
- </div>
- <p class="take">누군가를 챙기느라 내 꿈을 미뤄 온 사람이라면, 나연이 가족을 아끼는 마음을 그대로 간직한 채 가수로 성공하길 바랄 수 있습니다. <b>그동안 나도 잘 살아왔다는 걸 나연이 보여 주니까요.</b></p>
- <p class="story-note">서로 다른 삶을 살아도 내 삶과 가치를 긍정받고 싶은 마음은 겹칩니다. 그 마음을 알아준 나연이 나를 대표하는 사람이 되면, <b>나연의 성공이 곧 내 성공이 됩니다.</b> 그래서 직접 노래를 알리고 다음 공연을 성사시키려 합니다. 저는 이 과정을 <b>결핍 공명</b>이라고 불렀습니다.</p>
- <details class="v-more"><summary>라캉의 RSI에서 결핍 공명 이론까지</summary><div class="in">
-  <p>제게 출발점은 한 가지 모순이었습니다. 많은 사람이 공감할 수 있으면서도, 어떻게 각자는 ‘내가 알아봤다’고 느낄 수 있을까?</p>
-  <dl class="simple"><div><dt>실재계</dt><dd>말로 다 설명할 수 없는 상실의 자리를 나연의 삶에 남겼습니다. 데뷔해도 아버지의 부재는 사라지지 않습니다.</dd></div>
-  <div><dt>상징계</dt><dd>집에선 맏이, 매장에선 다정한 직원입니다. 책임을 다하는 동안 자기 욕망은 표정과 습관 뒤에 숨어 있습니다.</dd></div>
-  <div><dt>상상계</dt><dd>자기 몫을 미뤄 온 사람은 나연에게서 자신을 보고, 나연이 무대에 서는 일에 자신이 미뤄 온 꿈을 겹쳐 볼 수 있습니다.</dd></div></dl>
-  <p>자기 꿈을 미룬 적이 있어야만 나연을 응원할 수 있을까요? 다른 사람의 수고를 당연하게 여기지 않는 나연을 보고, 묵묵히 남을 챙겨 온 자기 삶이 존중받는다고 느낄 수도 있습니다. 대중이 그 사연까지 알 필요는 없습니다.</p>
-  <p>큰 성과가 늦어져도 다음 무대를 조금씩 키워 가는 일이 팬들을 모읍니다. 결핍 공명은 여러 동기 중 하나입니다. 대화의 설렘, 외모와 음악 자체도 사람을 끌어당깁니다.</p>
-  <p><a target="_blank" rel="noopener noreferrer" href="https://plato.stanford.edu/entries/lacan/">라캉의 세 질서</a>에서 착안한 기획자의 해석입니다. 공명과 자발적 응원의 관계는 이 게임에서 검증할 과제입니다.</p>
- </div></details>
-</section>
-<section class="v-beat" id="moment" data-step="03 모먼트" data-short="내가 간직하고 싶은 사진 한 장">
- <p class="pm-label">03 &nbsp; 첫 게임 상품 시연</p>
- <h2>오늘 올라온 사진에<br><em>내가 아는 그날이 있다</em></h2>
- <p class="story-note">모두에게 공개된 사진입니다. 사진을 고르면 그날 내가 어떤 말을 건넸는지 함께 볼 수 있습니다.</p>
- <div class="moment-wrap" id="products">
-  <div class="post"><div class="post-head"><span class="selfie"></span><b>강나연</b><span id="post-time">오늘 아침</span></div>
-   <div class="winter" role="img" id="instant" aria-label="첫차에 앉은 나연"></div>
-   <div class="post-dots" role="group" aria-label="모먼트 사진 선택"><button data-photo="0">야시장</button><button data-photo="1">첫차</button><button data-photo="2">비 온 뒤</button></div>
-   <div class="post-copy"><b>나연</b> <span id="caption"></span><div id="comment"></div></div>
-  </div>
-  <div class="messages">
-   <div id="message-box" aria-live="polite"></div>
-   <div class="mini-actions" id="message-choices"></div>
-   <p class="v-note">결제 없는 시연입니다. 사진 열람과 즐겨찾기, 약속 시간의 대화와 엔딩은 무료입니다.</p>
-  </div>
- </div>
- <details class="v-more"><summary>사진 한 장 900원에 무엇을 주고, 어디까지 무료로 둘까?</summary><div class="in">
-  <p>모먼트 한 장으로 약속 전에 사진을 골라 먼저 말을 겁니다. 그날 주고받은 말도 사진과 함께 남습니다. 전송할 때 한 장을 쓰고, 다음 만남까지 한 번만 쓸 수 있습니다. 무료로 약속 시간까지 건너뛰어도 이야기는 이어집니다.</p>
-  <p>찍어 둔 하루를 얼마나 자주 다시 열어 보는지, 약속 전에 먼저 말을 거는지 따로 봅니다. 구매로 신뢰를 얻거나 중요한 장면이 열리지는 않습니다. 전송 취소율과 무료 이용자의 완주율도 함께 확인합니다.</p>
-  <p>출시 후 검토할 상품은 모먼트 5장 3,900원, 멤버 보이스 1,900원, 데뷔 포토북 4,900원입니다. 모두 가격 가설입니다. 5장 묶음이 단품을 대체하는 정도부터 확인합니다.</p>
-  <a class="pm-under" href="../play/full.html?moments=demo">게임 안에서 사진첩 열기 →</a>
- </div></details>
-</section>
-<section class="v-beat" id="debut" data-step="04 소라네 데뷔" data-short="세 팬이 한 무대를 보는 순간">
- <p class="pm-label">04 &nbsp; 세이코, 미오, 리카의 첫 방송</p>
- <h2>모두가 아는 안무가 된<br><em>그날의 손인사</em></h2>
- <div class="park">
-  <img loading="lazy" src="../play/cg-s6-claw.webp" alt="폐장 직전 놀이공원에서 토끼 머리띠를 쓴 나연">
-  <div><small>놀이공원, 데뷔조 발표를 기다리던 밤</small><q>저, 그 무대에 진짜 서고 싶어요.</q><p>정문에서 손을 흔들자 토끼 귀가 눈앞으로 툭 떨어졌다. 나연 씨는 손을 내리고도 한참 웃었다.</p>
-  <button id="wave-now" class="walk">그 손인사를 무대에서 보기 ▶</button></div>
- </div>
- <p class="take"><b>강나연이 세이코라는 이름으로 데뷔합니다.</b> 미오를 만나러 온 사람과 리카를 기다려 온 사람도 오늘은 같은 무대를 봅니다.</p>
- <div class="steps"><span>데뷔조 발표</span><i>→</i><span>세 멤버의 연습</span><i>→</i><span>첫 녹음</span><i>→</i><span>음악방송</span></div>
- <figure class="ny-movie" id="stage">
-  <video id="show" preload="none" playsinline controls poster="../assets/nayeon/broadcast.png?v=stage-v6" src="../play/nakcha.mp4?v=stage-v6" aria-label="소라네의 데뷔곡 낙차, 한국어 가사 자막 제공"></video>
-  <figcaption><b>SORANE &nbsp; 〈낙차〉</b><span>47초, 한국어 합성 보컬로 만든 무대 시연</span></figcaption>
- </figure>
- <div class="lyrics" role="group" aria-label="같은 곡에서 달라지는 손인사">
-  <button data-lyric="10.2"><time>00:10</time>저기 네가 손을 흔들어</button>
-  <button data-lyric="35.8"><time>00:35</time>내가 먼저 손을 흔들게</button>
- </div>
- <p class="story-note">누구나 객석을 향한 인사로 듣습니다. 데뷔 전 이야기를 아는 팬에게는 놀이공원에서 토끼 귀가 툭 떨어지던 밤까지 들립니다. <b>함께 부르는 사람이 늘수록, 그 작은 인사를 먼저 알았던 시절이 더 특별해집니다.</b></p>
- <div class="cue-intro"><strong>세 팬이 돌려 본 순간</strong><span>댓글을 누르면 그 장면부터 재생됩니다.</span></div>
- <div class="ny-cuts" role="group" aria-label="멤버별 장면부터 재생">
-  <button type="button" data-at="32.4" aria-controls="show"><time>00:32</time><b>미오 팬</b><span>손뼉 치기 직전에 세이코랑 눈 마주치는 거 보셨어요?</span></button>
-  <button type="button" data-at="34.6" aria-controls="show"><time>00:34</time><b>리카 팬</b><span>저 리카 웃는 거 보러 왔다가 미오까지 보고 가요 ㅋㅋ</span></button>
-  <button type="button" data-at="35.9" aria-controls="show"><time>00:35</time><b>세이코 팬</b><span>저 손인사 보셨어요? 진짜 맨 뒷줄까지 보고 흔들어 줘요.</span></button>
- </div>
- <div id="video-help" role="status"></div>
- <h3>방송이 끝난 뒤, 내게 온 카톡</h3>
- <div class="post-air">
-  <div class="notify"><span class="selfie"></span><div><small>강나연 &nbsp; 새벽 1:00</small><strong id="night-text" aria-live="polite">…자요?</strong></div></div>
-  <div id="night-log" class="texts" aria-live="polite" hidden></div>
-  <div class="night-actions"><button id="night" class="walk">답장하기 →</button><button id="night-alt" class="walk" hidden></button></div>
- </div>
- <p id="memory-proof" class="v-note"></p>
- <p class="take"><b>오늘 세이코가 선 무대는 하나지만, 새벽에 나연과 나눌 이야기는 사람마다 다릅니다.</b> 데뷔 전의 대화와 고쳐 준 기억까지 AI가 이어받아, 팬마다 다른 사적인 연락을 이어 가는 구상입니다.</p>
- <div class="ny-actions"><a href="../play/demo.html" class="pm-cta">데뷔와 팬 활동 플레이 →</a><a class="pm-under" href="../play/full.html?encore=public">처음 온 팬으로 보기</a></div>
- <p class="v-note">이 페이지는 본편을 각색한 선택형 시연입니다. 댓글과 카톡은 대본이며, 사적 연락을 사양해도 공개 활동을 볼 수 있습니다. 미오와 리카는 이야기 소개만 볼 수 있습니다.</p>
-</section>
-<section class="v-beat" id="business" data-step="05 음악 사업" data-short="한 곡을 함께 듣고 다시 게임으로">
- <p class="pm-label">05 &nbsp; 첫 싱글 발매와 음악방송 출연 계획</p>
- <h2>좋아하는 멤버는 달라도<br><em>다음 무대는 함께 만든다</em></h2>
- <p class="story-note">세이코, 미오, 리카 중 한 명만 좋아해도 팬들이 한자리에 모이는 이유가 있습니다. <b>내가 응원하는 사람이 더 큰 무대에 서려면 소라네의 다음 곡이 잘돼야 하니까요.</b></p>
- <div class="listening">
-   <div class="session-head"><strong>소라네 감상회</strong><small>팬 커뮤니티 시연</small></div>
-   <div id="club-talk" aria-live="polite"></div>
-   <div id="club-choices" class="twoway" role="group" aria-label="팬들과 함께할 활동"></div>
- </div>
- <p class="story-note">누군가는 장면을 찾아 주고, 누군가는 사람을 모읍니다. 자주 만나는 사이에 내 역할이 생깁니다. 이 경험이 다음 감상회 참여와 공연 재구매로 이어지는지 확인합니다.</p>
- <div class="release">
-  <figure><img src="../assets/nayeon/yeoul.webp" alt="소라네의 미오, 세이코, 리카" loading="lazy"><figcaption><small>소라네 &nbsp; 첫 싱글 시안</small><b>낙차</b></figcaption></figure>
-  <div>
-   <div class="route" role="group" aria-label="데뷔 이후의 사업 순서">
-   <button data-route="0" aria-pressed="true">발매일</button><button data-route="1" aria-pressed="false">첫 주</button><button data-route="2" aria-pressed="false">공연</button><button data-route="3" aria-pressed="false">다음 날</button></div>
-   <div id="release-copy" aria-live="polite"></div>
-   <audio id="single" aria-label="낙차 시연 음원" controls preload="metadata" src="../assets/nayeon/nakcha.mp3"></audio>
-   <button id="next-route" class="walk">다음 일정 →</button>
-  </div>
- </div>
- <p class="take">게임에서는 모먼트 한 장을 간직하고, 음반에서는 그 시절의 목소리를 소장하고, 공연에서는 관객이 먼저 손을 흔듭니다. <b>다음 곡이 나올 때마다 다시 만날 이유가 생깁니다.</b></p>
- <p class="v-note">발매와 판매 일정은 사업 제안입니다. 시연곡은 합성 보컬로 제작했습니다. 정식 활동에는 실연자의 가창과 퍼포먼스, 음악과 영상의 권리 확보, 개인별 기억을 관리하는 비용이 필요합니다.</p>
-</section>
-<section class="v-beat" id="rescene" data-step="06 리센느" data-short="원이의 거제를 먼저 알았다면">
- <p class="pm-label">06 &nbsp; 리센느의 원이와 거제 이야기</p>
- <h2>리센느가 잘되면<br><em>왜 나까지 뿌듯할까?</em></h2>
+ <details class="v-more" id="rescene"><summary>왜 나연의 성공이 내 성공이 될까? <span>결핍 공명, 리센느</span></summary>
+ <div class="in">
+  <p>나를 알아준 사람이 내가 지키고 싶던 가치까지 지켜 낸다면, 그 사람이 세상에서 성공하는 게 내 성공처럼 느껴질 수 있습니다. 누군가의 꿈을 내 일처럼 돕게 되는 이 과정을 저는 <b>결핍 공명</b>이라고 불렀습니다.</p>
  <div class="geoje">
   <div><small>안녕하세요원이입니다잘부탁드립니다</small><q>덕연이 딸</q>
   <p>무대 위에서 보던 원이가 거제에선 동네 어르신들에게 이렇게 자신을 소개합니다. 화려한 모습과 구수한 사투리가 한 사람 안에서 자연스레 이어졌습니다.</p>
@@ -988,14 +971,19 @@ img.zoom{cursor:zoom-in}
   </div>
  </div>
  <p class="take"><b>제가 원이를 응원하는 이유는 여기에 있습니다.</b> 누군가는 고향과 말투를 감춰야 유리하다고 느꼈을 겁니다. 가장 화려한 무대에 선 사람이 그 뿌리를 자랑스러워한다면, 그 사람의 성공이 내가 살아온 삶을 긍정하는 일처럼 느껴질 수 있습니다.</p>
- <div class="bridge"><div><b>리센느</b><span>거제 영상</span><i>→</i><span>무대 밖의 원이</span><i>→</i><span>다시 듣는 노래</span></div>
- <div><b>소라네</b><span>스토리챗</span><i>→</i><span>함께한 연습생 시절</span><i>→</i><span>함께 키울 첫 곡</span></div></div>
- <p class="story-note">강나연의 게임이 원이의 유튜브처럼 한 사람을 먼저 알게 해 줍니다. 여기에 <b>그 사람이 나에게 답해 준 기억</b>까지 남길 수 있습니다.</p>
- <p class="v-note">결핍 공명은 이재민이 이 사례를 해석한 관점입니다. 모든 팬의 동기가 같다고 가정하지 않습니다. 모금은 자발적 참여 사례이며 매출과 구분합니다.</p>
-</section>
-<section id="reference" class="v-beat" data-step="07 플레이브" data-short="팬과 만든 기억이 무대에 오르다">
- <p class="pm-label">07 &nbsp; 플레이브의 사업 구조</p>
- <h2>방송을 보던 팬이<br><em>무대에서 알아본 몸짓</em></h2>
+  <p>거제에서 자라지 않았어도 원이에게서 자기 삶의 한 부분을 볼 수 있습니다. 거제 영상처럼, 스토리챗을 통해 무대에 오르기 전의 나연을 먼저 만나게 한 이유입니다. 공개 기록은 팬이 실제로 한 일을 보여 줍니다. 그 마음을 읽는 방식은 제 해석입니다.</p>
+ <details class="v-more"><summary>라캉의 RSI에서 결핍 공명 이론까지</summary><div class="in">
+  <p>제게 출발점은 한 가지 모순이었습니다. 많은 사람이 공감할 수 있으면서도, 어떻게 각자는 ‘내가 알아봤다’고 느낄 수 있을까?</p>
+  <dl class="simple"><div><dt>실재계</dt><dd>말로 다 설명할 수 없는 상실의 자리를 나연의 삶에 남겼습니다. 데뷔해도 아버지의 부재는 사라지지 않습니다.</dd></div>
+  <div><dt>상징계</dt><dd>집에선 맏이, 매장에선 다정한 직원입니다. 책임을 다하는 동안 자기 욕망은 표정과 습관 뒤에 숨어 있습니다.</dd></div>
+  <div><dt>상상계</dt><dd>자기 몫을 미뤄 온 사람은 나연에게서 자신을 보고, 나연이 무대에 서는 일에 자신이 미뤄 온 꿈을 겹쳐 볼 수 있습니다.</dd></div></dl>
+  <p>자기 꿈을 미룬 적이 있어야만 나연을 응원할 수 있을까요? 다른 사람의 수고를 당연하게 여기지 않는 나연을 보고, 묵묵히 남을 챙겨 온 자기 삶이 존중받는다고 느낄 수도 있습니다. 대중이 그 사연까지 알 필요는 없습니다.</p>
+  <p>큰 성과가 늦어져도 다음 무대를 조금씩 키워 가는 일이 팬들을 모읍니다. 결핍 공명은 여러 동기 중 하나입니다. 대화의 설렘, 외모와 음악 자체도 사람을 끌어당깁니다.</p>
+  <p><a target="_blank" rel="noopener noreferrer" href="https://plato.stanford.edu/entries/lacan/">라캉의 세 질서</a>에서 착안한 기획자의 해석입니다. 공명과 자발적 응원의 관계는 이 게임에서 검증할 과제입니다.</p>
+ </div></details>
+ </div></details>
+ <details class="v-more" id="reference"><summary>팬과의 기억이 안무가 된 사례 <span>플레이브</span></summary>
+ <div class="in">
  <p>플레이브의 하민은 팬들이 기억하는 라이브 방송의 유행어나 멤버들의 헬스 포즈를 안무에 녹인다고 설명했습니다. <a class="source" href="https://magazine.weverse.io/article/view/1246">멤버 인터뷰 ↗</a></p>
  <div class="market">
   <div><h3>어디서 팬이 됐을까?</h3>
@@ -1010,9 +998,7 @@ img.zoom{cursor:zoom-in}
    <p>재생 횟수와 음반 판매량은 각각의 실적입니다. 몇 명이 두 활동을 함께 했는지는 알 수 없습니다.</p>
   </div>
  </div>
- <div class="bridge"><div><b>플레이브</b><span>공개 라이브</span><i>→</i><span>함께 만든 몸짓</span><i>→</i><span>무대와 음반</span></div>
- <div><b>소라네</b><span>일대일 대화</span><i>→</i><span>함께 겪은 손인사</span><i>→</i><span>함께 듣는 첫 곡</span></div></div>
- <p class="story-note">플레이브에는 팬들이 함께 본 방송이 있고, 소라네에는 각자 나눈 대화가 있습니다. 두 경우 모두 노래 한 소절에 먼저 만난 사람만의 기억을 담을 수 있습니다. 이 기억이 음반 구매를 얼마나 늘렸는지는 위 실적만으로 판단할 수 없습니다.</p>
+  <p>소라네는 개인 대화에서 나눈 손인사를 모두가 즐길 수 있는 후렴으로 옮겼습니다. 이름이나 대화 내용은 당사자에게만 남깁니다. 같은 무대가 끝나도 AI는 데뷔 전에 각자가 고친 기억을 따라 다르게 말을 겁니다.</p>
  <details class="v-more"><summary>블래스트의 2025년 매출 855억 원은 어디서 나왔을까?</summary><div class="in">
   <p>블래스트 전사 매출 약 855억 원, 영업이익 약 202억 원입니다. 재화 567.9억 원과 용역 287.2억 원으로 나뉘며 음원만의 수익과 개별 계약 요율은 확인되지 않습니다. <a target="_blank" rel="noopener noreferrer" href="https://news.mtn.co.kr/article/2026101915535632323">감사보고서 인용 보도</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.newsepoch.co.kr/news/vlast-plave-revenue-agency">매출 구성</a></p>
   <dl class="simple">
@@ -1036,63 +1022,14 @@ img.zoom{cursor:zoom-in}
    <div><dt><a target="_blank" rel="noopener noreferrer" href="https://ch.netmarble.com/Newsroom/PressRelease/Detail?bbs_code=1014&amp;post_seq=6310">넷마블 아이돌 연희</a></dt><dd>게임 로비와 외부 음원 사이트에서 곡을 공개했습니다. 소라네는 발매일에 게임에서 멤버와 같은 노래를 듣게 합니다.</dd></div>
   </dl>
  </div></details>
-</section>
-<section class="v-beat" id="launch" data-step="08 사업 판단" data-short="첫 활동 비용을 회수할 조건">
- <p class="pm-label" id="revenue">08 &nbsp; 첫 활동기 손익 실험 &nbsp; / &nbsp; 출시 전 가정</p>
- <h2>음반과 공연이 각각 흑자여도<br><em>첫 활동은 적자일 수 있습니다</em></h2>
- <p>1만 명이 게임을 시작한 상황을 가정했습니다. 음반 500장과 공연 240석을 팔면 두 상품은 각각 제작비를 회수합니다. 그래도 음원 제작비와 AI 대화비까지 빼면 첫 활동에 <b>307만 원이 부족합니다.</b></p>
- <p class="story-note">저라면 음반 발주와 대관을 확정하기 전에 취소를 뺀 유료 예약부터 확인하겠습니다. 아래에서 판매량과 AI 사용 범위를 바꿔 보세요. 한 사람이 여러 번 살 수 있으므로 판매량으로 구매자 수를 추정하지 않습니다.</p>
- <div class="economy">
-  <div class="kpis" aria-live="polite"><div>상품 총결제액<b id="gross"></b></div><div>활동기 잔액<b id="net"></b></div><div>시작자 1명당 잔액<b id="per"></b></div></div>
-  <div id="mix" aria-hidden="true"></div>
-  <div class="calc-head"><small>상품과 단가</small><small>판매 수량</small><small>상품별 잔액</small></div>
-  <div id="sales"></div>
-  <div class="calc-end">
-   <label>음원 순정산금 <span><input id="stream" type="number" value="0" min="0" max="10000" step="1" inputmode="decimal"> 만 원</span></label>
-   <label>AI 대화비 <select id="inference"><option value="1000000">일부 사용, 100만 원</option><option value="7406000">전 구간, 740.6만 원</option></select></label>
-  </div>
-  <details class="v-more"><summary>제작비 조절과 산식 보기</summary><div class="in">
-   <div class="cost-edit" id="estimates"></div>
-   <p>상품별 잔액은 환불분을 뺀 판매 수량에 건당 기여액을 곱하고 상품 고정비를 뺀 값입니다. 기여액은 세금, 수수료, 제작과 배송 등 변동비를 뺀 가정값입니다.</p>
-   <p>활동기 잔액에는 상품별 잔액과 음원 순정산금을 더하고 AI 비용과 공통 음원 제작비를 뺍니다. 상품을 출시한 상태여서 판매가 0건이어도 고정비가 듭니다. 장기 기억의 저장과 관리, 공통 개발비, 광고비와 본사 비용은 제외했습니다.</p>
-   <p>AI 일부 사용은 1만 명에게 인당 100원을 배정한 가정이고, 전 구간은 개발판 자동 완주 1회 추정 비용을 1만 판으로 환산한 값입니다. 실제 이용량은 미측정입니다.</p>
-  </div></details>
-  <p id="decision" role="status"></p>
-  <div class="calc-end"><button id="more-fans" type="button" class="walk">음반 630장, 공연 300석이라면 →</button><button id="reset" type="button">초기화</button></div>
- </div>
- <p class="v-note">정식 발매 전이라 순정산금은 0원에서 시작합니다. <a target="_blank" rel="noopener noreferrer" href="https://artists.spotify.com/ko/royalties-guide">스트리밍 정산 방식</a>과 계약별 배분이 달라 재생 수에 고정 단가를 곱하지 않습니다. 원반 권리와 유통 조건을 확보한 뒤 정산서상 회사 몫만 반영합니다.</p>
- <p class="story-note"><b>300석이 모두 팔리고 음반을 630장 팔아도, 기본 제작비 가정에서 남는 돈은 5천 원입니다.</b> 전 구간에 AI를 쓰면 같은 판매량에서 640만 1천 원이 부족합니다. 장기 기억 유지비와 공통 개발비, 광고비까지 감당할 여력이 생길 때까지는 대화가 꼭 필요한 장면부터 시험하겠습니다.</p>
- <div class="lift">
-   <h3>음악만 냈을 때보다 얼마나 더 팔아야 할까?</h3>
-   <p>위 판매량 중 게임이 있어서 추가로 팔린 수량만 골라 보세요. 음원과 공연 제작비는 두 경우에 같다고 가정합니다.</p>
-   <div class="lift-row"><label for="lift-album">추가 음반</label><input id="lift-album" type="range" min="0" max="500" value="0"><output for="lift-album"></output></div>
-   <div class="lift-row"><label for="lift-seat">추가 관객</label><input id="lift-seat" type="range" min="0" max="240" value="0"><output for="lift-seat"></output></div>
-   <p id="lift-result" role="status"></p>
-   <details class="v-more"><summary>운영비를 더하고 판단 근거 보기</summary>
-     <div class="in"><label>게임 추가 비용 <input type="number" id="lift-cost" min="0" max="10000" value="0" inputmode="numeric">만 원</label>
-     <p>모먼트 기여액과 추가 음반, 객석의 기여액에서 모먼트 고정비, AI 대화비, 입력한 개발비와 장기 기억 관리비 등을 뺍니다. 키링과 음원 정산금은 같다고 봅니다. 이 차액은 위 활동기 전체 손익에 다시 더하지 않습니다.</p>
-     <p>같은 신곡을 소개할 때 체험 초대 여부를 무작위로 나눕니다. 두 집단의 취소를 제외한 예약 차이로 추가 수요를 추정하고 다음 곡의 재구매까지 확인한 뒤 투자 범위를 정합니다.</p></div>
-   </details>
- </div>
- <details class="v-more"><summary>어떤 결과가 나오면 투자를 멈출까?</summary><div class="in">
-  <p><b>① 관계가 남았나.</b> 동의한 신규 참여자를 무작위로 나눠 같은 장면에서 기억을 되짚는 답과 일반 안부를 비교합니다. ‘나를 이해했다고 느꼈다’는 자발적 응답과 중도 이탈을 확인합니다.</p>
-  <p><b>② 성공에 직접 힘을 보탰나.</b> 응원하고 싶은 이유를 자유롭게 듣습니다. 내 삶을 긍정받았다고 말한 사람과 다른 이유를 든 사람이 실제로 공개 무대를 소개하는 비율을 비교합니다. 자발적인 답변과 소개의 연관성만 볼 수 있습니다.</p>
-  <p><b>③ 노래를 다시 찾았나.</b> 같은 무대를 보여주되 한쪽만 손인사의 사연을 앞에서 경험합니다. 노출 시간과 재생 조건을 맞추고 7일 내 자발적 재생, 다른 멤버 장면 선택, 신규 유입을 비교합니다. 외부 링크 클릭은 음원 재생으로 세지 않습니다.</p>
-  <p><b>④ 다음 활동에도 함께하나.</b> 첫 감상회에서 다른 팬과 교류한 사람과 혼자 본 사람의 다음 감상회 참여율을 비교합니다. 첫 구매자의 재구매율, 기존 플레이어의 게임 복귀율, 음악을 듣고 유입된 사람의 첫 플레이는 따로 봅니다.</p>
-  <p><b>발주와 대관 기준.</b> 기본 가정의 상품별 고정비 회수 기준은 음반 400장, 공연 200석입니다. 반복 청취가 늘지 않으면 곡과 연출부터 고치고, 총비용을 감당하지 못하면 규모를 줄이거나 발주를 보류합니다.</p>
  </div></details>
- <div class="finish">
-  <div class="winter t8" role="img" aria-label="헤드폰을 끼고 첫 녹음 중인 세이코"></div>
-  <div><small>첫 녹음 날의 모먼트</small><q>마지막 후렴은 셋이 나란히 서서 불렀어요.</q><p>노래를 듣고 찾아온 사람에게는 이 사진이 나연과 나눌 첫 대화가 됩니다.</p>
-   <a class="pm-under" href="#first-play">처음 만난 날로 돌아가기 ↑</a></div>
- </div>
- <p class="v-note">원기획, 결핍 공명 이론, 사업 설계 이재민. 개발, 이미지, 시연용 영상과 보컬에 AI를 활용했습니다. 판매와 정식 데뷔는 사업 제안입니다. <a href="../play/CREDITS.md">제작 정보</a></p>
+ <div class="bottom"><a href="../play/full.html" class="go">게임 본편 열기 <span>↗</span></a><a href="#begin">처음으로 ↑</a></div>
+ <small>기획 이재민　/　AI 이미지, 영상, 합성 보컬과 대본으로 만든 시연입니다. <a href="../play/CREDITS.md">제작 정보</a></small>
 </section>
-</div></div>
+</div>
 </main>
 <nav class="v-foot" aria-label="다른 프로젝트"><a href="../index.html#projects"><small>처음으로</small><b>프로젝트 모아 보기</b></a><a href="ai.html#ai-review"><small>이전 프로젝트</small><b>Steam Review Lab</b></a><a href="whostail.html"><small>다음 프로젝트</small><b>Who's Tail</b></a></nav>
 <script>
-/* v42 공용: 테마, 진행 막대, 논지 줄(왼쪽), 토글, 화면에 들어온 영상만 재생 */
 (function(){
   var root=document.documentElement, KEY='jaemin-portfolio-theme';
   var saved=null; try{saved=localStorage.getItem(KEY);}catch(e){}
@@ -1111,59 +1048,7 @@ img.zoom{cursor:zoom-in}
     var upd=function(){tick=false; var h=document.documentElement, p=h.scrollTop/((h.scrollHeight-h.clientHeight)||1); bar.style.transform='scaleX('+Math.max(0,Math.min(1,p))+')';};
     window.addEventListener('scroll',function(){if(!tick){tick=true; requestAnimationFrame(upd);}},{passive:true}); upd();
   }
-
-  /* 논지 줄: 각 장면의 단계와 제목만 이어 놓는다. 이것만 읽어도 논리가 보이게 */
-  var spine=document.querySelector('.v-spine ol'), beats=[].slice.call(document.querySelectorAll('.v-beat[data-step]'));
-  if(spine&&beats.length){
-    beats.forEach(function(s,i){
-      if(!s.id) s.id='b'+(i+1);
-      var h=s.querySelector('h2'), li=document.createElement('li'), a=document.createElement('a');
-      a.href='#'+s.id; a.innerHTML='<span>'+s.getAttribute('data-step')+'</span><b></b>';
-      a.querySelector('b').textContent=(s.getAttribute('data-short')||(h?h.textContent:'')).trim();
-      li.appendChild(a); spine.appendChild(li);
-    });
-    var links=[].slice.call(spine.querySelectorAll('a'));
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
-        links.forEach(function(a){a.removeAttribute('aria-current');});
-        var a=spine.querySelector('a[href="#'+e.target.id+'"]'); if(a){a.setAttribute('aria-current','true');
-          if(a.scrollIntoView&&window.innerWidth<=1040) spine.parentElement.scrollLeft=a.offsetLeft-(spine.parentElement.clientWidth-a.offsetWidth)/2;}
-      }});},{rootMargin:'-40% 0px -55% 0px'});
-      beats.forEach(function(s){io.observe(s);});
-    }
-  }
-
-  /* 토글 */
-  [].slice.call(document.querySelectorAll('.v-seg[data-for]')).forEach(function(seg){
-    var target=document.getElementById(seg.getAttribute('data-for')), bs=[].slice.call(seg.querySelectorAll('button[data-v]'));
-    if(!target) return;
-    var set=function(v){target.setAttribute('data-v',v); bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===v?'true':'false');});};
-    bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-v'));});});
-    set(target.getAttribute('data-v')||bs[0].getAttribute('data-v'));
-  });
-
-  /* 그림 크게 보기: img.zoom을 누르면 화면 가득 */
-  var zooms=[].slice.call(document.querySelectorAll('img.zoom'));
-  if(zooms.length){
-    var lb=document.createElement('div'); lb.className='v-lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-label','그림 크게 보기');
-    lb.innerHTML='<img alt="">'; document.body.appendChild(lb);
-    var li=lb.querySelector('img'), close=function(){lb.classList.remove('on');};
-    zooms.forEach(function(im){im.tabIndex=0; var open=function(){li.src=im.currentSrc||im.src; li.alt=im.alt; lb.classList.add('on');};
-      im.addEventListener('click',open); im.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault(); open();}});});
-    lb.addEventListener('click',close); document.addEventListener('keydown',function(e){if(e.key==='Escape') close();});
-  }
-
-  /* 소리 없는 짧은 영상은 화면에 들어올 때만 재생 */
-  var vids=[].slice.call(document.querySelectorAll('video[data-auto]'));
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(vids.length&&'IntersectionObserver' in window&&!reduce){
-    var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target; if(e.isIntersecting){var p=v.play(); if(p&&p.catch) p.catch(function(){});} else v.pause();});},{threshold:.4});
-    vids.forEach(function(v){v.muted=true; v.playsInline=true; vio.observe(v);});
-  }
 })();
-
-/* Native disclosures and the shared segment controls. */
-
 </script>
 <script>
 ;(()=>{
@@ -1171,6 +1056,7 @@ img.zoom{cursor:zoom-in}
  if ('VTTCue' in window && movie.addTextTrack) {
    const words = [[0.0, "처마 끝에 매달린 빗방울"], [3.4, "하나 둘 셋 먼저 뛰어내려"], [6.9, "발끝만 보던 내가 고개를 들어"], [10.2, "저기 네가 손을 흔들어"], [12.4, "꼭대기에서 세상이 멈춘 찰나"], [15.2, "눈을 뜰래 이젠"], [18.72, "아찔한 낙차 내 맘이 쿵"], [22.1, "떨어지는 순간에 날아올라"], [25.6, "반짝인 널 따라 한 번 더 쿵"], [29.0, "반짝인 널 따라 한 번 더 쿵"], [32.36, "저 멀리 맨 끝자리까지"], [35.8, "내가 먼저 손을 흔들게"], [39.28, "이 높이만큼 널 좋아해"], [42.9, "하나 둘 셋"], [45.0, "낙차!"]];
    const track = movie.addTextTrack('captions', '한국어 가사', 'ko');
+   track.mode='showing';
    words.forEach(([at, line], i) => track.addCue(new VTTCue(at, words[i+1]?.[0] ?? 46.733, line)));
  }
 
@@ -1179,52 +1065,13 @@ const put=(s,v)=>$(s).textContent=v
 const press=(sel,el)=>all(sel).forEach(b=>b.setAttribute('aria-pressed',String(b===el)))
 function wire(sel,fn){all(sel).forEach((btn,i)=>btn.addEventListener('click',()=>fn(i,btn)))}
 let activeMemory=null
-function remember(wait){
- const s=all('[data-recall]')
- press('[data-recall]',s[wait?0:1])
- put('#echo-type',activeMemory ? (activeMemory.waited===wait?'내 선택에 돌아온 말':'다른 선택을 했다면'):'몇 주 뒤, 대사 비교')
- put('#echo-line',wait?'그날 편의점에서 눈 떴을 때요. 옆에 계셔서 좋았어요. …저도 그냥 옆에 있을게요.':'그날 편의점에서 저 추울까 봐 깨워 주셨잖아요. 저만 한참 얘기했네요. 오늘 하루 어떠셨어요?')
-}
-wire('[data-recall]',i=>remember(i===0))
-const proof={
- noticed:['따뜻할 때 같이 먹어요. 반씩 나눌까요?','…제 접시 비어 있는 거 보셨어요? 그래서 같이 먹자고 하신 거예요?','네. 제 앞접시만 자꾸 차길래요.','…잘 보시네요. 저도 배고팠어요.'],
- corrected:['따뜻할 때 같이 먹어요. 반씩 나눌까요?','…제 접시 비어 있는 거 보셨어요? 그래서 같이 먹자고 하신 거예요?','아뇨, 제가 혼자 먹으면 심심해서요.','아, 제가 넘겨짚었네요. 그럼 저 이거 먹을게요.'],
- takeout:['포장은 벌써 부탁하셨어요?','네, 여기 식어도 맛있거든요. 집에서도 좋아해요.']
-}
-function showProof(){
- const d=activeMemory?.dinner||'corrected', host=$('#my-reading')
- const tag=document.createElement('small')
- tag.textContent=activeMemory?'야시장, 내가 나눈 대화':'다른 장면에서 오해를 풀어 본다면'
- const dl=document.createElement('dl')
- proof[d].forEach((line,i)=>{
-  const who=document.createElement('dt'), what=document.createElement('dd')
-  who.textContent=i%2?'나연':'나';what.textContent=line
-  dl.append(who,what)
- })
- host.replaceChildren(tag,dl)
-}
-showProof()
-const images=[
- ['../assets/nayeon/intro-media/c2-plate.webp','내 접시를 채우느라 자기 앞접시는 비어 있었다.','“저도 먹으려고 집었다가 자꾸 그쪽에 놓게 돼서요.”','아버지를 잃고 동생들을 챙겨 온 나연은 무얼 먹고 싶은지조차 자기한테 묻는 일이 드뭅니다.','내 얘기라면 →'],
- ['../assets/nayeon/intro-media/cg-s3-asleep.webp','잠깐 쉬는 사이 잠이 든 나연.','나는 왜 저 접시부터 봤을까?','나도 바쁜 날엔 늘 괜찮다고 말했었다. 그러고 보니 나연 씨는 오늘 저녁을 먹었을까?','그 마음은 어디로 갈까? →'],
- ['../play/cg-s6-claw.webp','데뷔조 발표를 기다리던 밤, 놀이공원에서.','“저, 그 무대에 진짜 서고 싶어요.”','늘 동생들한테 묻던 질문을 나연이 자신에게 던졌다. 내가 하고 싶은 건 뭘까.','그 무대에 선다면 →'],
- ['../assets/nayeon/broadcast.png?v=stage-v6','소라네의 첫 음악방송.','“나연 씨 노래 나왔어. 한 번만 들어 볼래?”','늘 제 몫을 뒤로 미뤘던 사람이 드디어 자기 노래를 부른다. 친구한테 이 노래를 들려주고 싶다.','처음 장면으로 ↺']
-]
-let layer=0
-function setLayer(i){
- layer=i
- const [url,alt,title,copy,go]=images[i]
- press('[data-layer]',all('[data-layer]')[i])
- $('#mirrorpic').src=url;$('#mirrorpic').alt=alt
- put('#mirrorcap',alt);put('#reflection h3',title);put('#reflection p',copy);put('#turn-mirror',go)
-}
-wire('[data-layer]',setLayer);$('#turn-mirror').onclick=()=>setLayer((layer+1)%images.length)
+const images=[['../assets/nayeon/intro-media/c2-plate.webp'],['../assets/nayeon/intro-media/cg-s3-asleep.webp']]
 const posts=[
  ['야시장','사진첩을 정리하다가 발견한 겨울 저녁. 여기 국물은 두 번 드세요.','소금한꼬집','사진만 봐도 손이 따뜻해지는 것 같아요.','내 앞접시만 자꾸 차고, 나연 씨 접시는 한참 비어 있었다.','저날 제 앞접시만 자꾸 채워 주셨잖아요.','아 보셨어요? 저도 먹으려고 집었다가 자꾸 그쪽에 놓게 돼서요 ㅎㅎ','어묵과 접시가 놓인 시장 식탁'],
  ['오늘 아침','오늘은 해보다 먼저 일어났습니다. 버스 맨 뒷자리에서 보는 아침.','노을수집가','부지런한 아침이네요. 이 시간 하늘 정말 예뻐요.','편의점 파라솔 아래에서 꾸벅꾸벅 졸던 밤. 그날은 곁에서 깨기를 기다렸다.','편의점 앞에서 잠깐 눈 붙이던 날 생각나요. 오늘은 맨 뒷자리네요 ㅎㅎ','아 편의점 ㅋㅋ 그날 기다려 주셔서 고마웠어요. 오늘은 한 정거장 전에 깼어요','버스에서 눈을 감고 있는 나연'],
  ['비 온 뒤','비가 그치면 꼭 한 번씩 해가 나요. 오늘도 많이 웃는 하루 보내세요!','솜구름','이 웃음 보러 왔어요. 덕분에 기분 좋아졌어요.','비 오던 날, 나연 씨가 보여 준 평가표 맨 아래에는 “웃는 얼굴이 늘 똑같음”이라고 적혀 있었다.','그날 적힌 말이 생각났어요. 이 사진은 어떤 날이에요?','저도 그 한 줄 생각나서 한참 골랐어요. 근데 이건 제일 처음 찍은 거예요','비 갠 뒤 젖은 앞머리를 쓸어 올리는 나연']
 ]
-let pos=2, nightStep=0
+let pos=0, nightStep=0
 const album=new Map()
 const mb=$('#message-box'), actions=$('#message-choices')
 function revealMessage(){
@@ -1256,7 +1103,7 @@ function setPost(i){
  pos=i
  const rec=activeMemory
  posts[0].splice(4,3,...(rec&&!rec.plate?['나연 씨와 나란히 앉아 야시장에서 분식을 먹었다.','국물 두 번은 어떻게 아세요?','제가 세 번 받아 봤거든요. 세 번째는 좀 부끄러웠어요 ㅎㅎ']:['내 앞접시만 자꾸 차고, 나연 씨 접시는 한참 비어 있었다.','저날 제 앞접시만 자꾸 채워 주셨잖아요.','아 보셨어요? 저도 먹으려고 집었다가 자꾸 그쪽에 놓게 돼서요 ㅎㅎ']))
- posts[1].splice(4,3,...(!rec||rec.waited?['편의점 파라솔 아래에서 꾸벅꾸벅 졸던 밤. 그날은 곁에서 깨기를 기다렸다.','편의점 앞에서 잠깐 눈 붙이던 날 생각나요. 오늘은 맨 뒷자리네요 ㅎㅎ','아 편의점 ㅋㅋ 그날 기다려 주셔서 고마웠어요. 오늘은 한 정거장 전에 깼어요']:['편의점 앞에서 잠든 나연 씨가 추울까 봐 이름을 불러 깨웠다. 연습생이라고 털어놓은 밤이었다.','그날 편의점 앞에서 연습 노트 봤잖아요. 오늘도 연습하러 가요?','네 ㅎㅎ 오늘은 버스에서 졸다가 한 정거장 일찍 깼어요']))
+ posts[1].splice(4,3,...(rec?.waited!==false?['편의점 파라솔 아래에서 꾸벅꾸벅 졸던 밤. 그날은 곁에서 깨기를 기다렸다.','편의점 앞에서 잠깐 눈 붙이던 날 생각나요. 오늘은 맨 뒷자리네요 ㅎㅎ','아 편의점 ㅋㅋ 그날 기다려 주셔서 고마웠어요. 오늘은 한 정거장 전에 깼어요']:['편의점 앞에서 잠든 나연 씨가 추울까 봐 이름을 불러 깨웠다. 연습생이라고 털어놓은 밤이었다.','그날 편의점 앞에서 연습 노트 봤잖아요. 오늘도 연습하러 가요?','네 ㅎㅎ 오늘은 버스에서 졸다가 한 정거장 일찍 깼어요']))
  if(rec?.dinner==='corrected')posts[0].splice(4,3,'혼자 먹으면 심심하다고 하자 나연 씨가 튀김을 한입 베어 물었다.','혼자 먹으면 심심하다고 했던 집이네요.','맞아요 ㅎㅎ 다음에 저랑 또 반씩 나눠 먹어요.')
  const [time,caption,by,comment,history,first,,alt]=posts[i]
  press('[data-photo]',all('[data-photo]')[i])
@@ -1264,7 +1111,7 @@ function setPost(i){
  $('#instant').className='winter t'+(i+2);$('#instant').setAttribute('aria-label',alt)
  if(album.has(i))return receipt(album.get(i),true)
  const photo=i===2?'../assets/nayeon/c4-sheet.webp':images[i][0]
- mb.innerHTML='<small>'+(i===2?'본편 4장, 처마 밑에서':rec?'내가 겪은 장면':'본편의 한 장면')+'</small><div class="memo"><img alt="" src="'+photo+'"><span>'+history+'</span></div><q>'+first+'</q>'
+ mb.innerHTML='<small>'+(i===2?'본편 4장, 처마 밑에서':rec&&(i===0||'waited' in rec)?'내가 겪은 장면':'본편의 한 장면')+'</small><div class="memo"><img alt="" src="'+photo+'"><span>'+history+'</span></div><q>'+first+'</q>'
  actions.replaceChildren()
  const paidAt=[...album.keys()].find(key=>album.get(key))
  if(paidAt!==undefined){
@@ -1279,86 +1126,88 @@ function setPost(i){
  action('약속 시간에 보내기  무료',()=>receipt(false))
 }
 wire('[data-photo]',i=>{setPost(i);if(innerWidth<=660)$('#instant').scrollIntoView({block:'center',behavior:'instant'})})
-window.addEventListener('nayeon-recall',e=>{
- activeMemory=e.detail;showProof();remember(activeMemory.waited);album.clear();resetNight();setPost(activeMemory.dinner==='corrected'?0:1)
-})
-$('.ny-title').addEventListener('click',e=>{
- if(!e.target.closest('.ny-retry'))return
- activeMemory=null;showProof();album.clear();remember(true);resetNight();setPost(2)
-})
-const single=$('#single')
-function playFrom(t){
- const rect=movie.getBoundingClientRect()
- if(rect.top<112||rect.bottom>innerHeight)movie.scrollIntoView({block:'center',behavior:'instant'})
- help.textContent=''
- movie.currentTime=t
- movie.play().catch(e=>{if(e.name!=='AbortError')help.textContent='영상의 재생 버튼을 눌러 주세요.'})
-}
-wire('[data-at]',(i,b)=>playFrom(+b.dataset.at))
-$('#wave-now').onclick=()=>playFrom(35.8)
-wire('[data-lyric]',(i,b)=>playFrom(+b.dataset.lyric))
-movie.addEventListener('play',()=>single.pause())
-single.addEventListener('play',()=>movie.pause())
-movie.addEventListener('timeupdate',()=>{
- all('[data-lyric]').forEach((b,i)=>b.classList.toggle('on',movie.currentTime>=Number(b.dataset.lyric)&&movie.currentTime<(i?39.28:12.4)))
- const group=all('[data-at]')
- const now=group.filter(b=>movie.currentTime>=Number(b.dataset.at)-.02).pop()
- group.forEach(b=>b.classList.toggle('is-current',b===now&&movie.currentTime<39.3))
-})
-const ping=new Audio('../assets/nayeon/message.ogg');ping.volume=.25
-movie.addEventListener('ended',()=>{
- $('.post-air').classList.add('lit')
- if(!movie.muted&&movie.volume>0)ping.play().catch(()=>{})
-})
-// 대본 선택과 정정은 이 탭 안에서만 유지한다. 공개 팬 대화에는 전달하지 않는다.
-const nightLog=$('#night-log'), reply=$('#night'), later=$('#night-alt')
+const nightLog=$('#night-log'),reply=$('#night')
 function nightScript(){
  const m=activeMemory
  if(album.has(2))return ['비 온 뒤 사진에 붙인 답장','그날 사진 보시고 어떤 날이었냐고 물으셨잖아요. 오늘 사진은 제가 먼저 보내고 싶었어요.','오늘은 어떤 날이었어요?','웃으려고 안 해도 자꾸 웃음이 나던 날이요. 저, 무대 끝나고도 계속 웃고 있었대요 ㅎㅎ']
  if(m?.dinner==='corrected')return ['야시장에서 내가 바로잡아 준 말','숙소 가는 길에 떡볶이집이 있더라고요. 혼자 먹으면 심심하다고 하셨던 거 생각났어요.','그 말을 아직 기억해요?','그럼요. 오늘은 제가 먼저 물어보려고요. 내일 같이 드실래요?']
- if(m?.dinner==='noticed'&&album.has(0))return ['내가 알아봤던 빈 접시','저 아까 멤버들하고 야식 먹었거든요. 오늘은 튀김 하나 먼저 제 접시에 덜어 놨어요 ㅎㅎ','어떤 거 고르셨어요?','고구마요. 그때도 그거 먹으려고 집었다가 그쪽 접시에 드렸는데 ㅋㅋ']
+ if(m?.dinner==='noticed')return ['내가 알아봤던 빈 접시','저 아까 멤버들하고 야식 먹었거든요. 오늘은 튀김 하나 먼저 제 접시에 덜어 놨어요 ㅎㅎ','어떤 거 고르셨어요?','고구마요. 그때도 그거 먹으려고 집었다가 그쪽 접시에 드렸는데 ㅋㅋ']
  if(m?.evening==='quiet')return ['그날 조용히 걸었던 귀갓길','무대 끝나고 다들 소감 물어보는데요. 전 그냥 그날처럼 나란히 걷고 싶었어요.','한 바퀴만 걸을까요?','좋아요. 그때처럼 저 가로등까지만요.']
  if(m?.dinner==='takeout'&&album.has(0))return ['야시장 포장 봉투','동생들이 오늘 제 무대 보겠다고 그날 그 집에서 떡볶이를 사 왔대요.','식어도 맛있는 그 집이요?','네 ㅋㅋ 제 몫도 남겨 놨대요. 오늘은 제가 막내 같아요.']
  if(m?.waited)return ['편의점 앞에서 기다려 준 밤','오늘 무대 뒤에서 잠깐 눈 감았는데 그날 편의점이 생각났어요. 눈 뜨면 옆에 계시던 거요.','오늘은 눈 뜨니까 뭐가 보였어요?','맨 뒷줄에서 손 흔드는 사람들이요. 저도 모르게 같이 흔들었어요.']
- if(m)return ['편의점에서 나를 깨워 준 목소리','오늘 대기실에서 이름 부르는 소리에 깼거든요. 순간 그날 편의점 앞인 줄 알았어요.','오늘은 다들 세이코라고 불렀겠네요.','네. 근데 여기서는 나연 씨라고 한 번만 불러 주시면 안 돼요?']
+ if(m && 'waited' in m)return ['편의점에서 나를 깨워 준 목소리','오늘 대기실에서 이름 부르는 소리에 깼거든요. 순간 그날 편의점 앞인 줄 알았어요.','오늘은 다들 세이코라고 불렀겠네요.','네. 근데 여기서는 나연 씨라고 한 번만 불러 주시면 안 돼요?']
  if(album.has(0))return ['야시장에서 보낸 사진','저 오늘 멤버들이랑 분식 먹었어요. 오늘은 제 몫도 제가 먼저 챙겼어요 ㅎㅎ','뭐부터 드셨어요?','고구마튀김이요. 맨날 마지막에 먹던 거요.']
  if(album.has(1))return ['첫차 사진에 보낸 말','내일도 첫차 타요. 이번엔 방송하러 가요.','내일도 맨 뒷자리예요?','네 ㅎㅎ 해 뜨면 맨 먼저 보여 드릴게요.']
  return ['놀이공원, 데뷔조 발표를 기다리던 밤','오늘 손을 너무 크게 흔들었나 싶었는데, 그 부분만 열 번 봤다는 분도 있어요 ㅋㅋ','놀이공원 정문이 생각났어요.','아 토끼 귀요? ㅋㅋㅋ 이번엔 눈 안 가려져서 다행이에요.']
-}
-function resetNight(){
- nightStep=0;put('#night-text','…자요?');reply.textContent='답장하기 →'
- nightLog.hidden=true;nightLog.replaceChildren();later.hidden=false;later.textContent='아침에 읽기'
- $('.post-air').classList.remove('lit')
- put('#memory-proof',(activeMemory||album.size?'이번 연락에 남은 기억  /  ':'대화 예시  /  ')+nightScript()[0])
 }
 function bubble(out,line){
  const node=document.createElement('div');node.className=out?'out':'incoming';node.textContent=line
  nightLog.append(node);nightLog.hidden=false
 }
-function nightView(){
- const box=$('.post-air').getBoundingClientRect()
- if(box.bottom>innerHeight||box.top<90)$('.post-air').scrollIntoView({block:'center',behavior:'instant'})
+function resetNight(){
+ nightStep=0;nightLog.replaceChildren()
+ const lines=nightScript()
+ bubble(false,lines[1]);reply.textContent=lines[2]+'　↑'
 }
-function beginNight(morning){
- const script=nightScript()
- later.hidden=true;bubble(true,morning?'이제 봤어요. 어제 무대 잘 봤어요!':'네, 아직 깨어 있어요.');bubble(false,script[1])
- reply.textContent=script[2];nightStep=1;reply.focus({preventScroll:true});nightView()
-}
-later.onclick=()=>beginNight(true)
 reply.onclick=()=>{
- if(nightStep===2){resetNight();nightView();return}
- if(!nightStep)return beginNight(false)
- const script=nightScript()
- bubble(true,script[2]);bubble(false,script[3])
- reply.textContent='다시 보기 ↺';nightStep=2;nightView()
+ if(nightStep){resetNight();return}
+ const lines=nightScript()
+ bubble(true,lines[2]);bubble(false,lines[3]);nightStep=1
+ reply.textContent='다시 보기 ↺'
+ if(reply.getBoundingClientRect().bottom>innerHeight)reply.scrollIntoView({block:'nearest'})
 }
-resetNight()
+const opening={voice:$('#voice').innerHTML,setup:$('#setup').innerHTML,alt:$('#dinner-img').alt,title:$('#one').textContent}
+function dinner(memory){
+ activeMemory=memory
+ const said=memory?.dinner, corrected=said==='corrected',takeout=said==='takeout'
+ $('#answers').hidden=!!memory;$('#again').hidden=$('#echo').hidden=!memory
+ $('#dinner-img').src=memory?'../play/cg-s4-eaves.webp':images[0][0]
+ $('#dinner-img').alt=memory?'함께 비를 피하다 내 쪽으로 손을 내민 나연':opening.alt
+ put('#one',memory?'01　며칠 뒤, 내가 지친 날':opening.title)
+ $('#setup').innerHTML=!memory?opening.setup:memory.evening==='quiet'?'“오늘은 그냥 이대로도 좋아요.”<br>나는 나연 씨와 나란히 걸었다.':'“사실 오늘은 저도 조금 지쳤어요.”<br>비를 피하다 나도 모르게 털어놨다.'
+ $('#voice').innerHTML=!memory?opening.voice:memory.evening==='quiet'?'“그럼 저 가로등까지만 더 걸어요.”':corrected?'“혼자 먹으면 심심하다고 하셨잖아요. 오늘은 제가 같이 먹어도 돼요?”':takeout?'“오늘 하루 길었겠어요. 여기서 잠깐 쉬었다 가요. 더 얘기 안 하셔도 돼요.”':'“그날 제 접시부터 봐주셨잖아요. 오늘은 제가 물어봐도 돼요? 저녁은 드셨어요?”'
+ put('#echo',memory?.evening==='quiet'?'그냥 걷고 싶다는 말에 나연 씨는 더 묻지 않았다.':corrected?'“아, 제가 넘겨짚었네요.” 그날 그렇게 웃던 나연 씨는 내 말을 기억하고 있었다.':takeout?'더 설명하지 않아도 곁에 있어 줬다.':'늘 내가 하던 질문을 오늘은 내가 받았다.')
+ album.clear();setPost(0);resetNight()
+}
+wire('[data-answer]',(_,b)=>{dinner({plate:true,dinner:b.dataset.answer});$('#rewind').focus({preventScroll:true})})
+$('#rewind').onclick=()=>{dinner(null);$('[data-answer]').focus({preventScroll:true})}
+window.addEventListener('nayeon-recall',e=>dinner(e.detail))
+setPost(0);resetNight()
+const single=$('#single'),screen=$('.screen'),wave=$('#wave-now')
+async function playFrom(t,club=false){
+ const target=club?$('#club-screen'):screen
+ wave.hidden=!club;target.prepend(movie);movie.hidden=false
+ $('#back-then').hidden=club;$('#who-is').hidden=!club
+ $('#stage').classList.toggle('full-song',!club&&t===0)
+ help.textContent=''
+ if(!club)movie.focus({preventScroll:true})
+ if(target.getBoundingClientRect().top<72||target.getBoundingClientRect().bottom>innerHeight)target.scrollIntoView({block:'center',behavior:'instant'})
+ try{
+  movie.currentTime=t
+  await movie.play()
+ }catch(err){
+  if(err.name!=='AbortError')help.textContent='재생 버튼을 눌러 주세요. 영상이 열리지 않으면 게임 본편에서 확인할 수 있습니다.'
+ }
+}
+$('#back-then').onclick=()=>{
+ movie.pause();movie.hidden=true;wave.hidden=false
+ $('#back-then').hidden=true;$('#who-is').hidden=false
+ $('#stage').classList.remove('full-song')
+ wave.focus({preventScroll:true})
+ if(wave.getBoundingClientRect().top<60)$('#stage').scrollIntoView({block:'center'})
+}
+wave.onclick=()=>playFrom(35.35)
+$('#whole').onclick=()=>playFrom(0)
+movie.addEventListener('play',()=>{single.pause();$('#night-log').classList.remove('arrived')})
+movie.addEventListener('ended',()=>$('#night-log').classList.add('arrived'))
+single.addEventListener('play',()=>movie.pause())
+$('#club').ontoggle=()=>{if(!$('#club').open&&movie.closest('#club'))movie.pause()}
 const clubs=[
  {who:'미오별',at:'00:32',moment:'미오가 반 박자 기다려서 세이코랑 눈을 맞추는 거 보셨어요?',reply:'오늘 처음 봤어요. 전 리카 웃는 것만 돌려 봤거든요.'},
  {who:'물비늘',at:'00:34',moment:'리카가 마지막 박자까지 다 추고 웃는 거 보이죠? 저 표정 기다렸어요.',reply:'아 그래서 그다음에 셋이 같이 웃는구나. 다시 볼게요!'},
  {who:'밤산책',at:'00:35',moment:'세이코가 객석 맨 끝까지 손을 흔들어요. 다음 공연에선 우리가 먼저 흔들까요?',reply:'좋아요. 미오 팬들도 다 같이 해요. 후렴 들어갈 때 어때요?'}
 ]
-let clip=0,job=''
+let clip=2,job=''
 function fan(who,line){
  const row=document.createElement('div'),person=document.createElement('b'),body=document.createElement('span')
  person.textContent=who;body.textContent=line;row.append(person,body);$('#club-talk').append(row)
@@ -1380,31 +1229,28 @@ function meeting(page=0,focus=false){
  }else{
   fan(other,job==='clip'?'지난번에 '+c.at+' 남겨 주신 분 오셨다! 이번 무대에선 어디가 좋았어요?':'지난번 감상회 열어 주신 분 맞죠? 오늘은 제 친구도 데려왔어요.')
   fan(c.who,'지난번에 같이 본 그 곡도 오늘 앙코르에서 해 준대요. 끝까지 같이 봐요!')
-  button('공연 일정 보기',()=>{step(2);$('.release').scrollIntoView({block:'center'});all('[data-route]')[2].focus({preventScroll:true})})
+  button('공연 일정 보기',()=>{openProduct('ticket',true)})
   button('다시 참여하기',()=>meeting(0,true))
  }
  if(focus)choices.firstChild.focus({preventScroll:true})
 }
 wire('[data-at]',i=>{clip=i;meeting()})
 meeting()
-setPost(2)
-const route=[
- ['함께 듣는 첫 싱글','세 팬덤을 발매일 공동 감상회에 초대합니다. 음악방송 출연을 추진하고, 팬이 편집할 수 있는 공식 무대 영상을 공개합니다.','첫 주에 판매할 음반 →'],
- ['첫 싱글 음반 18,000원','단체곡과 멤버별 버전, 연습생 사진집을 담습니다. 사진집 마지막 세 장을 넘기면 세이코가 손을 흔듭니다. 취소를 뺀 유료 예약으로 제작량을 정합니다.','객석의 손인사 →'],
- ['소극장 59,000원, 키링 9,000원','마지막 후렴에는 관객이 먼저 손을 흔듭니다. 초반엔 유료 중계로 수요를 확인하고, 좌석을 채울 수 있을 때 공연장과 기념품 발주를 확정합니다.','공연 다음 날 →'],
- ['다음 곡의 첫 장면은 게임에서','다음 곡 녹음실 사진을 모먼트에 올립니다. 나연과 함께한 팬은 지난 무대 이야기를 이어 가고, 노래로 처음 온 팬은 버거 매장에서 나연과 인사를 나눕니다.','다시 발매일로 ↺']
-]
-let routeIndex=0
-function step(i){
- routeIndex=i;press('[data-route]',all('[data-route]')[i])
- const [title,text,next]=route[i];$('#release-copy').innerHTML='<h3>'+title+'</h3><p>'+text+'</p>';put('#next-route',next)
- const figure=$('.release img')
- figure.src=['../assets/nayeon/yeoul.webp','../play/cg-ep-stage.webp','../assets/nayeon/broadcast.png?v=stage-v6','../play/cg-s4-eaves.webp'][i]
- figure.alt=['세 멤버의 첫 싱글 시안','손인사를 건네는 세이코','소라네의 세 멤버가 선 무대','비 내리는 날 나연을 만나는 장면'][i]
- put('.release figcaption small',['소라네   /   첫 싱글 시안','사진집   /   마지막 세 장','소극장   /   앙코르','다음 이야기   /   그날의 사진'][i])
- put('.release figcaption b',['낙차','첫 손인사','한 번 더, 소라네','다시, 나연'][i])
+wire('[data-at]',(_,btn)=>playFrom(+btn.dataset.at,true))
+function openProduct(name,scroll){
+ const visible=name&&!$('#'+name).hidden
+ all('[data-item]').forEach(btn=>{
+  const show=btn.dataset.item===name&&(!visible||scroll)
+  btn.setAttribute('aria-expanded',String(show))
+  $('#'+btn.dataset.item).hidden=!show
+ })
+ if($('#record').hidden)single.pause()
+ $('.shelf-caption').hidden=!!name&&(!visible||scroll)
+ const current=$('[data-item="'+name+'"]')
+ if(scroll&&current)current.focus({preventScroll:true})
+ if(current&&(scroll||!visible&&innerHeight-current.getBoundingClientRect().bottom<180))$('#products').scrollIntoView({block:'start'})
 }
-wire('[data-route]',step);$('#next-route').onclick=()=>step((routeIndex+1)%4);step(0)
+wire('[data-item]',(_,b)=>openProduct(b.dataset.item,false))
 const goods=[
  ['모먼트',900,600,1000,0,'장',5000],['음반',18000,7500,500,300,'장',2000],
  ['공연',59000,35000,240,700,'석',300],['키링',9000,4000,120,30,'개',1500]
@@ -1438,6 +1284,7 @@ function update(){
  const note=bep[2]>300?'300석이 전부 차도 공연비를 회수할 수 없습니다. 무대 규모를 줄여야 합니다.':val('#qty2')<bep[2]?'공연은 '+nf(bep[2])+'석을 예약받을 때까지 대관을 보류합니다.':val('#qty1')<bep[1]?'음반은 '+nf(bep[1])+'장이 예약될 때까지 발주를 보류합니다.':balance<0?'음반과 공연은 각각 비용을 회수했습니다.'+seatNote:'다음 곡의 예산을 정하기 전에 실제 유료 예약과 재방문을 확인합니다.'
  put('#decision',verdict+' '+note)
  updateLift()
+ hall(currentSeats,balance)
 }
 // 두 판매 경로의 차액은 전체 활동 손익과 따로 계산한다.
 function updateLift(){
@@ -1475,11 +1322,37 @@ $('#reset').onclick=()=>{
  all('.economy input,.lift input').forEach(n=>n.value=n.defaultValue)
  $('#inference').selectedIndex=0;update()
 }
+function hall(seats,balance){
+ const place=$('#chairs')
+ if(!place.childElementCount){
+  for(let i=0;i<10;i++){
+   const row=document.createElement('div')
+   for(let j=0;j<30;j++)row.append(document.createElement('i'))
+   place.append(row)
+  }
+ }
+ all('#chairs i').forEach((seat,i)=>seat.classList.toggle('paid',i<seats))
+ put('#occupancy','공연 '+seats+' / 300석')
+ put('#balance',balance===0?'손익분기':money(Math.abs(balance))+(balance<0?' 적자':' 잔액'))
+ const base=val('#qty1')===500&&seats===240,soldOut=val('#qty1')===500&&seats===300,full=val('#qty1')===630&&seats===300
+ const defaultCost=$('#inference').selectedIndex===0&&all('.economy input').every(n=>['qty1','qty2'].includes(n.id)||Number(n.value)===Number(n.defaultValue))
+ all('[data-scenario]').forEach((el,i)=>el.setAttribute('aria-pressed',String(defaultCost&&[base,soldOut,full][i])))
+ const finding=defaultCost&&base?'음반 500장과 공연 240석을 팔아도 음원 제작비와 AI 대화비까지 빼면 307만 원이 부족합니다.':defaultCost&&soldOut?'남은 60석을 모두 팔면 210만 원이 더 남습니다. 그래도 97만 원이 부족합니다. 음반을 몇 장 더 팔아야 할까요?':defaultCost&&full?'만석에 음반을 630장 팔아도 5천 원 남습니다. 다음 곡을 맡기기 전에 선주문으로 수요부터 확인하겠습니다.':'음반 '+nf(val('#qty1'))+'장과 공연 '+nf(seats)+'석 기준입니다. 공통 개발비와 마케팅비는 빠져 있습니다.'
+ put('#finding',finding)
+}
+wire('[data-scenario]',i=>{$('#reset').click();if(i===1){$('#qty2').value=300;update()}else if(i===2)$('#more-fans').click()})
 update()
-function openModel(){if(location.hash==='#model')$('#model').open=true}
-openModel();window.addEventListener('hashchange',openModel)
-
-
+function follow(){
+ const key=location.hash.slice(1)
+ if(!key)return
+ const dest=document.getElementById(key)
+ if(!dest)return
+ if(dest.classList.contains('panel'))openProduct(dest.id,true)
+ for(let item=dest;item;item=item.parentElement)if(item.tagName==='DETAILS')item.open=true
+ requestAnimationFrame(()=>dest.scrollIntoView({block:'start',behavior:'instant'}))
+}
+window.addEventListener('hashchange',follow)
+if(location.hash)window.addEventListener('load',follow,{once:true})
 })();
 </script>
 <script>
@@ -1552,7 +1425,7 @@ function chooseStory(host) {
   });
 }
 
-  const host = document.getElementById('first-play');
+  const host = document.getElementById('extended');
   if (!host || host.querySelector('.ny-scene')) return;
   const base = '../assets/nayeon/intro-media/';
   const scenes = {
@@ -1745,7 +1618,7 @@ function chooseStory(host) {
   function play(key, first = false) {
     if (key === 'start') {
       memory.waited = memory.plate = false; memory.dinner = memory.evening = ''
-      document.querySelector('#play-now').firstChild.textContent='대화 이어가기 '
+
     }
     if (['noticed', 'corrected', 'takeout'].includes(key)) {
       memory.plate = key === 'noticed';
@@ -1773,19 +1646,19 @@ function chooseStory(host) {
         menu.append(button);
       }
     } else {
-      const proceed = el('a', 'forward', '이어서 기획 의도 보기');
+      const proceed = el('a', 'forward', '다음 장면에서 내 선택 보기');
       proceed.href = '#discovery';
       const full = el('a', 'option', '처음부터 본편 플레이');
       full.href = '../play/full.html';
       menu.append(proceed, full);
-      proceed.onclick = full.onclick = mute;
+      proceed.onclick = ()=>{mute();document.getElementById('longplay').open=false};full.onclick=mute;
       window.dispatchEvent(new CustomEvent('nayeon-recall', { detail: { ...memory } }));
     }
     if (!first) focusFirst();
   }
   async function pickMember() {
     mute();
-    document.querySelector('#play-now').firstChild.textContent='강나연과 대화하기 '
+
     const ready = chooseStory(host);
     if (current) focusFirst();
     await ready;
@@ -1796,16 +1669,7 @@ function chooseStory(host) {
   }
   get('.ny-retry').onclick = pickMember;
   pickMember();
-  document.addEventListener('click', e => {
-    if (e.target.closest?.('a[href="#first-play"]')) requestAnimationFrame(focusFirst);
-  });
-  document.querySelector('#play-now').addEventListener('click',e=>{
-    e.preventDefault()
-    const start=get('[data-cast="nayeon"]')
-    if(start)start.click()
-    host.scrollIntoView({block:'start',behavior:'instant'});requestAnimationFrame(focusFirst)
-  });
-  if (location.hash === '#first-play') requestAnimationFrame(focusFirst);
+  document.getElementById('longplay').addEventListener('toggle',e=>{if(!e.target.open)mute()})
 })();
 
 })();
