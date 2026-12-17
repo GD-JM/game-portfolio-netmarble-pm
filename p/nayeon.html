@@ -469,29 +469,96 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 .v-more .in p,.panel p{max-width:46em;font-size:16px}
 .v-main .v-more .in p+p,.panel p{margin-block:12px}
 #extended{max-width:790px;margin:6px auto 18px}
-.cover{margin-top:56px;display:grid;grid-template-columns:1fr 1.04fr;grid-template-rows:auto auto;align-content:center;gap:28px clamp(36px,5.6vw,88px);padding-block:clamp(58px,6.6vw,104px);border-bottom:1px solid var(--line)}
-.origin{align-self:end}
-.cover h1{font:780 clamp(34px,3.73vw,52px)/1.24 var(--portfolio-font);letter-spacing:-.056em;margin:0}
-.cover h1 em{color:var(--accent);font-style:normal}
-.cover p{font-size:clamp(16px,1.32vw,18px);line-height:1.65;letter-spacing:-.022em;color:var(--ink-2);margin:0;text-wrap:pretty}
-.origin p{margin-top:26px}
-.argument{grid-column:2;grid-row:1/3;display:grid;align-content:center}
-.argument a{position:relative;display:grid;grid-template-columns:auto 1fr;gap:18px;text-decoration:none;align-items:baseline}
-.argument a:not(:last-child){padding-bottom:clamp(22px,2.1vw,32px)}
-.argument a:not(:last-child):after{content:'';position:absolute;left:10px;top:34px;bottom:5px;width:1px;background:var(--line)}
-.argument a>span{color:var(--accent);font-size:16px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.argument b{display:block;font-size:clamp(18px,1.56vw,22px);font-weight:720;letter-spacing:-.032em;line-height:1.45}
-.argument b:after{content:'↘';margin-left:.46em;font-size:.76em;color:var(--ink-3)}
-.argument a:hover b,.opening-actions>a:not(.go):hover{color:var(--accent)}
-.argument p{font-size:clamp(16px,1.17vw,17px);line-height:1.65;margin-top:6px}
-.argument strong{font-weight:670;color:var(--ink)}
-.argument .kc{white-space:nowrap}
-.argument b,.cover h1,.lead h2,.letter h2,.evidence h2,.baseline h2{text-wrap:balance}
-@media(max-width:400px){.argument b:after{content:none}}
-.opening-actions{display:flex;align-items:center;gap:24px;align-self:start;font-weight:610;font-size:15px}
+.cover{margin-top:56px;padding-block:clamp(42px,5vw,80px) clamp(36px,4.2vw,68px);border-bottom:1px solid var(--line);--blue:#90c4ff;--pink:#ffadb9;--gold:#ffcf85;--draw:#a7b8d1;--rail:#73829a}
+[data-theme=light] .cover{--blue:#3370b5;--pink:#c54063;--gold:#a5660a;--draw:#365e96;--rail:#67788e}
+.cover h1{font:770 clamp(28px,3.05vw,41px)/1.27 var(--portfolio-font);letter-spacing:-.049em;margin:0;text-align:center;text-wrap:balance}
+.cover h1 em{font-style:normal;color:var(--accent)}
+.cover h1 span,.cover h1 em{white-space:nowrap}
+.map-defs{position:absolute;pointer-events:none}
+.argument{position:relative;display:block;margin-block:clamp(36px,4.6vw,72px) clamp(22px,2vw,32px);container-type:inline-size}
+.map-row{position:relative;display:grid;grid-template-columns:200fr 220fr 280fr 220fr 280fr}
+.map-row .step,.return{color:inherit;text-decoration:none;min-width:0}
+.map-row .step{display:grid;position:relative;justify-items:center;align-content:start;grid-template-columns:minmax(0,1fr);grid-template-rows:17.3333cqw auto;gap:14px}
+.map-row .step:focus-visible,.return:focus-visible{border-radius:6px}
+.map-row .art{position:relative;display:block;width:100%;height:17.3333cqw;overflow:visible;pointer-events:none;transition:transform .23s ease-out}
+.map-row .art text{font-family:var(--portfolio-font);font-size:20px;font-weight:720;text-anchor:middle;fill:var(--ink)}
+.map-row .label{display:block;text-align:center;letter-spacing:-.025em}
+.label>b{display:block;font-size:clamp(17px,1.83cqw,21px);line-height:1.42;font-weight:740;letter-spacing:-.04em}
+.pivot .label b{color:var(--pink)}
+.common-value{position:absolute;left:50%;top:17.3333cqw;transform:translate(-50%,-100%);color:var(--ink-2);line-height:1.25;font-size:clamp(12px,1.2cqw,14px);font-weight:560;letter-spacing:-.03em;white-space:nowrap}
+.common-value:before{content:'';display:block;margin:0 auto 4px;width:1px;height:1cqw;background:var(--pink)}
+.label>span{display:block;font-size:clamp(14px,1.48cqw,16.5px);color:var(--ink-2);margin-top:6px;line-height:1.55;text-wrap:balance}
+.final-stage b{color:var(--blue)}
+.wires{position:absolute;inset:0 auto auto 0;width:100%;height:17.3333cqw;overflow:visible;pointer-events:none}
+.argument path{stroke-linecap:round;stroke-linejoin:round}
+.argument .trace,.argument .from-blue,.argument .from-pink,.argument .from-gold,.argument .direction{fill:none;stroke:var(--rail);stroke-width:2.2}
+.argument .direction{stroke:var(--draw);stroke-width:3}
+.argument .from-blue{stroke:var(--blue)}
+.argument .from-pink{stroke:var(--pink)}
+.argument .from-gold{stroke:var(--gold)}
+.return{display:flex;justify-content:center;align-items:center;position:relative;height:5.833cqw;margin-top:1.5cqw}
+.return svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.return .trace{stroke-dasharray:4 7;stroke-width:1.8}
+.return span{position:absolute;left:57.08%;top:60%;transform:translate(-50%,-50%);display:block;letter-spacing:-.02em;font-size:clamp(14px,1.4cqw,16px);font-weight:560;line-height:1.5;color:var(--ink-2);padding:8px 18px;background:var(--bg);white-space:nowrap}
+.argument .tall-route{display:none}
+.step:is(:hover,:focus-visible) .art{transform:translateY(-4px)}
+.argument .step:is(:hover,:focus-visible) b,.return:is(:hover,:focus-visible) span,.opening-actions>a:not(.go):hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.opening-actions{display:flex;justify-content:center;align-items:center;gap:26px;font-size:15px;font-weight:640}
 .opening-actions>a:not(.go){color:var(--ink-2)}
 .opening-actions .go{background:var(--accent);color:var(--bg)}
 .opening-actions .go:hover{background:var(--ink)}
+.lead h2,.letter h2,.evidence h2,.baseline h2{text-wrap:balance}
+@media(min-width:851px) and (max-width:1100px){
+ .cover.inner{width:94vw}
+ .map-row .label>span{font-size:clamp(13.5px,1.55vw,15px)}
+ .map-row .step{gap:10px}
+}
+@media(max-width:850px){
+ .cover.inner{max-width:538px;padding-block:clamp(20px,3.5svh,32px) 26px;--pitch:clamp(82px,11.8svh,107px)}
+ .cover h1{text-align:left;font-size:clamp(24px,6.65vw,34px);line-height:1.21;letter-spacing:-.045em}
+ .cover h1 span,.cover h1 em{display:block}
+ .argument{margin:14px 0 16px}
+ .map-row{display:block}
+ .map-row .step{position:relative;grid-template-columns:40% 60%;grid-template-rows:auto;align-items:center;align-content:center;height:var(--pitch);gap:0}
+ .map-row .art{height:calc(.79 * var(--pitch));width:100%;overflow:visible}
+ .map-row .pivot .art{height:calc(.83 * var(--pitch));margin-top:calc(-.13 * var(--pitch))}
+ .common-value{top:92%;left:20%;font-size:clamp(11.5px,3.27cqw,13.5px);line-height:1.18;color:var(--ink-2)}
+ .common-value:before{display:none}
+ .map-row .pivot text{font-size:25px}
+ .map-row .gathering .art{height:calc(.58 * var(--pitch))}
+ .map-row .final-stage .art{height:calc(.99 * var(--pitch))}
+ .map-row .label{justify-self:stretch;padding-left:clamp(10px,4.8cqw,30px);text-align:left}
+ .label>b{font-size:clamp(16px,4.65cqw,20px)}
+ .label>span{font-size:clamp(14px,4.1cqw,16px);line-height:1.43;margin-top:2px;text-wrap:pretty}
+ .map-row .step:after{content:'';position:absolute;right:2px;width:6px;height:6px;border-top:1.5px solid var(--rail);border-right:1.5px solid var(--rail);transform:rotate(45deg)}
+ .argument .tall-route{display:block}
+ .argument .wide-route{display:none}
+ .wires{height:100%;width:40%}
+ .argument .direction{stroke-width:2.5}
+ .return{min-height:42px;margin:0;position:static;justify-content:start}
+ .return svg{inset:calc(1.5 * var(--pitch)) auto auto 0;width:40%;height:calc(3.5 * var(--pitch) + 24px)}
+ .return span{position:relative;left:auto;top:auto;transform:none;margin-left:20%;padding:6px 0 6px 8px;font-size:clamp(13px,3.85cqw,15px);background:none;white-space:normal;text-wrap:balance}
+ .return .trace{stroke-width:1.6}
+ .opening-actions{gap:20px;font-size:14px}
+ .opening-actions .go{font-size:15px;padding:10px 15px;gap:16px}
+ .step:is(:hover,:focus-visible) .art{transform:none}
+}
+@media(max-width:740px){.cover{margin-top:52px}}
+@media(max-width:365px),(max-height:720px) and (max-width:850px){
+ .cover.inner{--pitch:clamp(76px,11.8svh,92px);padding-block:17px 20px}
+ .cover h1{font-size:clamp(22px,6.4vw,30px)}
+ .map-row .label{padding-left:9px}
+ .label>span{font-size:13.5px}
+ .map-row .step:after{display:none}
+ .argument{margin:9px 0 10px}
+ .return span{font-size:12.5px;margin-left:20%;padding-left:3px}
+}
+@media(max-height:600px) and (max-width:850px){
+ .cover.inner{--pitch:70px;padding-top:13px}
+ .cover h1{font-size:22px}
+ .label>span{line-height:1.37}
+ .return{min-height:36px}
+}
 .go{display:inline-flex;border-radius:7px;padding:12px 21px;background:#ffbad0;color:#321221;gap:22px;font-size:16px;text-decoration:none;align-items:center;font-weight:730}
 .go:hover{background:#ffe4ed}
 .go span{font-size:20px;line-height:1}
@@ -603,11 +670,6 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 
 @media(max-width:940px){
  :root{--measure:90vw}
- .cover{grid-template-columns:.94fr 1.05fr;gap:24px 34px}
- .cover h1{font-size:3.95vw}
- .argument a{gap:12px}
- .opening-actions{gap:18px}
- .opening-actions .go{padding-inline:14px;gap:14px}
  .dinner,.lead,.private,.audit,.extra{gap:4vw}
  .scene img{aspect-ratio:1}
  .shelf .prop{font-size:1.96vw}
@@ -617,18 +679,6 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
  .pm-case .v-top{gap:10px;height:52px;padding-inline:4.8vw}
  .v-top button,.v-top a.btn{padding:8px 10px}
  .pm-case .v-top .now{font-size:12px}
- .cover{display:flex;flex-direction:column;margin-top:52px;padding-block:clamp(30px,7vw,48px);gap:25px}
- .origin{align-self:stretch}
- .cover h1{font-size:clamp(29px,8.3vw,40px);line-height:1.2}
- .origin p{margin-top:16px;font-size:16px;line-height:1.54}
- .argument a{gap:12px}
- .argument a:not(:last-child){padding-bottom:16px}
- .argument a>span{font-size:14px}
- .argument a:not(:last-child):after{top:27px;left:8px;bottom:4px}
- .argument b{font-size:clamp(16px,4.55vw,20px)}
- .argument p{font-size:15.5px;line-height:1.55;margin-top:4px}
- .opening-actions{font-size:14px;gap:22px}
- .opening-actions .go{font-size:15px;padding-inline:17px}
  .chapter{padding-block:35px}
  .slug{margin-bottom:10px;font-size:14px}
  .dinner,.lead,.private,.audit,.extra{grid-template-columns:1fr;gap:17px}
@@ -709,8 +759,6 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
  .pm-case .v-top .now{display:none}
  .v-main .v-more>summary span{max-width:30%;text-align:right}
  .shelf strong{font-size:14px}
- .cover p{font-size:15px}
- .argument b:after{content:none}
  .bar{flex-wrap:wrap}
  #answers button{font-size:15px}
  .srow label{font-size:14px}
@@ -773,26 +821,173 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 <header class="v-top"><a class="home" href="../index.html#projects">← 이재민<b>.</b></a><span class="now">강나연과 소라네</span><a class="btn" href="../play/full.html">게임 본편</a><button type="button" data-theme-toggle>밝게</button><span class="v-prog" aria-hidden="true"></span></header>
 <main>
 <header class="cover inner" id="begin">
- <div class="origin">
-  <h1>AI와의 대화에서<br>사람과의 대화보다<br><em>더 깊은 위로를 느꼈다.</em></h1>
-  <p>미처 설명하지 못한 마음을 짚어 줬다.<br>아니라고 하면 고쳐 들었고,<br>있는 그대로 받아 주고도 바라는 게 없었다.</p>
- </div>
- <nav class="argument" aria-label="개인적인 경험에서 시작한 사업 구상">
-  <a href="#first-play"><span>01</span><div><b>그 위로를 게임으로 건네고 싶었다.</b>
-   <p>가수를 꿈꾸는 강나연과 서로의 마음을 알아 가며 애착을 쌓는 AI 대화 게임을 만들었다.</p></div></a>
-  <a href="#resonance"><span>02</span><div><b>왜 나연을 꼭 성공시키고 싶을까?</b>
-   <p>나를 알아준 나연이 내가 믿어 온 가치를 지키며 성공하면, 내 삶도 인정받는 셈이다. <strong>나연의 성공이 내 성공이 된다.</strong> 그래서 직접 돕고 싶어진다. 나는 이를 <strong class="kc">결핍 공명</strong>이라 불렀다.</p></div></a>
-  <a href="#business"><span>03</span><div><b>세 연습생을 한 그룹으로 데뷔시킨다.</b>
-   <p>각자 좋아하는 멤버를 위해 팬들이 함께 신곡을 알린다. 게임에서 사진을 팔고, 버추얼 그룹을 실제로 데뷔시켜 <strong>음원 정산금과 음반, 공연 매출</strong>을 얻는 구상이다.</p></div></a>
+ <h1>AI와의 대화에서 <span>사람과의 대화보다</span> <em>더 깊은 위로를 느꼈다.</em></h1>
+<svg class="map-defs" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="ice" x2="0.3" y2="1"><stop stop-color="#e2f4ff"/><stop offset=".55" stop-color="#96caff"/><stop offset="1" stop-color="#5884dc"/></linearGradient>
+  <linearGradient id="petal" x2=".26" y2="1"><stop stop-color="#ffe1d6"/><stop offset=".5" stop-color="#ffa9ab"/><stop offset="1" stop-color="#f37291"/></linearGradient>
+  <linearGradient id="shell" x2="1" y2="1"><stop stop-color="#faf4ee"/><stop offset=".25" stop-color="#8c9abb"/><stop offset=".7" stop-color="#556583"/><stop offset="1" stop-color="#e8f2ff"/></linearGradient>
+  <linearGradient id="sky" x2=".3" y2="1"><stop stop-color="#1b2d58"/><stop offset=".51" stop-color="#5d80bd"/><stop offset=".8" stop-color="#fbadac"/><stop offset="1" stop-color="#ffdfc0"/></linearGradient>
+  <linearGradient id="backdrop" x2="0" y2="1"><stop stop-color="#142346"/><stop offset=".65" stop-color="#365590"/><stop offset="1" stop-color="#afc8ff"/></linearGradient>
+  <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#f9fcff"/><stop offset="1" stop-color="#bedbff" stop-opacity=".08"/></linearGradient>
+  <linearGradient id="mix-left"><stop stop-color="#5786d9" stop-opacity=".12"/><stop offset="1" stop-color="#76b5ff" stop-opacity=".62"/></linearGradient>
+  <linearGradient id="mix-right"><stop stop-color="#ff9b9e" stop-opacity=".62"/><stop offset="1" stop-color="#e87087" stop-opacity=".12"/></linearGradient>
+  <linearGradient id="converge"><stop stop-color="#a2ceff"/><stop offset=".5" stop-color="#fff4ea"/><stop offset="1" stop-color="#ffa3ab"/></linearGradient>
+  <path id="star-sign" d="M0-12C1-3 3-1 12 0 3 1 1 3 0 12-1 3-3 1-12 0-3-1-1-3 0-12Z"/>
+  <path id="heart-sign" d="M0 14C-5 10-17 2-17-6A9 9 0 0 1 0-10 9 9 0 0 1 17-6C17 2 5 10 0 14Z"/>
+  <g id="word-sign">
+   <rect x="-15" y="-2.4" width="6" height="5" rx="2.5"/>
+   <rect x="-3" y="-2.4" width="6" height="5" rx="2.5"/>
+   <rect x="9" y="-2.4" width="6" height="5" rx="2.5"/>
+  </g>
+  <g id="talk-sign">
+   <path d="M-62-24Q-62-52-32-52H9Q36-52 36-25V-10Q36 15 9 15H-28L-48 29-46 12Q-62 7-62-12Z" fill="#486eb2"/>
+   <path d="M-63-28Q-63-56-33-56H10Q37-56 37-28V-13Q37 11 10 11H-29L-49 25-47 8Q-63 3-63-16Z" fill="url(#ice)" stroke="#d1eaff" stroke-width="1.7"/>
+   <use href="#word-sign" transform="translate(-13 -23) scale(1.35)" fill="#1f416e"/>
+   <path d="M-20 20Q-20-4 6-4H42Q68-4 68 20V32Q68 49 54 54L57 70 38 58H5Q-20 58-20 34Z" fill="#b45275"/>
+   <path d="M-20 16Q-20-8 6-8H42Q68-8 68 16V28Q68 45 54 50L57 66 38 54H5Q-20 54-20 30Z" fill="url(#petal)" stroke="#ffe1db" stroke-width="1.6"/>
+   <use href="#heart-sign" fill="#fff7f0" transform="translate(24 25) scale(.94)"/>
+   <use href="#star-sign" x="56" y="-41" fill="var(--gold)"/><use href="#star-sign" fill="var(--blue)" transform="translate(-43 49) scale(.6)"/>
+  </g>
+  <g id="phone-sign">
+   <g transform="rotate(8)">
+    <rect x="-43" y="-77" width="86" height="158" rx="16" fill="#36445f" stroke="#7488b1" stroke-width="2"/>
+    <rect x="-44" y="-80" width="86" height="157" rx="16" fill="#10182b" stroke="url(#shell)" stroke-width="4.5"/>
+    <rect x="-38" y="-74" width="74" height="145" rx="11" fill="url(#sky)"/>
+    <rect x="-15" y="-71" width="28" height="6" rx="3" fill="#0d1222"/>
+    <use href="#star-sign" transform="translate(-17 -49) scale(.4)" fill="#fff"/>
+    <use href="#star-sign" transform="translate(24 -35) scale(.57)" fill="#fff4e3"/>
+    <path d="M-38 18V9h8v9h7V2h11v15h15V7h12v9h6V-2h10v12h5v50q0 11-11 11h-52q-11 0-11-11Z" fill="#384671" opacity=".55"/>
+    <path d="M-38 32v-8h13v5h5V19h10v8H7V12h14v13h15v35q0 11-11 11h-52q-11 0-11-11Z" fill="#1b2748"/>
+    <path d="M-28 37h39m-39 8h24" stroke="#cedffb" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M-13 65h24" stroke="#ccd9ed" stroke-width="2" stroke-linecap="round"/>
+   </g>
+   <path d="M-58-25h42a9 9 0 0 1 9 9V-3a9 9 0 0 1-9 9h-28l-10 9V6h-4a9 9 0 0 1-9-9v-13a9 9 0 0 1 9-9Z" fill="url(#ice)" stroke="#e7f9ff" stroke-width="1.5"/>
+   <use href="#word-sign" x="-37" y="-9" fill="#274b7c"/>
+   <path d="M26 8h32a9 9 0 0 1 9 9v16a9 9 0 0 1-9 9h-3v8l-11-8H26a9 9 0 0 1-9-9V17a9 9 0 0 1 9-9Z" fill="url(#petal)" stroke="#ffe6df" stroke-width="1.5"/>
+   <use href="#heart-sign" transform="translate(42 26) scale(.62)" fill="white"/>
+   <path d="M-49-57l-8-10m-1 20-11-5" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="echo-sign">
+   <circle cx="-32" r="56" fill="url(#mix-left)" stroke="var(--blue)" stroke-width="2"/>
+   <circle cx="32" r="56" fill="url(#mix-right)" stroke="var(--pink)" stroke-width="2"/>
+   <path d="M0-46A56 56 0 0 1 0 46 56 56 0 0 1 0-46Z" fill="url(#converge)"/>
+   <use href="#star-sign" fill="#182844" transform="scale(1.45)"/>
+   <use href="#star-sign" transform="translate(54 -62) scale(.64)" fill="var(--gold)"/>
+   <use href="#star-sign" fill="var(--blue)" transform="translate(-63 54) scale(.45)"/>
+  </g>
+  <g id="listener">
+   <circle cy="-9" r="7.5"/>
+   <path d="M-13 14v-2a13 13 0 0 1 26 0v2q0 3-4 3H-9q-4 0-4-3Z"/>
+  </g>
+  <g id="fans-sign">
+   <g fill="currentColor">
+    <use href="#listener" opacity=".65" transform="translate(-29 3) scale(.97)"/>
+    <use href="#listener" opacity=".65" transform="translate(29 3) scale(.97)"/>
+    <use href="#listener" transform="scale(1.18)"/>
+    <use href="#heart-sign" transform="translate(27 -25) rotate(12) scale(.43)"/>
+   </g>
+   <path d="M-24-18l-3-6m10 4 1-7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="idol">
+   <path d="M-11-8Q-15-35 0-35T11-8L4 2H-4Z" fill="var(--hair,#592e45)"/>
+   <circle cy="-22" r="9.2" fill="#ffdfc6"/>
+   <path d="M-10-20Q-13-34 0-34 13-34 10-20 5-22 1-28L2-24Q-2-24-5-28L-9-20Z" fill="var(--hair,#592e45)"/>
+   <path d="M-4-22v2m8-2v2" fill="none" stroke="#402030" stroke-width="2" stroke-linecap="round"/>
+   <path d="M-2.7-18Q0-14 2.7-18Z" fill="#df526b"/>
+   <path d="M5-32 3-38 10-36 15-39 14-32Z" fill="currentColor"/>
+   <path d="M-6-10 0-13 6-10 4 0 11 12Q0 16-11 12L-4 0Z" fill="#f3f6ff" stroke="#213965" stroke-width="1"/>
+   <path d="m-3-11 3 5 3-5M-7 9h14" fill="none" stroke="currentColor" stroke-width="2.5"/>
+   <path d="M-5 14l-2 14M5 14l3 14" stroke="#162747" stroke-width="3.6" stroke-linecap="round"/>
+   <path d="M-5-8-12-10-17-19M5-8 12-2 16-4" fill="none" stroke="#f7f4fa" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+<g id="show-sign">
+  <path d="M-89 43v-88Q0-103 89-45V43Z" fill="url(#backdrop)" stroke="#7096d6" stroke-width="2.2"/>
+  <path d="M-81 41v-81Q0-89 81-40V41" fill="none" stroke="#9cc6ff" stroke-width="3"/>
+  <path d="M-98 46V-32M98 46V-32" fill="none" stroke="var(--blue)" stroke-width="4" stroke-dasharray="5 5"/>
+  <path d="M-81-43L-22 44h60L-72-47M81-43L22 44h-60L72-47M-21-62-65 43H-9L-17-63M21-62 65 43H9L17-63" fill="url(#beam)" opacity=".75"/>
+  <g fill="#f9fafb"><circle cx="-77" cy="-43" r="4"/><circle cx="77" cy="-43" r="4"/><circle cx="-19" cy="-61" r="4"/><circle cx="19" cy="-61" r="4"/></g>
+  <path d="M-84 35h168l20 13H-104Z" fill="#93b6ed" stroke="#daedff" stroke-width="1.6"/>
+  <path d="M-104 48h208v13H-104Z" fill="#1c335b"/><path d="M-99 51H99" fill="none" stroke="#77c5ee" stroke-width="3" stroke-dasharray="14 4"/>
+  <text x="0" y="-36" text-anchor="middle" fill="#f8f9ff" font-family="Arial,sans-serif" font-size="15" font-weight="800" letter-spacing="2">SORANE</text>
+  <use href="#idol" transform="translate(-40 11) scale(-.9 .9)" color="#8fc3ff" style="--hair:#18244c"/>
+  <use href="#idol" transform="translate(40 11) scale(.9)" color="#f8b763" style="--hair:#b24a31"/>
+  <use href="#idol" transform="translate(0 11) scale(1.06)" color="#f6688d"/>
+  <use href="#star-sign" x="62" y="-16" fill="#fff5d0"/><use href="#star-sign" fill="white" transform="translate(-63 3) scale(.7)"/>
+  <path d="M-98 66Q0 89 98 66" stroke="#17294a" stroke-width="10" fill="none"/>
+  <g transform="translate(-92 63.0) rotate(-32)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-12" stroke="#ff9ab0" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(-84 64.5) rotate(-9)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-13" stroke="#ffd39b" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(-76 65.3) rotate(14)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-14" stroke="#91cdff" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(-68 66.0) rotate(-27)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-15" stroke="#ff9ab0" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(-60 67.1) rotate(-4)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-12" stroke="#ffd39b" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(-52 69.1) rotate(19)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-13" stroke="#91cdff" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(-44 61.0) rotate(-22)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-14" stroke="#ff9ab0" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(-36 64.4) rotate(1)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-15" stroke="#ffd39b" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(-28 67.6) rotate(24)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-12" stroke="#91cdff" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(-20 70.0) rotate(-17)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-13" stroke="#ff9ab0" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(-12 71.5) rotate(6)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-14" stroke="#ffd39b" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(-4 61.3) rotate(29)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-15" stroke="#91cdff" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(4 62.0) rotate(-12)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-12" stroke="#ff9ab0" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(12 63.1) rotate(11)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-13" stroke="#ffd39b" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(20 65.1) rotate(-30)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-14" stroke="#91cdff" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(28 68.0) rotate(-7)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-15" stroke="#ff9ab0" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(36 71.4) rotate(16)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-12" stroke="#ffd39b" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(44 63.6) rotate(-25)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-13" stroke="#91cdff" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(52 66.0) rotate(-2)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-14" stroke="#ff9ab0" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(60 67.5) rotate(21)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-15" stroke="#ffd39b" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(68 68.3) rotate(-20)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-12" stroke="#91cdff" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(76 68.9) rotate(3)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-13" stroke="#ff9ab0" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(84 59.1) rotate(26)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-14" stroke="#ffd39b" stroke-width="3.4" stroke-linecap="round"/></g><g transform="translate(92 61.2) rotate(-15)"><circle r="5.6" fill="#13213b"/><path d="M2 -6V-15" stroke="#91cdff" stroke-width="3.4" stroke-linecap="round"/></g>
+  <path d="M-96-51v-22l15-5v18M91-53v-25l12 6" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="var(--gold)"><ellipse cx="-100" cy="-50" rx="5.5" ry="4"/><ellipse cx="-85" cy="-59" rx="5.5" ry="4"/><ellipse cx="87" cy="-52" rx="5.5" ry="4"/></g>
+ </g>
+ </defs>
+</svg>
+ <nav class="argument" aria-label="위로받은 경험이 버추얼 그룹 사업이 되기까지">
+  <div class="map-row">
+   <svg class="wires wide-route" viewBox="0 0 1200 208" aria-hidden="true">
+    <path d="M180 104H230M389 104H452M658 104H749" class="trace"/>
+    <path d="M222 98l9 6-9 6M444 98l9 6-9 6M741 98l9 6-9 6" class="direction"/>
+    <path d="M866 38C910 38 906 101 945 104" class="from-blue"/>
+    <path d="M866 170C910 170 906 107 945 104" class="from-gold"/>
+    <path d="M866 104H949" class="from-pink"/>
+    <path d="M940 97l10 7-10 7" class="direction"/>
+   </svg>
+   <svg class="wires tall-route" viewBox="0 0 160 500" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M80 84V110M80 189V211M80 299V324" class="trace"/>
+    <path d="m75 105 5 6 5-6M75 206l5 6 5-6M75 319l5 6 5-6" class="direction"/>
+    <path d="M29 363Q29 386 80 397" class="from-blue"/>
+    <path d="M131 363Q131 386 80 397" class="from-gold"/>
+    <path d="M80 363V401" class="from-pink"/>
+    <path d="m75 397 5 6 5-6" class="direction"/>
+   </svg>
+   <a href="#model" class="step" aria-label="AI의 위로, 마음이론과 개발판 실험 보기">
+    <svg class="art" viewBox="-100 -104 200 208" aria-hidden="true"><use href="#talk-sign"/></svg>
+    <span class="label"><b>AI의 위로</b><span>말 못 한 마음까지<br>알아줬다</span></span>
+   </a>
+   <a href="#first-play" class="step">
+    <svg class="art" viewBox="-110 -104 220 208" aria-hidden="true"><use href="#phone-sign"/></svg>
+    <span class="label"><b>대화 게임</b><span>연습생 나연과 위로를<br>주고받으며 가까워진다</span></span>
+   </a>
+   <a href="#resonance" class="step pivot">
+    <svg class="art" viewBox="-120 -104 240 208" aria-hidden="true"><use href="#echo-sign"/><text x="-51" y="7">나</text><text x="52" y="7">나연</text></svg>
+    <span class="common-value">남을 먼저 챙겨 온 삶</span>
+    <span class="label"><b>결핍 공명</b><span>나연이 꿈을 이루면<br>내 삶도 인정받는다</span></span>
+   </a>
+   <a href="#business" class="step gathering">
+    <svg class="art wide-route" viewBox="-120 -104 240 208" aria-hidden="true">
+     <use href="#fans-sign" transform="translate(0 -66)" color="var(--blue)"/>
+     <use href="#fans-sign" color="var(--pink)"/>
+     <use href="#fans-sign" transform="translate(0 66)" color="var(--gold)"/>
+    </svg>
+    <svg class="art tall-route" viewBox="-120 -104 240 208" aria-hidden="true">
+     <use href="#fans-sign" transform="translate(-116 0) scale(1.12)" color="var(--blue)"/><use href="#fans-sign" transform="scale(1.12)" color="var(--pink)"/><use href="#fans-sign" transform="translate(116 0) scale(1.12)" color="var(--gold)"/>
+    </svg>
+    <span class="label"><b>팬덤 형성</b><span>한 사람을 성공시키려<br>세 팬덤이 한 곡을 알린다</span></span>
+   </a>
+   <a href="#products" class="step final-stage" aria-label="버추얼 그룹 데뷔, 음반과 공연 판매 계획 보기">
+    <svg class="art" viewBox="-120 -104 240 208" aria-hidden="true"><use href="#show-sign"/></svg>
+    <span class="label"><b>버추얼 그룹 데뷔</b><span>게임 속 사진 판매에서<br>음원, 음반, 공연 매출로</span></span>
+   </a>
+  </div>
+  <a class="return" href="#aftershow">
+   <svg class="wide-route" viewBox="0 0 1200 70" aria-hidden="true">
+    <path d="M1060 2v16q0 24-24 24H334q-24 0-24-24V5" class="trace"/>
+    <path d="m304 13 6-9 6 9" class="direction"/>
+   </svg>
+   <svg class="tall-route" viewBox="0 0 160 370" preserveAspectRatio="none" aria-hidden="true">
+    <path class="trace" d="M80 344v5q0 16-16 16H19q-15 0-15-16V16Q4 0 19 0H39"/>
+    <path d="m33 -4 7 4-7 4" class="direction"/>
+   </svg>
+   <span>공연 뒤, 둘만의 카톡으로 다시 게임에</span>
+  </a>
  </nav>
- <div class="opening-actions"><a class="go" href="#first-play">첫 대화로 확인하기 <span aria-hidden="true">↓</span></a><a href="#launch">사업성 검토</a></div>
+ <div class="opening-actions"><a class="go" href="#first-play">나연과 대화하기 <span aria-hidden="true">↓</span></a><a href="#launch">사업 손익 보기</a></div>
 </header>
 <div class="inner v-main">
 <section class="chapter" id="first-play" aria-labelledby="comfort">
  <div class="evidence">
-  <div class="slug">01　마음이론을 대화에 옮긴 장면</div>
-  <h2 id="comfort">“같이 먹어요”를 나연은 어떻게 들었을까?</h2>
-  <p>나연이 내 말뜻을 잘못 짚었다면 고쳐 주세요. 며칠 뒤 나연의 답이 달라집니다.</p>
+  <div class="slug">01　마음이론과 위로</div>
+  <h2 id="comfort">나연은 내 말뜻을 어떻게 알아챌까?</h2>
+  <p>짐작이 틀렸다면 고쳐 주세요. 며칠 뒤 답이 달라집니다.</p>
  </div>
  <div class="dinner" id="discovery">
   <div class="scene">
@@ -810,7 +1005,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
     <button data-answer="corrected">아뇨, 혼자 먹으면 심심해서요.</button>
    </div>
    <div id="again" hidden><button id="rewind">다시 대답하기</button><a href="#resonance">나연이 꺼낸 꿈 ↓</a></div>
-   <small>공개판은 선택형 시연입니다. <a href="#model">AI 개발판의 대화 방식</a></small>
+   <small>선택형 시연　<a href="#model">AI 개발판 비교</a></small>
   </div>
  </div>
  <details id="longplay" class="v-more"><summary>첫 만남부터 플레이하기 <span>약 2분</span></summary>
@@ -824,14 +1019,14 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
    <figcaption>나연이 십 년간 돌본 동생의 첫 월급</figcaption></figure>
   <div>
    <h2 id="why">“누나, 이제 우리 때문에<br>누나 인생 포기하지 마.”</h2>
-   <p>내 접시부터 채우던 나연은 아버지를 잃은 뒤 동생들에게만 꿈을 물었습니다. 정작 자기가 노래하고 싶다는 건 잊고 살았습니다.</p>
-   <p>가족사가 달라도 같은 질문이 남을 수 있습니다.<br><strong>남을 먼저 챙기며 살아온 내 시간도 괜찮았을까?</strong></p>
-   <p>나연이 그 다정함을 지킨 채 가수로 성공하면, 내가 살아온 방식도 틀리지 않았다는 답을 얻습니다. 그래서 한 명에게라도 더 나연의 노래를 들려주고 싶어집니다.</p>
+   <p>내 접시부터 채우던 나연은 아버지를 잃은 뒤, 가수의 꿈을 접고 동생들을 돌봤습니다.</p>
+   <p><strong>남을 먼저 챙기며 살아온 내 시간도 괜찮았을까?</strong></p>
+   <p>나연이 그 다정함을 지키며 성공한다면 내 삶도 틀리지 않았다는 답을 얻습니다. 그래서 직접 나연의 노래를 알리고 싶어집니다.</p>
   </div>
  </div>
  <div id="debut">
-  <div class="stage-setup"><h3>그날의 손인사를 후렴에 담았습니다.</h3>
-   <p>“저, 그 무대에 진짜 서고 싶어요.” 데뷔조 발표를 기다리던 밤에 나연이 한 말입니다. 후렴에선 누가 먼저 손을 흔들까요?</p>
+  <div class="stage-setup"><h3>후렴에서 누가 먼저 손을 흔들까요?</h3>
+   <p>“저, 그 무대에 진짜 서고 싶어요.” 데뷔조 발표를 기다리던 밤이었습니다.</p>
   </div>
   <div class="match" id="stage">
    <figure id="before"><img src="../assets/nayeon/park-wave.png" alt="데뷔조 발표 전날 밤, 토끼 머리띠를 쓰고 마주 손을 흔드는 나연">
@@ -851,8 +1046,8 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
   <div class="bar"><span id="who-is">나연의 활동명은 세이코입니다.</span><button id="back-then" hidden>사진과 비교하기</button><button id="whole">처음부터 보기　47초 ↗</button></div>
   <div id="video-help" role="status"></div>
  </div>
- <div class="private">
-  <div><h3>방송이 끝난 밤,<br>게임을 다시 켜는 이유</h3><p>세이코가 유명해질수록 둘만 아는 데뷔 전의 기억은 더 특별해집니다. <span id="afterthought">나연이 보낸 카톡에 답해 보세요.</span></p></div>
+ <div class="private" id="aftershow">
+  <div><h3>방송 뒤에 온<br>둘만의 카톡</h3><p><span id="afterthought">세이코가 유명해져도 나연과 나만 아는 그날이 있습니다.</span></p></div>
   <div class="phone">
    <div class="who"><span class="selfie"></span><b>강나연</b><small>첫 방송이 끝난 밤</small></div>
    <div id="night-log" class="texts" aria-live="polite"></div>
@@ -861,10 +1056,10 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
  </div>
 </section>
 <section class="chapter" id="business" aria-labelledby="biz">
- <div class="slug">03　한 사람의 팬이 그룹의 팬으로</div>
+ <div class="slug">03　세 팬덤과 한 그룹</div>
  <div class="lead">
-  <h2 id="biz">내가 좋아하는 한 사람을<br>더 큰 무대에 세우려면</h2>
-  <div><p>미오와 리카에게도 각자의 데뷔 전 이야기가 있습니다. 세 사람이 <strong>소라네</strong>로 데뷔하면, 좋아하는 멤버가 달라도 같은 신곡을 알릴 이유가 생깁니다.</p>
+  <h2 id="biz">한 사람을 위해<br>한 팀을 응원합니다</h2>
+  <div><p>미오, 세이코, 리카. 각자의 이야기로 만난 팬들이 한 그룹 <strong>소라네</strong>의 신곡을 함께 알립니다.</p>
    <button class="club-link" id="invite">후렴을 감상회에 소개하기 (시연) <span aria-hidden="true">→</span></button></div>
  </div>
  <details class="v-more" id="club"><summary>팬들이 고른 무대 장면 <span>감상회 시연</span></summary>
@@ -878,15 +1073,15 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
    <a class="pm-under" href="../play/demo.html">데뷔와 팬 활동을 게임에서 체험하기 →</a>
  </details>
  <div class="business-note">
-  <h3>사진 한 장에서 음원 발매와 공연까지</h3>
-  <p>음원을 발매하고 음악방송 출연을 추진합니다. 팬들이 무대를 알리면 음악을 먼저 접한 사람도 게임에서 나연의 데뷔 전을 만날 수 있습니다.</p>
+  <h3>모먼트에서 공연까지</h3>
+  <p>실제 음원과 음악방송으로 팬을 더 모으고, 게임에선 무대에 오르기 전의 이야기를 엽니다.</p>
  </div>
  <div class="shelf" id="products" role="group" aria-label="상품을 골라 수익 구조와 시연 보기">
   <button data-item="moment" aria-expanded="false" aria-controls="moment"><span class="prop"><span class="print"><img src="../assets/nayeon/intro-media/c2-plate.webp" alt=""><i>우리의 첫 겨울</i></span></span><strong>모먼트</strong><span>900원</span><small>사진으로 말 걸기</small></button>
   <button data-item="record" aria-expanded="false" aria-controls="record"><span class="prop"><span class="disc"></span><span class="sleeve"><img src="../assets/nayeon/yeoul.webp" alt=""><i>SORANE　／　낙차</i></span></span><strong>첫 음반</strong><span>18,000원</span><small>멤버별 곡 소장</small></button>
   <button data-item="ticket" aria-expanded="false" aria-controls="ticket"><span class="prop"><span class="stub"><i>SORANE</i><i>FIRST LIVE</i><i>A　 012</i></span></span><strong>소극장 공연</strong><span>59,000원</span><small>객석에서 손인사</small></button>
  </div>
- <div class="shelf-caption">상품별 시연과 판매 계획을 열어 보세요. 가격은 가정입니다.</div>
+ <div class="shelf-caption">상품을 눌러 보세요. 가격은 가정입니다.</div>
  <div class="panel" id="moment" hidden>
   <h3>약속 시간 전에 사진으로 먼저 말을 겁니다.</h3>
  <div class="moment-wrap">
@@ -928,7 +1123,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
  <div class="slug" id="revenue">04　사업 PM의 투자 판단</div>
  <div class="baseline">
   <h2>게임 덕분에 표가 몇 장 더 팔려야 할까?</h2>
-  <p>같은 신곡을 들려줄 두 집단을 무작위로 나눠 한쪽에만 게임을 먼저 권합니다. 취소를 뺀 유료 예약률 차이로 추가 수요를 추정합니다.</p>
+  <p>같은 신곡을 들려주되 한쪽에만 게임을 먼저 권해 유료 예약률을 비교합니다.</p>
   <div class="math" aria-label="출시 전 추정, 게임 시작 1만 명 기준">
    <div><small>AI 대화비</small><b>100만 원</b></div>
    <span aria-hidden="true">−</span>
@@ -938,7 +1133,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
    <span aria-hidden="true">→</span>
    <div><small>한 자리당 3만 5천 원</small><b>추가 관객 12명</b></div>
   </div>
-  <small>게임 시작자 1만 명을 가정했습니다. 관객 12명이 더 오면 42만 원으로 대화비 부족분을 메웁니다. 게임 개발비와 장기 기억 관리비는 별도입니다.</small>
+  <small>1만 명이 게임을 시작한 경우입니다. 추가 관객 12명으로 대화비 부족분을 메웁니다. 개발비와 장기 기억 관리비는 별도입니다.</small>
  </div>
  <div class="audit">
   <div><h2 id="viable">300석을 다 채워도<br>첫 활동은 적자일까?</h2>
@@ -996,7 +1191,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
  </details>
 </section>
 <section class="notes" aria-labelledby="basis">
- <h2 id="basis">이 구상을 뒷받침한 사례와 실험</h2>
+ <h2 id="basis">사례와 실험</h2>
  <details class="v-more" id="model"><summary>마음이론을 대화에 옮긴 방법 <span>AI 비교 40쌍</span></summary>
   <div class="in">
    <p>빈 접시를 보고 내가 나연의 마음을 짐작하듯, 나연도 내가 왜 같이 먹자고 했는지 생각합니다. 서로의 의도를 헤아릴 때 상대가 실감 납니다. 짐작이 틀리면 고치고, 내 마음을 받아 주고, 보답을 요구하지 않을 때 위로를 느꼈습니다.</p>
@@ -1249,7 +1444,7 @@ function bubble(out,line){
 function resetNight(){
  nightStep=0;nightLog.replaceChildren()
  const lines=nightScript()
- put('#afterthought',activeMemory||album.size?'AI 나연은 무대가 끝나도 나와 나눈 말을 기억하고 먼저 연락합니다.':'첫 방송 직후, 게임으로 온 나연의 카톡에 답해 보세요.')
+ put('#afterthought',activeMemory||album.size?'무대는 모두가 봐도, 그날 내가 한 말은 나연만 기억합니다.':'세이코가 유명해질수록 둘만 아는 그날이 더 특별해집니다.')
  bubble(false,lines[1]);reply.textContent=lines[2]+'　↑'
 }
 reply.onclick=()=>{
