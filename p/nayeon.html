@@ -902,7 +902,7 @@ html:has(.game-host.enlarged){overflow:hidden}
  <div class="game-host" id="discovery">
   <div class="game-bar">
    <strong id="game-chapter">스토리챗</strong>
-   <div><a href="../play/full.html?v=story6" target="_blank" rel="noopener">새 창에서 열기 ↗</a>
+   <div><a href="../play/full.html?v=snow-intro" target="_blank" rel="noopener">새 창에서 열기 ↗</a>
    <button type="button" id="expand-game" aria-controls="story-game" aria-pressed="false">
     <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg>
     <span>전체 화면</span>
@@ -910,7 +910,7 @@ html:has(.game-host.enlarged){overflow:hidden}
   </div>
   <div class="game-scene" id="extended">
    <div class="game-load" role="status"><span>강나연의 이야기를 불러오고 있어요.</span></div>
-   <iframe id="story-game" title="강나연 게임 본편, 인물 선택부터 여섯 장과 데뷔 이후까지" src="../play/full.html?v=story6" loading="lazy" allowfullscreen></iframe>
+   <iframe id="story-game" title="강나연 게임 본편, 인물 선택부터 여섯 장과 데뷔 이후까지" src="../play/full.html?v=snow-intro" loading="lazy" allowfullscreen></iframe>
   </div>
  </div>
  <div class="game-foot">
@@ -1430,7 +1430,7 @@ function syncVisibility(){
  if(location.protocol==='file:')return
  game.contentWindow?.postMessage({type:'nayeon-visibility',visible:inView&&!document.hidden},location.origin)
 }
-new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;syncVisibility()}).observe(game)
+new IntersectionObserver(([entry])=>{inView=entry.isIntersecting&&entry.intersectionRatio>=.25;syncVisibility()},{threshold:[0,.25]}).observe(game)
 document.addEventListener('visibilitychange',syncVisibility)
 function readyGame(){
  $('#extended').classList.add('ready');$('.game-load').hidden=true;syncVisibility()
